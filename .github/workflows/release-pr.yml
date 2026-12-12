@@ -1,0 +1,189 @@
+# Keeps a release pull request open whenever main holds changes worth a new
+# version, and starts the release when that pull request is merged.
+#
+# On every push to main:
+#   - If the pushed commit is "release: vX.Y.Z" (a merged release pull
+#     request), tag it vX.Y.Z and start the Release workflow on the tag. The
+#     Release workflow builds, tests and publishes the files.
+#   - Otherwise ask .github/scripts/release_plan.sh whether a release is due.
+#     If it is, open a pull request from release/vX.Y.Z titled
+#     "release: vX.Y.Z" that moves the [Unreleased] changelog lines under the
+#     new version and bumps the version in project.godot. Later pushes to main
+#     are merged into that branch; if the version changes (a fix release
+#     becomes a feature release), the old pull request is closed and a new one
+#     opened. Nothing is ever force-pushed.
+#
+# Merging the release pull request is the decision to release.
+#
+# Pull requests opened with the workflow's own token do not start CI. To get
+# CI on release pull requests, install a GitHub App on the repository with
+# Contents and Pull requests set to read and write, and store its id in the
+# variable RELEASE_APP_ID and its private key in the secret
+# RELEASE_APP_PRIVATE_KEY. Without them the pull request is still opened, and
+# closing and reopening it starts CI.
+name: Release pull request
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-pr
+  cancel-in-progress: false
+
+jobs:
+  release-pr:
+    name: Plan the next release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      HAS_APP: ${{ vars.RELEASE_APP_ID != '' }}
+    steps:
+      - name: Get a token from the release app
+        id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app.outputs.token || github.token }}
+
+      - name: Commit as the release app, or as GitHub Actions
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$APP_SLUG" ]]; then
+            name="${APP_SLUG}[bot]"
+            id="$(gh api "users/$name" --jq .id)"
+          else
+            name="github-actions[bot]"
+            id=41898282
+          fi
+          git config user.name "$name"
+          git config user.email "$id+$name@users.noreply.github.com"
+
+      - name: Tag a merged release and start the Release workflow
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUBJECT: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          subject="${SUBJECT%%$'\n'*}"
+          if [[ ! "$subject" =~ ^release:\ v([0-9]+\.[0-9]+\.[0-9]+)(\ \(#[0-9]+\))?$ ]]; then
+            echo "released=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          v="${BASH_REMATCH[1]}"
+          have="$(sed -n 's/^config\/version="\(.*\)"$/\1/p' project.godot)"
+          if [[ "$have" != "$v" ]]; then
+            echo "::error::'$subject' was merged, but project.godot says version '$have'"
+            exit 1
+          fi
+          .github/scripts/release_notes.sh "$v" > /dev/null
+          if git rev-parse -q --verify "refs/tags/v$v" > /dev/null; then
+            echo "::error::Tag v$v already exists"
+            exit 1
+          fi
+          git tag "v$v" "$GITHUB_SHA"
+          # Pushed with the workflow's own token (clearing the app token that
+          # checkout stored), so the push does not start the Release workflow
+          # by itself; it is started once, explicitly.
+          git -c http.https://github.com/.extraheader= push \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$v"
+          gh workflow run release.yml --ref "v$v"
+          echo "::notice::Tagged v$v and started the Release workflow"
+          echo "released=true" >> "$GITHUB_OUTPUT"
+
+      - name: Work out the next release
+        id: plan
+        if: steps.tag.outputs.released != 'true'
+        run: |
+          set -euo pipefail
+          .github/scripts/release_plan.sh | tee -a "$GITHUB_OUTPUT"
+
+      - name: Open or update the release pull request
+        if: steps.tag.outputs.released != 'true' && steps.plan.outputs.bump != 'none'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
+          VERSION: ${{ steps.plan.outputs.version }}
+          LAST: ${{ steps.plan.outputs.last }}
+          REASON: ${{ steps.plan.outputs.reason }}
+        run: |
+          set -euo pipefail
+          branch="release/v$VERSION"
+          title="release: v$VERSION"
+
+          # Close release pull requests for any other version.
+          gh pr list --state open --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("release/v")) | "\(.number) \(.headRefName)"' |
+          while read -r number head; do
+            if [[ "$head" != "$branch" ]]; then
+              gh pr close "$number" --delete-branch \
+                --comment "Replaced by the pull request for v$VERSION ($REASON)."
+            fi
+          done
+
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            # Bring the existing release branch up to date with main. The
+            # three release files are taken from main and prepared again.
+            git switch "$branch"
+            git merge --no-commit --no-ff origin/main || true
+            git checkout origin/main -- CHANGELOG.md project.godot export_presets.cfg
+            .github/scripts/prepare_release.sh "$VERSION"
+            git add CHANGELOG.md project.godot export_presets.cfg
+            if [[ -n "$(git diff --name-only --diff-filter=U)" ]]; then
+              echo "::error::Merging main into $branch left conflicts:"
+              git diff --name-only --diff-filter=U
+              exit 1
+            fi
+            if git diff --cached --quiet && ! git rev-parse -q --verify MERGE_HEAD > /dev/null; then
+              echo "$branch is already up to date."
+            else
+              git commit -m "release: bring v$VERSION up to date with main"
+              git push origin "$branch"
+            fi
+          else
+            git switch -c "$branch"
+            .github/scripts/prepare_release.sh "$VERSION"
+            git commit -am "$title"
+            git push origin "$branch"
+          fi
+
+          {
+            echo "Merging this pull request publishes **Wobble Wheels $VERSION** on the Releases page."
+            echo
+            echo "Since $LAST: $REASON"
+            echo
+            echo "### Release notes"
+            echo
+            .github/scripts/release_notes.sh "$VERSION"
+            echo
+            echo "### Changes since $LAST"
+            echo
+            git log --format='- %s' "$LAST..origin/main"
+            if [[ "$HAS_APP" != "true" ]]; then
+              echo
+              echo "This pull request was opened with the workflow's own token, so CI has not run on it. Close and reopen it to start CI."
+            fi
+          } > body.md
+
+          if [[ -n "$(gh pr list --state open --head "$branch" --json number --jq '.[].number')" ]]; then
+            gh pr edit "$branch" --title "$title" --body-file body.md
+          else
+            gh pr create --base main --head "$branch" --title "$title" --body-file body.md
+          fi
