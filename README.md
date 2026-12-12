@@ -297,7 +297,13 @@ The macOS build is ad-hoc signed and not notarised.
 
 #### Release builds
 
-Pushing a version tag builds every release file on GitHub Actions. `.github/workflows/release.yml` runs the tests, exports the Linux, macOS and Windows builds, packs the AppImage, the zips and the Windows installer, writes `SHA256SUMS.txt`, attests every file and creates a draft release with the notes for that version from `CHANGELOG.md`. Nothing is published until the draft is checked and published by hand.
+Releases are made on GitHub Actions and published on the [Releases page](https://github.com/aasimmk/wobble-wheels/releases), where the download table above points.
+
+1. Every merge to `main` runs `.github/workflows/release-pr.yml`. When `main` holds changes worth a version (a `feat`, `track` or `racer` change makes a minor version, `fix` and `perf` changes a patch version) and `## [Unreleased]` in `CHANGELOG.md` has lines, it opens a pull request titled `release: vX.Y.Z`. That pull request moves those lines under `## [X.Y.Z]` and sets the version in `project.godot`. Later merges keep it up to date.
+2. Merging the release pull request tags the commit `vX.Y.Z` and starts `.github/workflows/release.yml`.
+3. The release workflow runs the tests on Linux, macOS and Windows, exports every build, packs the AppImage, the zips and the Windows installer, and launches each one. It then writes `SHA256SUMS.txt`, attests every file and publishes the release with the notes for that version from `CHANGELOG.md`.
+
+Pushing a version tag by hand starts the same release workflow. That is how the first version is released, before any tag exists:
 
 ```bash
 git tag v0.1.0
@@ -307,7 +313,9 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-The tag must match a `## [X.Y.Z]` heading in `CHANGELOG.md`, or the release job stops. `.github/workflows/ci.yml` runs the script compile check, the shader compile and every smoke test on each push and pull request.
+The tag must match `config/version` in `project.godot` and a `## [X.Y.Z]` heading in `CHANGELOG.md`, or the release stops before building anything. Tags are never moved or deleted; a broken release is fixed by the next patch version.
+
+Pull requests opened by a workflow with its own token don't start CI, so the release workflow can use a GitHub App instead: install one on the repository with Contents and Pull requests set to read and write, then store its id in the repository variable `RELEASE_APP_ID` and its private key in the secret `RELEASE_APP_PRIVATE_KEY`. Without the app, the release pull request is still opened, and closing and reopening it starts CI.
 
 #### Windows installer
 
