@@ -1,0 +1,53 @@
+# Refuses a pull request that breaks the naming rules in CONTRIBUTING.md
+# ("Branches and commits"): it must target main, come from a branch named
+# <type>/<what-it-does> or release/vX.Y.Z, and carry a title
+# "<type>: <summary>" whose type matches the branch. The title becomes the
+# squash commit on main, so the check runs again whenever the title is edited.
+name: Pull request names
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  check:
+    name: Pull request names
+    # Dependabot names its branches dependabot/..., which cannot be changed.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the target, branch name and title
+        env:
+          BRANCH: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -uo pipefail
+          types='feat|fix|track|racer|perf|refactor|test|docs|ci|chore'
+          fail() { echo "::error title=Pull request names::$1"; ok=0; }
+          ok=1
+
+          [[ "$BASE" == "main" ]] || fail "pull requests must target main, not '$BASE'"
+
+          if [[ "$BRANCH" =~ ^release/(v[0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            version="${BASH_REMATCH[1]}"
+            [[ "$TITLE" == "release: $version" ]] || fail "a release pull request is titled 'release: $version', not '$TITLE'"
+          elif [[ "$BRANCH" =~ ^($types)/[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            type="${BASH_REMATCH[1]}"
+            (( ${#BRANCH} <= 50 )) || fail "branch '$BRANCH' is ${#BRANCH} characters; the limit is 50"
+            if [[ ! "$TITLE" =~ ^($types):\ [a-z0-9] ]]; then
+              fail "title '$TITLE' is not '<type>: <summary>' with a lowercase summary"
+            elif [[ "${TITLE%%:*}" != "$type" ]]; then
+              fail "title type '${TITLE%%:*}' does not match the branch type '$type'"
+            fi
+            [[ "$TITLE" != *. ]] || fail "title ends with a full stop"
+            (( ${#TITLE} <= 72 )) || fail "title is ${#TITLE} characters; the limit is 72"
+          else
+            fail "branch '$BRANCH' is not <type>/<what-it-does> with a type of ${types//|/, }, or release/vX.Y.Z"
+          fi
+
+          (( ok )) || exit 1
+          echo "'$BRANCH' -> '$BASE', titled '$TITLE', follows the rules"
