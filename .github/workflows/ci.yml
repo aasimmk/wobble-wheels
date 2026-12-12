@@ -1,7 +1,12 @@
-# Tests every push to main and every pull request: imports the project with
-# Godot 4.7.2, checks that every script and shader compiles, then runs the
-# smoke tests. The release workflow calls this first, so nothing is built from
-# a tree that fails it.
+# Tests every push to main and every pull request on Linux, macOS and
+# Windows: imports the project with Godot 4.7.2, checks that every script and
+# shader compiles, then runs the smoke tests (.github/scripts/run_tests.sh).
+# The release workflow calls this first, so nothing is built from a tree that
+# fails it.
+#
+# "CI passed" is the one check to require on main. It passes when every
+# system passed, or when a pull request only changed Markdown or the licence
+# and the tests were skipped.
 name: CI
 
 on:
@@ -20,95 +25,89 @@ concurrency:
 
 env:
   GODOT_VERSION: "4.7.2"
-  GODOT_BASE: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
-  GODOT_ZIP: Godot_v4.7.2-stable_linux.x86_64.zip
 
 jobs:
-  test:
+  changes:
+    name: What changed
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Decide whether the tests need to run
+        id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" != "pull_request" ]]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A pull request is checked out as a merge commit, so its first
+          # parent is the tip of the base branch.
+          files="$(git diff --name-only HEAD^1 HEAD)"
+          echo "$files"
+          if grep -qvE '(\.md|^LICENSE)$' <<<"$files"; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Only Markdown or the licence changed; skipping the tests."
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  test:
+    name: Test (${{ matrix.os }})
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Cache Godot
-        id: godot-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: ./.github/actions/setup-godot
         with:
-          path: ~/godot-bin
-          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
+          version: ${{ env.GODOT_VERSION }}
 
-      - name: Download Godot, checked against SHA-512
-        if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          mkdir -p ~/godot-dl ~/godot-bin
-          cd ~/godot-dl
-          curl -fsSLO "$GODOT_BASE/SHA512-SUMS.txt"
-          curl -fsSLO "$GODOT_BASE/$GODOT_ZIP"
-          grep " $GODOT_ZIP\$" SHA512-SUMS.txt | sha512sum --check --strict
-          unzip -q "$GODOT_ZIP" -d ~/godot-bin
-
-      - name: Put Godot on the path
-        run: |
-          set -euo pipefail
-          bin="$(find ~/godot-bin -maxdepth 1 -type f -name 'Godot_v*_linux.x86_64' | head -n 1)"
-          test -n "$bin"
-          chmod +x "$bin"
-          echo "GODOT=$bin" >> "$GITHUB_ENV"
-          "$bin" --version
-
-      - name: Import
-        run: |
-          set -o pipefail
-          "$GODOT" --headless --path . --import 2>&1 | tee import.log
-          # The first import prints errors for classes it has not seen yet, so
-          # a second pass must be clean.
-          "$GODOT" --headless --path . --import 2>&1 | tee import2.log
-          .github/scripts/log_errors.sh import2.log
-
-      - name: Every script compiles
-        run: |
-          set -o pipefail
-          "$GODOT" --headless --path . --script res://tests/compile_scripts.gd 2>&1 | tee scripts.log
-          .github/scripts/log_errors.sh scripts.log
-
-      - name: Every shader compiles
-        run: |
-          set -o pipefail
-          "$GODOT" --headless --path . --script res://tests/compile_shaders.gd 2>&1 | tee shaders.log
-          .github/scripts/log_errors.sh shaders.log
-
-      - name: Smoke tests
-        run: |
-          set -uo pipefail
-          failed=()
-          for t in input drive track race ai settings ui_layout audio feel scenery quality theme roster life weather; do
-            echo "::group::${t}_smoke"
-            start=$SECONDS
-            "$GODOT" --headless --fixed-fps 60 --path . "res://tests/${t}_smoke.tscn" > "${t}.log" 2>&1
-            code=$?
-            cat "${t}.log"
-            echo "::endgroup::"
-            if [ "$code" -ne 0 ]; then
-              echo "::error title=${t}_smoke::exited with code $code"
-              failed+=("$t")
-            elif ! .github/scripts/log_errors.sh "${t}.log"; then
-              echo "::error title=${t}_smoke::logged an error"
-              failed+=("$t")
-            fi
-            echo "${t}_smoke: exit $code in $((SECONDS - start)) s"
-          done
-          if [ "${#failed[@]}" -gt 0 ]; then
-            echo "Failed: ${failed[*]}"
-            exit 1
-          fi
+      - name: Import, compile and run the smoke tests
+        env:
+          LOG_DIR: test-logs
+        run: .github/scripts/run_tests.sh
 
       - name: Keep the logs
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ci-logs
-          path: "*.log"
+          name: ci-logs-${{ matrix.os }}
+          path: test-logs/
           retention-days: 7
+
+  passed:
+    name: CI passed
+    needs: [changes, test]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check every system passed
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          TEST: ${{ needs.test.result }}
+        run: |
+          echo "changes: $CHANGES, test: $TEST"
+          [[ "$CHANGES" == "success" ]] || exit 1
+          [[ "$TEST" == "success" || "$TEST" == "skipped" ]] || exit 1
