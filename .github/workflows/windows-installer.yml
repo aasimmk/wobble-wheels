@@ -1,7 +1,7 @@
 # Builds the Windows portable zip and the Inno Setup installer, then installs,
-# launches and uninstalls it to prove the installer works. The release
-# workflow calls it for every version tag; it can also be run by hand from the
-# Actions tab.
+# launches and uninstalls it to prove the installer works. The build workflow
+# calls it (for every release, and from the packages workflow); it can also be
+# run by hand from the Actions tab.
 name: Windows installer
 
 on:
@@ -11,11 +11,18 @@ on:
         description: "Version to stamp, e.g. 0.1.0"
         required: true
         default: "0.0.0"
+      retention-days:
+        description: "Days to keep the built files"
+        type: number
+        default: 7
   workflow_call:
     inputs:
       version:
         type: string
         required: true
+      retention-days:
+        type: number
+        default: 7
 
 permissions:
   contents: read
@@ -146,3 +153,4 @@ jobs:
           name: wobble-wheels-windows-${{ env.VERSION }}
           path: export/installer/*
           if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
