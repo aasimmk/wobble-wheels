@@ -1,0 +1,10 @@
+# Godot
+.godot/
+*.tmp
+# Build output
+export/
+# Logs from headless runs
+*.log
+# IDE and OS
+.idea/
+.DS_Store

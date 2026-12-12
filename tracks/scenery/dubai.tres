@@ -1,0 +1,228 @@
+[gd_resource type="Resource" script_class="Scenery" format=3]
+
+[ext_resource type="Script" path="res://tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_villa_a"]
+script = ExtResource("2_propset")
+id = "villa_a"
+builder = "wind_tower_villa"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 0
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 5
+seed_offset = 1
+tints = PackedColorArray(1, 1, 1, 1, 1, 0.96, 0.9, 1, 0.95, 0.95, 1, 1, 1.05, 1, 0.92, 1)
+
+[sub_resource type="Resource" id="Resource_villa_b"]
+script = ExtResource("2_propset")
+id = "villa_b"
+builder = "arch_villa"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 1
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 5
+seed_offset = 2
+tints = PackedColorArray(1, 1, 1, 1, 1, 0.96, 0.9, 1, 0.95, 0.95, 1, 1, 1.05, 1, 0.92, 1)
+
+[sub_resource type="Resource" id="Resource_glass"]
+script = ExtResource("2_propset")
+id = "glass_tall"
+builder = "glass_tower"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 2
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 5
+seed_offset = 3
+tints = PackedColorArray(1, 1, 1, 1, 0.9, 0.95, 1.05, 1, 1.05, 1, 0.95, 1)
+
+[sub_resource type="Resource" id="Resource_villa_thin"]
+script = ExtResource("2_propset")
+id = "villa_thin"
+builder = "villa_narrow"
+footprint = 3.0
+frontage_spacing = 4.0
+frontage_phase = 0
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 1
+seed_offset = 4
+tints = PackedColorArray(1, 1, 1, 1, 1, 0.96, 0.9, 1, 0.95, 0.95, 1, 1, 1.05, 1, 0.92, 1)
+
+[sub_resource type="Resource" id="Resource_date_palm"]
+script = ExtResource("2_propset")
+id = "date_palm"
+builder = "date_palm"
+density = 8.0
+band_min = 0.5
+band_max = 30.0
+scale_min = 0.85
+scale_max = 1.2
+footprint = 3.0
+seed_offset = 5
+clustering = 0.4
+cluster_max = 4
+cluster_radius = 8.0
+cast_shadow = true
+chunk_size = 120.0
+sway = 0.01
+tints = PackedColorArray(1, 1, 1, 1, 0.92, 1, 0.86, 1)
+
+[sub_resource type="Resource" id="Resource_glass_block"]
+script = ExtResource("2_propset")
+id = "glass_block"
+builder = "glass_tower"
+density = 20.0
+band_min = 24.0
+band_max = 80.0
+scale_min = 1.0
+scale_max = 1.8
+footprint = 8.5
+seed_offset = 6
+clustering = 0.3
+cluster_max = 3
+cluster_radius = 16.0
+cast_shadow = true
+chunk_size = 140.0
+
+[sub_resource type="Resource" id="Life_flock"]
+script = ExtResource("9_lifespec")
+kind = "falcon"
+motion = "circle"
+count = 6
+anchor = "flock"
+seed_offset = 77
+
+[sub_resource type="Resource" id="Life_boats"]
+script = ExtResource("9_lifespec")
+kind = "sailboat"
+motion = "sail"
+count = 3
+anchor = "sea"
+shadows = true
+seed_offset = 31
+in_view = true
+
+[sub_resource type="Resource" id="Life_jet"]
+script = ExtResource("9_lifespec")
+kind = "jet"
+motion = "flypast"
+count = 1
+height = 32.0
+size = 0.6
+interval = 45.0
+climb = 26.0
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_seaplane"]
+script = ExtResource("9_lifespec")
+kind = "seaplane"
+motion = "sail"
+count = 1
+height = 1.4
+anchor = "sea"
+seed_offset = 204
+in_view = true
+
+[sub_resource type="Resource" id="Life_flamingos"]
+script = ExtResource("9_lifespec")
+kind = "flamingo"
+motion = "wander"
+count = 6
+anchor = "ground_ring"
+speed = 0.5
+size = 1.6
+radius = 1.0
+wiggle = 0.08
+seed_offset = 203
+in_view = true
+
+[sub_resource type="Resource" id="Resource_office"]
+script = ExtResource("2_propset")
+id = "dubai_office"
+builder = "dubai_office"
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+footprint = 6.0
+cast_shadow = true
+chunk_size = 90.0
+seed_offset = 31
+frontage = true
+frontage_spacing = 12.5
+frontage_depth = 10.0
+frontage_every = 5
+frontage_phase = 3
+
+[sub_resource type="Resource" id="Resource_eatery"]
+script = ExtResource("2_propset")
+id = "dubai_cafe"
+builder = "dubai_cafe"
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+footprint = 6.0
+cast_shadow = true
+chunk_size = 90.0
+tints = PackedColorArray(0.788, 0.545, 0.180, 1, 0.165, 0.498, 0.561, 1, 0.902, 0.863, 0.784, 1)
+seed_offset = 32
+frontage = true
+frontage_spacing = 12.5
+frontage_depth = 10.0
+frontage_every = 5
+frontage_phase = 4
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_office"), SubResource("Resource_eatery"), SubResource("Resource_villa_a"), SubResource("Resource_villa_b"), SubResource("Resource_glass"), SubResource("Resource_villa_thin"), SubResource("Resource_date_palm"), SubResource("Resource_glass_block")])
+hill_trees = 0
+hill_height = 0.0
+mountains = false
+hill_colors = PackedColorArray(0.91, 0.784, 0.565, 1, 0.863, 0.722, 0.502, 1, 0.941, 0.831, 0.627, 1)
+ground_tones = PackedColorArray(0.902, 0.784, 0.565, 1, 0.933, 0.831, 0.627, 1, 0.863, 0.737, 0.518, 1)
+landmarks = PackedStringArray()
+sea = true
+sea_heading = 90.0
+sea_arc = 130.0
+skyline = true
+skyline_colors = PackedColorArray(0.784, 0.604, 0.541, 1, 0.722, 0.541, 0.518, 1)
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_flock"), SubResource("Life_boats"), SubResource("Life_jet"), SubResource("Life_seaplane"), SubResource("Life_flamingos")])

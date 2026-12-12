@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://tracks/themes/mumbai.tres" id="theme"]
+[ext_resource type="Script" path="res://tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://tracks/landmarks/landmark.gd" id="landmark"]
+[ext_resource type="Script" path="res://tracks/features/ramp.gd" id="g4_ramp"]
+
+[sub_resource type="Resource" id="Resource_stars0"]
+script = ExtResource("stars")
+distance = 30.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost1"]
+script = ExtResource("boost")
+distance = 110.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars2"]
+script = ExtResource("stars")
+distance = 180.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars3"]
+script = ExtResource("stars")
+distance = 260.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost4"]
+script = ExtResource("boost")
+distance = 330.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars5"]
+script = ExtResource("stars")
+distance = 378.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars6"]
+script = ExtResource("stars")
+distance = 470.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost7"]
+script = ExtResource("boost")
+distance = 560.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars8"]
+script = ExtResource("stars")
+distance = 620.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars9"]
+script = ExtResource("stars")
+distance = 690.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_ramp2"]
+script = ExtResource("g4_ramp")
+distance = 405.0
+offset = 2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_stars3"]
+script = ExtResource("stars")
+distance = 414.0
+offset = 2.5
+count = 3
+height = 1.6
+arc = 0.6
+
+[node name="Mumbai" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 60, 55, 62, 110, 58, 150, 38, 165, 0, 150, -38, 115, -58, 70, -62, 25, -58, -15, -72, -55, -95, -95, -85, -115, -45, -105, 0, -75, 38, -38, 58)
+road_width = 11.0
+verge_width = 4.0
+bank_degrees = 6.0
+full_bank_radius = 45.0
+features = Array[ExtResource("feature")]([SubResource("Resource_stars0"), SubResource("Resource_boost1"), SubResource("Resource_stars2"), SubResource("Resource_stars3"), SubResource("Resource_boost4"), SubResource("Resource_stars5"), SubResource("Resource_stars6"), SubResource("Resource_boost7"), SubResource("Resource_stars8"), SubResource("Resource_stars9"), SubResource("Resource_g4_ramp2"), SubResource("Resource_g4_stars3")])
+
+[node name="GatewayArch" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 192, 0, 74)
+kind = &"gateway_arch"
+size = 1.3
+focus_distances = PackedFloat32Array(15)
+
+[node name="RailTerminus" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"rail_terminus"
+at_distance = 48.0
+side_offset = -3.0

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeatherDef" format=3]
+
+[ext_resource type="Script" path="res://tracks/weather/weather_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+kind = 1
+amount = 1800
+fall_speed = 1.6
+wind = Vector3(0.6, 0, 0.3)
+sway = 0.5
+size = Vector2(0.3, 0.3)
+color = Color(1, 1, 1, 0.9)
+rim_color = Color(0.45, 0.56, 0.74, 1)
+life = 2.4
+road_wetness = 0.0
+verge_snow = 0.6
+cloud_add = 0.2
+sun_scale = 0.8
+fog_begin_scale = 1.0
+fog_whiten = 0.4
+loop = "res://assets/audio/ambient/ambient_snow.wav"
+loop_volume_db = -18.0

@@ -1,0 +1,176 @@
+[gd_resource type="Resource" script_class="Scenery" format=3]
+
+[ext_resource type="Script" path="res://tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_moon_rock"]
+script = ExtResource("2_propset")
+id = "moon_rock"
+builder = "moon_rock"
+density = 12.0
+band_min = 2.0
+band_max = 60.0
+scale_min = 0.7
+scale_max = 1.8
+clustering = 0.5
+cluster_max = 4
+cluster_radius = 5.0
+footprint = 1.6
+cast_shadow = true
+chunk_size = 100.0
+seed_offset = 1
+
+[sub_resource type="Resource" id="Resource_small_crater"]
+script = ExtResource("2_propset")
+id = "small_crater"
+builder = "small_crater"
+density = 5.0
+band_min = 4.0
+band_max = 55.0
+scale_min = 0.8
+scale_max = 1.8
+clustering = 0.3
+cluster_max = 2
+cluster_radius = 8.0
+footprint = 4.0
+cast_shadow = false
+chunk_size = 120.0
+seed_offset = 2
+
+[sub_resource type="Resource" id="Resource_satellite_dish"]
+script = ExtResource("2_propset")
+id = "satellite_dish"
+builder = "satellite_dish"
+density = 1.6
+band_min = 8.0
+band_max = 40.0
+scale_min = 0.9
+scale_max = 1.4
+clustering = 0.5
+cluster_max = 3
+cluster_radius = 8.0
+footprint = 2.0
+cast_shadow = true
+chunk_size = 150.0
+tints = PackedColorArray(0.93, 0.94, 0.96, 1, 0.98, 0.62, 0.25, 1, 0.55, 0.75, 0.95, 1)
+seed_offset = 3
+
+[sub_resource type="Resource" id="Resource_radio_mast"]
+script = ExtResource("2_propset")
+id = "radio_mast"
+builder = "radio_mast"
+density = 1.5
+band_min = 10.0
+band_max = 50.0
+scale_min = 0.9
+scale_max = 1.3
+clustering = 0.0
+cluster_max = 1
+footprint = 1.0
+cast_shadow = true
+chunk_size = 150.0
+seed_offset = 4
+
+[sub_resource type="Resource" id="Resource_habitat_pod"]
+script = ExtResource("2_propset")
+id = "habitat_pod"
+builder = "habitat_pod"
+density = 1.6
+band_min = 8.0
+band_max = 36.0
+scale_min = 1.0
+scale_max = 1.2
+clustering = 0.8
+cluster_max = 3
+cluster_radius = 7.0
+footprint = 2.6
+cast_shadow = true
+chunk_size = 150.0
+tints = PackedColorArray(0.98, 0.62, 0.25, 1, 0.35, 0.7, 0.95, 1, 0.98, 0.84, 0.3, 1, 0.55, 0.85, 0.6, 1)
+seed_offset = 5
+
+[sub_resource type="Resource" id="Resource_rover"]
+script = ExtResource("2_propset")
+id = "rover"
+builder = "rover"
+density = 1.5
+band_min = 3.0
+band_max = 20.0
+scale_min = 1.0
+scale_max = 1.0
+face_road = true
+clustering = 0.0
+cluster_max = 1
+footprint = 1.6
+cast_shadow = true
+visibility_range = 160.0
+chunk_size = 150.0
+tints = PackedColorArray(0.98, 0.84, 0.3, 1, 0.93, 0.94, 0.96, 1, 0.98, 0.62, 0.25, 1)
+seed_offset = 6
+
+[sub_resource type="Resource" id="Life_satellites"]
+script = ExtResource("9_lifespec")
+kind = "satellite"
+motion = "drift"
+count = 2
+height = 56.0
+speed = 1.5
+reach = 0.55
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_saucer"]
+script = ExtResource("9_lifespec")
+kind = "flying_saucer"
+motion = "drift"
+count = 1
+height = 40.0
+speed = 2.0
+reach = 0.35
+offset = 0.3
+seed_offset = 202
+
+[sub_resource type="Resource" id="Life_rocket"]
+script = ExtResource("9_lifespec")
+kind = "toy_rocket"
+motion = "flypast"
+count = 1
+height = 46.0
+size = 2.0
+interval = 50.0
+seed_offset = 203
+
+[sub_resource type="Resource" id="Life_star"]
+script = ExtResource("9_lifespec")
+kind = "shooting_star"
+motion = "flypast"
+count = 1
+height = 60.0
+speed = 9.0
+interval = 8.0
+seed_offset = 204
+
+[sub_resource type="Resource" id="Life_aliens"]
+script = ExtResource("9_lifespec")
+kind = "alien"
+motion = "wander"
+count = 4
+anchor = "big_crater"
+size = 1.6
+radius = 0.0
+hop = 0.05
+wiggle = 0.25
+seed_offset = 205
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_moon_rock"), SubResource("Resource_small_crater"), SubResource("Resource_satellite_dish"), SubResource("Resource_radio_mast"), SubResource("Resource_habitat_pod"), SubResource("Resource_rover")])
+hill_trees = 0
+mountains = true
+hill_height = 0.7
+hill_colors = PackedColorArray(0.6, 0.6, 0.58, 1, 0.54, 0.54, 0.53, 1, 0.66, 0.65, 0.63, 1, 0.5, 0.5, 0.5, 1, 0.58, 0.57, 0.55, 1, 0.63, 0.62, 0.6, 1)
+mountain_colors = PackedColorArray(0.45, 0.45, 0.47, 1, 0.55, 0.55, 0.57, 1)
+snow_color = Color(0.75, 0.75, 0.74, 1)
+ground_tones = PackedColorArray(0.62, 0.62, 0.6, 1, 0.56, 0.56, 0.55, 1, 0.68, 0.67, 0.65, 1)
+landmarks = PackedStringArray()
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_satellites"), SubResource("Life_saucer"), SubResource("Life_rocket"), SubResource("Life_star"), SubResource("Life_aliens")])

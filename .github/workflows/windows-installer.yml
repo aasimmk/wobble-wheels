@@ -1,0 +1,148 @@
+# Builds the Windows portable zip and the Inno Setup installer, then installs,
+# launches and uninstalls it to prove the installer works. The release
+# workflow calls it for every version tag; it can also be run by hand from the
+# Actions tab.
+name: Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to stamp, e.g. 0.1.0"
+        required: true
+        default: "0.0.0"
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_BASE: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+  GODOT_ZIP: Godot_v4.7.2-stable_win64.exe.zip
+  TEMPLATES: Godot_v4.7.2-stable_export_templates.tpz
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the version
+        run: |
+          $v = "${{ inputs.version }}"
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Version must look like 1.2.3, got '$v'" }
+          "VERSION=$v" | Out-File -Append $env:GITHUB_ENV
+
+      - name: Download Godot and export templates, checked against SHA-512
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force godot-dl | Out-Null
+          foreach ($f in @('SHA512-SUMS.txt', $env:GODOT_ZIP, $env:TEMPLATES)) {
+            Invoke-WebRequest "$env:GODOT_BASE/$f" -OutFile "godot-dl/$f"
+          }
+          $sums = Get-Content godot-dl/SHA512-SUMS.txt
+          foreach ($f in @($env:GODOT_ZIP, $env:TEMPLATES)) {
+            $want = ($sums | Where-Object { $_ -match "\s$([regex]::Escape($f))$" }).Split(' ')[0]
+            $got = (Get-FileHash "godot-dl/$f" -Algorithm SHA512).Hash.ToLower()
+            if (-not $want -or $want -ne $got) { throw "Checksum mismatch for $f" }
+          }
+          Expand-Archive "godot-dl/$env:GODOT_ZIP" -DestinationPath godot-bin
+          $tpl = "$env:APPDATA\Godot\export_templates\$env:GODOT_VERSION.stable"
+          Expand-Archive "godot-dl/$env:TEMPLATES" -DestinationPath godot-tpl
+          New-Item -ItemType Directory -Force $tpl | Out-Null
+          Copy-Item godot-tpl/templates/* $tpl -Recurse
+          $exe = (Get-ChildItem godot-bin -Filter '*_console.exe' | Select-Object -First 1).FullName
+          "GODOT=$exe" | Out-File -Append $env:GITHUB_ENV
+
+      - name: Stamp the version into the project and the Windows preset
+        run: |
+          $v = $env:VERSION
+          $p = Get-Content project.godot -Raw
+          if ($p -match 'config/version=') {
+            $p = $p -replace 'config/version="[^"]*"', "config/version=`"$v`""
+          } else {
+            $p = $p -replace '\[application\]\r?\n', "[application]`n`nconfig/version=`"$v`"`n"
+          }
+          Set-Content project.godot $p -NoNewline
+          $e = Get-Content export_presets.cfg -Raw
+          $e = $e -replace 'application/modify_resources=false', 'application/modify_resources=true'
+          foreach ($key in @('file_version', 'product_version')) {
+            if ($e -match "application/$key=") {
+              $e = $e -replace "application/$key=`"[^`"]*`"", "application/$key=`"$v.0`""
+            } else {
+              $e = $e -replace 'application/product_name=', "application/$key=`"$v.0`"`napplication/product_name="
+            }
+          }
+          Set-Content export_presets.cfg $e -NoNewline
+
+      - name: Import and export the Windows build
+        run: |
+          & $env:GODOT --headless --path . --import 2>&1 | Tee-Object import.log | Out-Null
+          New-Item -ItemType Directory -Force export/windows | Out-Null
+          & $env:GODOT --headless --path . --export-release "Windows" export/windows/WobbleWheels.exe 2>&1 | Tee-Object export.log
+          if (Select-String -Path import.log, export.log -Pattern 'SCRIPT ERROR|^ERROR:' -Quiet) {
+            Select-String -Path import.log, export.log -Pattern 'SCRIPT ERROR|^ERROR:'
+            throw "Errors during import or export"
+          }
+          if (-not (Test-Path export/windows/WobbleWheels.exe)) { throw "No WobbleWheels.exe was exported" }
+
+      - name: Add the licence files next to the game
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item LICENSE export/windows/LICENSE.txt
+          Copy-Item THIRD_PARTY_NOTICES.md export/windows/
+          Invoke-WebRequest "https://raw.githubusercontent.com/godotengine/godot/$env:GODOT_VERSION-stable/COPYRIGHT.txt" -OutFile export/windows/GODOT_COPYRIGHT.txt
+          if ((Get-Item export/windows/GODOT_COPYRIGHT.txt).Length -eq 0) { throw "Empty GODOT_COPYRIGHT.txt" }
+
+      - name: Zip the portable build
+        run: |
+          New-Item -ItemType Directory -Force export/installer | Out-Null
+          Compress-Archive export/windows/* "export/installer/WobbleWheels-$env:VERSION-windows-portable.zip"
+
+      - name: Compile the installer
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+          }
+          $isccArgs = @("/DAppVersion=$env:VERSION", "/DSourceDir=$PWD\export\windows", "/DOutputDir=$PWD\export\installer")
+          if (Test-Path packaging/windows/icon.ico) { $isccArgs += "/DIconFile=$PWD\packaging\windows\icon.ico" }
+          & $iscc @isccArgs packaging/windows/wobble-wheels.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+
+      - name: Install, launch and uninstall
+        run: |
+          $setup = "export/installer/WobbleWheels-$env:VERSION-windows-setup.exe"
+          Start-Process $setup -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\Wobble Wheels"
+          if (-not (Test-Path "$dir\WobbleWheels.exe")) { throw "Game not installed to $dir" }
+          $menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Wobble Wheels\Wobble Wheels.lnk"
+          if (-not (Test-Path $menu)) { throw "No Start menu shortcut" }
+          $p = Start-Process "$dir\WobbleWheels.exe" -ArgumentList '--headless', '--quit-after', '120' -PassThru -Wait -RedirectStandardOutput run.log -RedirectStandardError run.err
+          # "N resources still in use at exit" is a harmless headless leftover.
+          $bad = Select-String -Path run.log, run.err -Pattern 'SCRIPT ERROR|^ERROR:' | Where-Object { $_.Line -notmatch 'resources still in use at exit' }
+          if ($bad) {
+            Get-Content run.log, run.err
+            throw "The installed game logged errors"
+          }
+          Start-Process "$dir\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES' -Wait
+          Start-Sleep -Seconds 3
+          if (Test-Path "$dir\WobbleWheels.exe") { throw "Uninstall left the game behind" }
+          if (Test-Path $menu) { throw "Uninstall left the Start menu shortcut" }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wobble-wheels-windows-${{ env.VERSION }}
+          path: export/installer/*
+          if-no-files-found: error

@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://tracks/themes/san_francisco.tres" id="theme"]
+[ext_resource type="Script" path="res://tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://tracks/features/ramp.gd" id="ramp"]
+[ext_resource type="Script" path="res://tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://tracks/landmarks/landmark.gd" id="landmark"]
+
+[sub_resource type="Resource" id="Resource_stars0"]
+script = ExtResource("stars")
+distance = 30.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars1"]
+script = ExtResource("stars")
+distance = 150.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost2"]
+script = ExtResource("boost")
+distance = 220.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_ramp3"]
+script = ExtResource("ramp")
+distance = 290.0
+offset = 2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_stars4"]
+script = ExtResource("stars")
+distance = 299.0
+offset = 2.5
+count = 3
+spacing = 3.0
+height = 1.6
+arc = 0.6
+
+[sub_resource type="Resource" id="Resource_stars5"]
+script = ExtResource("stars")
+distance = 340.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_ramp6"]
+script = ExtResource("ramp")
+distance = 390.0
+offset = -2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_stars7"]
+script = ExtResource("stars")
+distance = 399.0
+offset = -2.5
+count = 3
+spacing = 3.0
+height = 1.6
+arc = 0.6
+
+[sub_resource type="Resource" id="Resource_stars8"]
+script = ExtResource("stars")
+distance = 470.0
+offset = 2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost9"]
+script = ExtResource("boost")
+distance = 560.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars10"]
+script = ExtResource("stars")
+distance = 630.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars11"]
+script = ExtResource("stars")
+distance = 690.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[node name="SanFrancisco" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 55, 60, 58, 120, 55, 162, 35, 178, -5, 165, -45, 125, -65, 75, -68, 25, -66, -25, -68, -70, -70, -100, -45, -105, -5, -80, 32, -42, 52)
+heights = PackedFloat32Array(0, 5, 5, 1.5, 0, 0, 3, 0.5, 3.5, 0.5, 0, 0, 0, 0, 0)
+road_width = 11.0
+verge_width = 4.0
+features = Array[ExtResource("feature")]([SubResource("Resource_stars0"), SubResource("Resource_stars1"), SubResource("Resource_boost2"), SubResource("Resource_ramp3"), SubResource("Resource_stars4"), SubResource("Resource_stars5"), SubResource("Resource_ramp6"), SubResource("Resource_stars7"), SubResource("Resource_stars8"), SubResource("Resource_boost9"), SubResource("Resource_stars10"), SubResource("Resource_stars11")])
+
+[node name="RedBridge" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"red_bridge"
+at_distance = 90.0
+focus_distances = PackedFloat32Array(15)
+
+[node name="FlowerStreet" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"flower_street"
+at_distance = 560.0
+side_offset = -20.0

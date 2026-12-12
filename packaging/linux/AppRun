@@ -1,0 +1,4 @@
+#!/bin/sh
+# Entry point of the Wobble Wheels AppImage: runs the game binary inside it.
+HERE="$(dirname "$(readlink -f "$0")")"
+exec "$HERE/usr/bin/WobbleWheels.x86_64" "$@"

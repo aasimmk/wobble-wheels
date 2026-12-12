@@ -1,0 +1,225 @@
+[gd_resource type="Resource" script_class="Scenery" format=3]
+
+[ext_resource type="Script" path="res://tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_painted_a"]
+script = ExtResource("2_propset")
+id = "painted_a"
+builder = "painted_pair"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 0
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 3
+seed_offset = 1
+tints = PackedColorArray(1, 1, 1, 1, 0.75, 1, 1.05, 1, 1.05, 0.95, 0.7, 1, 0.85, 0.85, 1.15, 1, 1.1, 0.85, 0.95, 1)
+
+[sub_resource type="Resource" id="Resource_painted_b"]
+script = ExtResource("2_propset")
+id = "painted_b"
+builder = "painted_tall"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 1
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 3
+seed_offset = 2
+tints = PackedColorArray(1, 1, 1, 1, 0.75, 1, 1.05, 1, 1.05, 0.95, 0.7, 1, 0.85, 0.85, 1.15, 1, 1.1, 0.85, 0.95, 1)
+
+[sub_resource type="Resource" id="Resource_painted_thin"]
+script = ExtResource("2_propset")
+id = "painted_thin"
+builder = "painted_narrow"
+footprint = 3.0
+frontage_spacing = 4.0
+frontage_phase = 0
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 1
+seed_offset = 3
+tints = PackedColorArray(1, 1, 1, 1, 0.75, 1, 1.05, 1, 1.05, 0.95, 0.7, 1, 0.85, 0.85, 1.15, 1, 1.1, 0.85, 0.95, 1)
+
+[sub_resource type="Resource" id="Resource_wind_cypress"]
+script = ExtResource("2_propset")
+id = "wind_cypress"
+builder = "wind_cypress"
+density = 5.0
+band_min = 1.0
+band_max = 40.0
+scale_min = 0.85
+scale_max = 1.25
+footprint = 3.2
+seed_offset = 4
+clustering = 0.4
+cluster_max = 3
+cluster_radius = 8.0
+cast_shadow = true
+chunk_size = 120.0
+sway = 0.006
+tints = PackedColorArray(1, 1, 1, 1, 0.9, 1, 0.92, 1)
+
+[sub_resource type="Resource" id="Resource_cable_car"]
+script = ExtResource("2_propset")
+id = "cable_car"
+builder = "cable_car"
+density = 2.5
+band_min = 0.3
+band_max = 1.4
+scale_min = 1.0
+scale_max = 1.0
+footprint = 2.2
+seed_offset = 5
+face_road = true
+clustering = 0.0
+cluster_max = 1
+cast_shadow = true
+visibility_range = 120.0
+chunk_size = 90.0
+
+[sub_resource type="Resource" id="Resource_painted_block"]
+script = ExtResource("2_propset")
+id = "painted_block"
+builder = "painted_tall"
+density = 20.0
+band_min = 24.0
+band_max = 80.0
+scale_min = 1.0
+scale_max = 1.4
+footprint = 8.0
+seed_offset = 6
+clustering = 0.3
+cluster_max = 3
+cluster_radius = 16.0
+cast_shadow = true
+chunk_size = 140.0
+tints = PackedColorArray(1, 1, 1, 1, 0.75, 1, 1.05, 1, 1.05, 0.95, 0.7, 1, 0.85, 0.85, 1.15, 1, 1.1, 0.85, 0.95, 1)
+
+[sub_resource type="Resource" id="Life_flock"]
+script = ExtResource("9_lifespec")
+kind = "gull"
+motion = "circle"
+count = 10
+anchor = "flock"
+seed_offset = 77
+
+[sub_resource type="Resource" id="Life_boats"]
+script = ExtResource("9_lifespec")
+kind = "sailboat"
+motion = "sail"
+count = 3
+anchor = "red_bridge"
+shadows = true
+seed_offset = 206
+in_view = true
+
+[sub_resource type="Resource" id="Life_jet"]
+script = ExtResource("9_lifespec")
+kind = "jet"
+motion = "flypast"
+count = 1
+height = 56.0
+size = 0.6
+interval = 45.0
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_whale"]
+script = ExtResource("9_lifespec")
+kind = "whale_spout"
+motion = "sail"
+count = 1
+anchor = "red_bridge"
+size = 1.5
+seed_offset = 204
+in_view = true
+
+[sub_resource type="Resource" id="Life_sea_lions"]
+script = ExtResource("9_lifespec")
+kind = "sea_lion_rock"
+motion = "wander"
+count = 1
+anchor = "red_bridge#0"
+size = 1.5
+radius = 0.0
+hop = 0.08
+seed_offset = 203
+in_view = true
+
+[sub_resource type="Resource" id="Resource_office"]
+script = ExtResource("2_propset")
+id = "san_francisco_office"
+builder = "san_francisco_office"
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+footprint = 6.0
+cast_shadow = true
+chunk_size = 90.0
+seed_offset = 31
+frontage = true
+frontage_spacing = 12.5
+frontage_depth = 10.0
+frontage_every = 6
+frontage_phase = 2
+
+[sub_resource type="Resource" id="Resource_eatery"]
+script = ExtResource("2_propset")
+id = "san_francisco_seafood"
+builder = "san_francisco_seafood"
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+footprint = 6.0
+cast_shadow = true
+chunk_size = 90.0
+tints = PackedColorArray(0.949, 0.757, 0.306, 1, 0.561, 0.757, 0.831, 1, 0.910, 0.627, 0.659, 1, 0.710, 0.851, 0.612, 1)
+seed_offset = 32
+frontage = true
+frontage_spacing = 12.5
+frontage_depth = 10.0
+frontage_every = 6
+frontage_phase = 5
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_office"), SubResource("Resource_eatery"), SubResource("Resource_painted_a"), SubResource("Resource_painted_b"), SubResource("Resource_painted_thin"), SubResource("Resource_wind_cypress"), SubResource("Resource_cable_car"), SubResource("Resource_painted_block")])
+hill_trees = 120
+hill_height = 1.0
+mountains = false
+hill_colors = PackedColorArray(0.478, 0.604, 0.416, 1, 0.416, 0.541, 0.369, 1, 0.541, 0.659, 0.471, 1)
+ground_tones = PackedColorArray(0.659, 0.651, 0.627, 1, 0.706, 0.698, 0.675, 1, 0.612, 0.604, 0.58, 1)
+landmarks = PackedStringArray()
+sea = true
+sea_heading = 270.0
+sea_arc = 120.0
+skyline = true
+skyline_colors = PackedColorArray(0.784, 0.8, 0.831, 1, 0.831, 0.847, 0.871, 1)
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_flock"), SubResource("Life_jet"), SubResource("Life_whale"), SubResource("Life_sea_lions"), SubResource("Life_boats")])

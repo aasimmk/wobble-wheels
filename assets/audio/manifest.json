@@ -1,0 +1,940 @@
+{
+  "sounds": [
+    {
+      "id": "engine_loop",
+      "path": "assets/audio/sfx/engine_loop.wav",
+      "seconds": 1.0,
+      "loop": true,
+      "peak_dbfs": -11.84,
+      "rms_dbfs": -19.0
+    },
+    {
+      "id": "skid_loop",
+      "path": "assets/audio/sfx/skid_loop.wav",
+      "seconds": 0.8,
+      "loop": true,
+      "peak_dbfs": -10.49,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "wind_loop",
+      "path": "assets/audio/sfx/wind_loop.wav",
+      "seconds": 2.0,
+      "loop": true,
+      "peak_dbfs": -8.73,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "countdown_beep",
+      "path": "assets/audio/sfx/countdown_beep.wav",
+      "seconds": 0.18,
+      "loop": false,
+      "peak_dbfs": -13.49,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "go",
+      "path": "assets/audio/sfx/go.wav",
+      "seconds": 0.5,
+      "loop": false,
+      "peak_dbfs": -10.29,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "lap",
+      "path": "assets/audio/sfx/lap.wav",
+      "seconds": 0.5,
+      "loop": false,
+      "peak_dbfs": -9.43,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "final_lap",
+      "path": "assets/audio/sfx/final_lap.wav",
+      "seconds": 1.0,
+      "loop": false,
+      "peak_dbfs": -7.79,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "finish_jingle",
+      "path": "assets/audio/sfx/finish_jingle.wav",
+      "seconds": 2.9,
+      "loop": false,
+      "peak_dbfs": -6.75,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "wall_bump",
+      "path": "assets/audio/sfx/wall_bump.wav",
+      "seconds": 0.25,
+      "loop": false,
+      "peak_dbfs": -8.13,
+      "rms_dbfs": -18.03
+    },
+    {
+      "id": "car_bump",
+      "path": "assets/audio/sfx/car_bump.wav",
+      "seconds": 0.3,
+      "loop": false,
+      "peak_dbfs": -6.59,
+      "rms_dbfs": -18.02
+    },
+    {
+      "id": "reset_poof",
+      "path": "assets/audio/sfx/reset_poof.wav",
+      "seconds": 0.5,
+      "loop": false,
+      "peak_dbfs": -6.89,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "boost",
+      "path": "assets/audio/sfx/boost.wav",
+      "seconds": 0.8,
+      "loop": false,
+      "peak_dbfs": -7.4,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "star",
+      "path": "assets/audio/sfx/star.wav",
+      "seconds": 0.35,
+      "loop": false,
+      "peak_dbfs": -8.39,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "bonus_star",
+      "path": "assets/audio/sfx/bonus_star.wav",
+      "seconds": 0.7,
+      "loop": false,
+      "peak_dbfs": -8.23,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "splash",
+      "path": "assets/audio/sfx/splash.wav",
+      "seconds": 0.6,
+      "loop": false,
+      "peak_dbfs": -6.28,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "boing",
+      "path": "assets/audio/sfx/boing.wav",
+      "seconds": 0.5,
+      "loop": false,
+      "peak_dbfs": -8.68,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "whoosh",
+      "path": "assets/audio/sfx/whoosh.wav",
+      "seconds": 0.5,
+      "loop": false,
+      "peak_dbfs": -7.1,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "land",
+      "path": "assets/audio/sfx/land.wav",
+      "seconds": 0.35,
+      "loop": false,
+      "peak_dbfs": -7.42,
+      "rms_dbfs": -18.02
+    },
+    {
+      "id": "ui_move",
+      "path": "assets/audio/sfx/ui_move.wav",
+      "seconds": 0.06,
+      "loop": false,
+      "peak_dbfs": -16.26,
+      "rms_dbfs": -22.0
+    },
+    {
+      "id": "ui_select",
+      "path": "assets/audio/sfx/ui_select.wav",
+      "seconds": 0.15,
+      "loop": false,
+      "peak_dbfs": -10.89,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "ui_back",
+      "path": "assets/audio/sfx/ui_back.wav",
+      "seconds": 0.15,
+      "loop": false,
+      "peak_dbfs": -11.33,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "ui_join",
+      "path": "assets/audio/sfx/ui_join.wav",
+      "seconds": 0.3,
+      "loop": false,
+      "peak_dbfs": -11.02,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "ui_toggle",
+      "path": "assets/audio/sfx/ui_toggle.wav",
+      "seconds": 0.08,
+      "loop": false,
+      "peak_dbfs": -10.88,
+      "rms_dbfs": -22.05
+    },
+    {
+      "id": "slider_tick",
+      "path": "assets/audio/sfx/slider_tick.wav",
+      "seconds": 0.04,
+      "loop": false,
+      "peak_dbfs": -14.22,
+      "rms_dbfs": -26.2
+    },
+    {
+      "id": "wrong_way",
+      "path": "assets/audio/sfx/wrong_way.wav",
+      "seconds": 0.5,
+      "loop": false,
+      "peak_dbfs": -11.4,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "pause",
+      "path": "assets/audio/sfx/pause.wav",
+      "seconds": 0.25,
+      "loop": false,
+      "peak_dbfs": -13.24,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "unpause",
+      "path": "assets/audio/sfx/unpause.wav",
+      "seconds": 0.25,
+      "loop": false,
+      "peak_dbfs": -13.26,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "big_engine_loop",
+      "path": "assets/audio/sfx/big_engine_loop.wav",
+      "seconds": 1.0,
+      "loop": true,
+      "peak_dbfs": -10.45,
+      "rms_dbfs": -19.0
+    },
+    {
+      "id": "jet_loop",
+      "path": "assets/audio/sfx/jet_loop.wav",
+      "seconds": 2.0,
+      "loop": true,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "boost_truck",
+      "path": "assets/audio/sfx/boost_truck.wav",
+      "seconds": 0.8,
+      "loop": false,
+      "peak_dbfs": -8.86,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "boost_flyer",
+      "path": "assets/audio/sfx/boost_flyer.wav",
+      "seconds": 0.7,
+      "loop": false,
+      "peak_dbfs": -6.85,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "boost_jet",
+      "path": "assets/audio/sfx/boost_jet.wav",
+      "seconds": 0.8,
+      "loop": false,
+      "peak_dbfs": -7.33,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "land_truck",
+      "path": "assets/audio/sfx/land_truck.wav",
+      "seconds": 0.55,
+      "loop": false,
+      "peak_dbfs": -6.94,
+      "rms_dbfs": -18.01
+    },
+    {
+      "id": "land_flyer",
+      "path": "assets/audio/sfx/land_flyer.wav",
+      "seconds": 0.45,
+      "loop": false,
+      "peak_dbfs": -6.86,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "land_jet",
+      "path": "assets/audio/sfx/land_jet.wav",
+      "seconds": 0.3,
+      "loop": false,
+      "peak_dbfs": -6.32,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "life_plane",
+      "path": "assets/audio/sfx/life_plane.wav",
+      "seconds": 3.0,
+      "loop": false,
+      "peak_dbfs": -10.89,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "life_splash",
+      "path": "assets/audio/sfx/life_splash.wav",
+      "seconds": 0.7,
+      "loop": false,
+      "peak_dbfs": -7.11,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "life_gull",
+      "path": "assets/audio/sfx/life_gull.wav",
+      "seconds": 0.9,
+      "loop": false,
+      "peak_dbfs": -12.77,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "crush",
+      "path": "assets/audio/sfx/crush.wav",
+      "seconds": 0.55,
+      "loop": false,
+      "peak_dbfs": -6.81,
+      "rms_dbfs": -18.02
+    },
+    {
+      "id": "air_horn",
+      "path": "assets/audio/sfx/air_horn.wav",
+      "seconds": 0.9,
+      "loop": false,
+      "peak_dbfs": -10.32,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "cheer",
+      "path": "assets/audio/sfx/cheer.wav",
+      "seconds": 1.6,
+      "loop": false,
+      "peak_dbfs": -6.4,
+      "rms_dbfs": -18.0
+    },
+    {
+      "id": "music_menu",
+      "path": "assets/audio/music/music_menu.wav",
+      "seconds": 38.4,
+      "loop": true,
+      "peak_dbfs": -8.91,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_race",
+      "path": "assets/audio/music/music_race.wav",
+      "seconds": 27.4286,
+      "loop": true,
+      "peak_dbfs": -7.73,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_race_layer",
+      "path": "assets/audio/music/music_race_layer.wav",
+      "seconds": 27.4286,
+      "loop": true,
+      "peak_dbfs": -14.19,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_results",
+      "path": "assets/audio/music/music_results.wav",
+      "seconds": 16.0,
+      "loop": true,
+      "peak_dbfs": -7.69,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_beach",
+      "path": "assets/audio/music/music_beach.wav",
+      "seconds": 33.1034,
+      "loop": true,
+      "peak_dbfs": -6.38,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_beach_layer",
+      "path": "assets/audio/music/music_beach_layer.wav",
+      "seconds": 33.1034,
+      "loop": true,
+      "peak_dbfs": -7.97,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_paris",
+      "path": "assets/audio/music/music_paris.wav",
+      "seconds": 30.0,
+      "loop": true,
+      "peak_dbfs": -6.56,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_paris_layer",
+      "path": "assets/audio/music/music_paris_layer.wav",
+      "seconds": 30.0,
+      "loop": true,
+      "peak_dbfs": -8.57,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_jungle",
+      "path": "assets/audio/music/music_jungle.wav",
+      "seconds": 30.9677,
+      "loop": true,
+      "peak_dbfs": -5.92,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_jungle_layer",
+      "path": "assets/audio/music/music_jungle_layer.wav",
+      "seconds": 30.9677,
+      "loop": true,
+      "peak_dbfs": -10.72,
+      "rms_dbfs": -24.5
+    },
+    {
+      "id": "music_space",
+      "path": "assets/audio/music/music_space.wav",
+      "seconds": 34.2857,
+      "loop": true,
+      "peak_dbfs": -7.58,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_space_layer",
+      "path": "assets/audio/music/music_space_layer.wav",
+      "seconds": 34.2857,
+      "loop": true,
+      "peak_dbfs": -6.52,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_arctic",
+      "path": "assets/audio/music/music_arctic.wav",
+      "seconds": 32.0,
+      "loop": true,
+      "peak_dbfs": -6.08,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_arctic_layer",
+      "path": "assets/audio/music/music_arctic_layer.wav",
+      "seconds": 32.0,
+      "loop": true,
+      "peak_dbfs": -6.73,
+      "rms_dbfs": -24.5
+    },
+    {
+      "id": "music_london",
+      "path": "assets/audio/music/music_london.wav",
+      "seconds": 29.0909,
+      "loop": true,
+      "peak_dbfs": -6.7,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_london_layer",
+      "path": "assets/audio/music/music_london_layer.wav",
+      "seconds": 29.0909,
+      "loop": true,
+      "peak_dbfs": -9.91,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_new_york",
+      "path": "assets/audio/music/music_new_york.wav",
+      "seconds": 28.2353,
+      "loop": true,
+      "peak_dbfs": -8.21,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_new_york_layer",
+      "path": "assets/audio/music/music_new_york_layer.wav",
+      "seconds": 28.2353,
+      "loop": true,
+      "peak_dbfs": -9.29,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_desert_canyon",
+      "path": "assets/audio/music/music_desert_canyon.wav",
+      "seconds": 32.5424,
+      "loop": true,
+      "peak_dbfs": -5.64,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_desert_canyon_layer",
+      "path": "assets/audio/music/music_desert_canyon_layer.wav",
+      "seconds": 32.5424,
+      "loop": true,
+      "peak_dbfs": -8.9,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_volcano",
+      "path": "assets/audio/music/music_volcano.wav",
+      "seconds": 30.4762,
+      "loop": true,
+      "peak_dbfs": -6.11,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_volcano_layer",
+      "path": "assets/audio/music/music_volcano_layer.wav",
+      "seconds": 30.4762,
+      "loop": true,
+      "peak_dbfs": -8.24,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_candy_land",
+      "path": "assets/audio/music/music_candy_land.wav",
+      "seconds": 29.0909,
+      "loop": true,
+      "peak_dbfs": -8.22,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_candy_land_layer",
+      "path": "assets/audio/music/music_candy_land_layer.wav",
+      "seconds": 29.0909,
+      "loop": true,
+      "peak_dbfs": -8.37,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_toy_room",
+      "path": "assets/audio/music/music_toy_room.wav",
+      "seconds": 32.0,
+      "loop": true,
+      "peak_dbfs": -5.66,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_toy_room_layer",
+      "path": "assets/audio/music/music_toy_room_layer.wav",
+      "seconds": 32.0,
+      "loop": true,
+      "peak_dbfs": -13.75,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_tokyo",
+      "path": "assets/audio/music/music_tokyo.wav",
+      "seconds": 27.8261,
+      "loop": true,
+      "peak_dbfs": -8.34,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_tokyo_layer",
+      "path": "assets/audio/music/music_tokyo_layer.wav",
+      "seconds": 27.8261,
+      "loop": true,
+      "peak_dbfs": -10.72,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_sydney",
+      "path": "assets/audio/music/music_sydney.wav",
+      "seconds": 30.9677,
+      "loop": true,
+      "peak_dbfs": -8.19,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_sydney_layer",
+      "path": "assets/audio/music/music_sydney_layer.wav",
+      "seconds": 30.9677,
+      "loop": true,
+      "peak_dbfs": -7.17,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_rome",
+      "path": "assets/audio/music/music_rome.wav",
+      "seconds": 28.6567,
+      "loop": true,
+      "peak_dbfs": -5.56,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_rome_layer",
+      "path": "assets/audio/music/music_rome_layer.wav",
+      "seconds": 28.6567,
+      "loop": true,
+      "peak_dbfs": -6.49,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_cairo",
+      "path": "assets/audio/music/music_cairo.wav",
+      "seconds": 33.1034,
+      "loop": true,
+      "peak_dbfs": -8.29,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_cairo_layer",
+      "path": "assets/audio/music/music_cairo_layer.wav",
+      "seconds": 33.1034,
+      "loop": true,
+      "peak_dbfs": -10.82,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_dino_valley",
+      "path": "assets/audio/music/music_dino_valley.wav",
+      "seconds": 34.2857,
+      "loop": true,
+      "peak_dbfs": -6.09,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_dino_valley_layer",
+      "path": "assets/audio/music/music_dino_valley_layer.wav",
+      "seconds": 34.2857,
+      "loop": true,
+      "peak_dbfs": -7.1,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_underwater",
+      "path": "assets/audio/music/music_underwater.wav",
+      "seconds": 38.4,
+      "loop": true,
+      "peak_dbfs": -11.3,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_underwater_layer",
+      "path": "assets/audio/music/music_underwater_layer.wav",
+      "seconds": 38.4,
+      "loop": true,
+      "peak_dbfs": -8.38,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_dubai",
+      "path": "assets/audio/music/music_dubai.wav",
+      "seconds": 31.4754,
+      "loop": true,
+      "peak_dbfs": -7.22,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_dubai_layer",
+      "path": "assets/audio/music/music_dubai_layer.wav",
+      "seconds": 31.4754,
+      "loop": true,
+      "peak_dbfs": -10.96,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_agra",
+      "path": "assets/audio/music/music_agra.wav",
+      "seconds": 34.9091,
+      "loop": true,
+      "peak_dbfs": -7.16,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_agra_layer",
+      "path": "assets/audio/music/music_agra_layer.wav",
+      "seconds": 34.9091,
+      "loop": true,
+      "peak_dbfs": -11.05,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_mumbai",
+      "path": "assets/audio/music/music_mumbai.wav",
+      "seconds": 29.5385,
+      "loop": true,
+      "peak_dbfs": -7.74,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_mumbai_layer",
+      "path": "assets/audio/music/music_mumbai_layer.wav",
+      "seconds": 29.5385,
+      "loop": true,
+      "peak_dbfs": -10.58,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_rio",
+      "path": "assets/audio/music/music_rio.wav",
+      "seconds": 30.0,
+      "loop": true,
+      "peak_dbfs": -7.42,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_rio_layer",
+      "path": "assets/audio/music/music_rio_layer.wav",
+      "seconds": 30.0,
+      "loop": true,
+      "peak_dbfs": -10.02,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_san_francisco",
+      "path": "assets/audio/music/music_san_francisco.wav",
+      "seconds": 30.9677,
+      "loop": true,
+      "peak_dbfs": -8.41,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_san_francisco_layer",
+      "path": "assets/audio/music/music_san_francisco_layer.wav",
+      "seconds": 30.9677,
+      "loop": true,
+      "peak_dbfs": -10.53,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "music_arena",
+      "path": "assets/audio/music/music_arena.wav",
+      "seconds": 29.0909,
+      "loop": true,
+      "peak_dbfs": -6.31,
+      "rms_dbfs": -20.0
+    },
+    {
+      "id": "music_arena_layer",
+      "path": "assets/audio/music/music_arena_layer.wav",
+      "seconds": 29.0909,
+      "loop": true,
+      "peak_dbfs": -9.78,
+      "rms_dbfs": -23.0
+    },
+    {
+      "id": "ambient_waves",
+      "path": "assets/audio/ambient/ambient_waves.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -11.74,
+      "rms_dbfs": -26.0
+    },
+    {
+      "id": "ambient_city",
+      "path": "assets/audio/ambient/ambient_city.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.77,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_jungle",
+      "path": "assets/audio/ambient/ambient_jungle.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -13.56,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_space",
+      "path": "assets/audio/ambient/ambient_space.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -19.77,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_wind",
+      "path": "assets/audio/ambient/ambient_wind.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -13.37,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_london",
+      "path": "assets/audio/ambient/ambient_london.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.69,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_harbour",
+      "path": "assets/audio/ambient/ambient_harbour.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -13.12,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_rain",
+      "path": "assets/audio/ambient/ambient_rain.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -15.23,
+      "rms_dbfs": -29.0
+    },
+    {
+      "id": "ambient_snow",
+      "path": "assets/audio/ambient/ambient_snow.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -17.23,
+      "rms_dbfs": -31.0
+    },
+    {
+      "id": "ambient_desert",
+      "path": "assets/audio/ambient/ambient_desert.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -13.5,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_volcano",
+      "path": "assets/audio/ambient/ambient_volcano.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.57,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_candy",
+      "path": "assets/audio/ambient/ambient_candy.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.13,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_toy_room",
+      "path": "assets/audio/ambient/ambient_toy_room.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.73,
+      "rms_dbfs": -29.0
+    },
+    {
+      "id": "ambient_tokyo",
+      "path": "assets/audio/ambient/ambient_tokyo.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.79,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_sydney",
+      "path": "assets/audio/ambient/ambient_sydney.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -12.31,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_rome",
+      "path": "assets/audio/ambient/ambient_rome.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -15.14,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_cairo",
+      "path": "assets/audio/ambient/ambient_cairo.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.54,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_dino",
+      "path": "assets/audio/ambient/ambient_dino.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -13.98,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_underwater",
+      "path": "assets/audio/ambient/ambient_underwater.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.41,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_dubai",
+      "path": "assets/audio/ambient/ambient_dubai.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.66,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_agra",
+      "path": "assets/audio/ambient/ambient_agra.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.17,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_mumbai",
+      "path": "assets/audio/ambient/ambient_mumbai.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.06,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_rio",
+      "path": "assets/audio/ambient/ambient_rio.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -11.96,
+      "rms_dbfs": -27.0
+    },
+    {
+      "id": "ambient_san_francisco",
+      "path": "assets/audio/ambient/ambient_san_francisco.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -14.8,
+      "rms_dbfs": -28.0
+    },
+    {
+      "id": "ambient_crowd",
+      "path": "assets/audio/ambient/ambient_crowd.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -12.57,
+      "rms_dbfs": -25.0
+    },
+    {
+      "id": "ambient_crowd_dome",
+      "path": "assets/audio/ambient/ambient_crowd_dome.wav",
+      "seconds": 12.0,
+      "loop": true,
+      "peak_dbfs": -13.12,
+      "rms_dbfs": -25.0
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://tracks/themes/arena_snow.tres" id="theme"]
+[ext_resource type="Script" path="res://tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://tracks/features/dirt_jump.gd" id="jump"]
+[ext_resource type="Script" path="res://tracks/features/crush_cars.gd" id="crush"]
+[ext_resource type="Script" path="res://tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://tracks/features/surface_zone.gd" id="zone"]
+[ext_resource type="Resource" path="res://tracks/features/surfaces/ice.tres" id="ice"]
+
+[sub_resource type="Resource" id="Resource_0"]
+script = ExtResource("jump")
+distance = 16.0
+offset = -3.0
+width = 8.0
+height = 1.4
+length = 8.0
+shape = 0
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("jump")
+distance = 42.0
+offset = -3.0
+width = 8.0
+height = 1.4
+length = 8.0
+shape = 0
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("stars")
+distance = 52.0
+offset = -3.0
+count = 3
+spacing = 3.0
+height = 1.6
+arc = 0.6
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("zone")
+distance = 172.0
+offset = -4.0
+surface = ExtResource("ice")
+length = 36.0
+width = 8.0
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("crush")
+distance = 220.0
+offset = 3.8
+count = 4
+columns = 2
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("stars")
+distance = 232.0
+offset = -3.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("boost")
+distance = 62.0
+offset = 3.0
+
+[sub_resource type="Resource" id="Resource_7"]
+script = ExtResource("boost")
+distance = 190.0
+offset = 3.0
+
+[node name="ArenaSnow" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(-36, 26, -12, 26, 12, 26, 36, 26, 55, 22, 68, 10, 72, -4, 66, -18, 52, -26, 30, -28, 6, -28, -18, -28, -40, -27, -62, -20, -71, 0, -62, 20)
+road_width = 16.0
+verge_width = 4.0
+kerb_radius = 0.0
+features = Array[ExtResource("feature")]([SubResource("Resource_0"), SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7")])

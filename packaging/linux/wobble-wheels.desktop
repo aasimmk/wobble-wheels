@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wobble Wheels
+Comment=A toy-car racing game for ages 6 to 9
+Exec=WobbleWheels.x86_64
+Icon=wobble-wheels
+Terminal=false
+Categories=Game;ArcadeGame;KidsGame;
+Keywords=racing;cars;kids;split-screen;

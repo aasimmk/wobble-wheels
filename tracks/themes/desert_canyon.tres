@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="WorldTheme" format=3]
+
+[ext_resource type="Script" path="res://tracks/themes/world_theme.gd" id="1_theme"]
+[ext_resource type="Shader" path="res://tracks/sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://tracks/materials/sand.gdshader" id="3_ground"]
+[ext_resource type="Resource" path="res://tracks/scenery/desert_canyon.tres" id="4_scenery"]
+
+[resource]
+script = ExtResource("1_theme")
+sky_shader = ExtResource("2_sky")
+ground_shader = ExtResource("3_ground")
+scenery = ExtResource("4_scenery")
+sky_params = Dictionary[StringName, Variant]({&"cloud_color": Color(1, 0.965, 0.918, 1), &"cloud_shade": Color(0.91, 0.788, 0.69, 1)})
+ground_params = Dictionary[StringName, Variant]({&"sand_light": Color(0.91, 0.725, 0.494, 1), &"sand_dark": Color(0.831, 0.612, 0.384, 1), &"packed_color": Color(0.769, 0.533, 0.314, 1), &"cloud_strength": 0.15})
+sky_top_color = Color(0.247, 0.561, 0.847, 1)
+sky_horizon_color = Color(0.965, 0.863, 0.706, 1)
+sky_ground_color = Color(0.851, 0.643, 0.424, 1)
+cloud_cover = 0.15
+time_of_day = 0
+sun_angle = Vector2(-62, 40)
+sun_color = Color(1, 0.941, 0.839, 1)
+sun_energy = 1.55
+ambient_color = Color(1, 0.941, 0.863, 1)
+ambient_energy = 0.55
+ambient_sky_contribution = 0.3
+exposure = 1.15
+saturation = 1.12
+contrast = 1.06
+fog_color = Color(0.949, 0.839, 0.706, 1)
+fog_density = 0.55
+fog_begin = 80
+fog_end = 520
+fog_curve = 1.6
+road_color = Color(0.55, 0.42, 0.33, 1)
+line_color = Color(0.984, 0.945, 0.863, 1)
+kerb_colors = PackedColorArray(0.91, 0.341, 0.29, 1, 0.984, 0.945, 0.863, 1)
+barrier_style = 1
+barrier_colors = PackedColorArray(0.169, 0.176, 0.259, 1, 0.91, 0.341, 0.29, 1)
+verge_plants = false
+music = &"desert_canyon"
+ambient_loop = "res://assets/audio/ambient/ambient_desert.wav"
+ambient_volume_db = -15
+display_name = "Desert Canyon"
+world_color = Color(0.914, 0.584, 0.416, 1)
+group = 0
+tile_icon = &"cactus"
+map_position = Vector2(0.5, 0.5)

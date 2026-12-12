@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://tracks/themes/rome.tres" id="theme"]
+[ext_resource type="Script" path="res://tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://tracks/features/surface_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://tracks/landmarks/landmark.gd" id="landmark"]
+[ext_resource type="Resource" path="res://tracks/features/surfaces/cobbles.tres" id="cobbles"]
+[ext_resource type="Script" path="res://tracks/features/ramp.gd" id="g4_ramp"]
+
+[sub_resource type="Resource" id="Resource_stars0"]
+script = ExtResource("stars")
+distance = 30.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_zone1"]
+script = ExtResource("zone")
+distance = 80.0
+offset = -2.75
+surface = ExtResource("cobbles")
+length = 30.0
+width = 4.0
+
+[sub_resource type="Resource" id="Resource_stars2"]
+script = ExtResource("stars")
+distance = 160.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost3"]
+script = ExtResource("boost")
+distance = 240.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars4"]
+script = ExtResource("stars")
+distance = 300.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars5"]
+script = ExtResource("stars")
+distance = 420.0
+offset = 2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost6"]
+script = ExtResource("boost")
+distance = 500.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars7"]
+script = ExtResource("stars")
+distance = 570.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_zone8"]
+script = ExtResource("zone")
+distance = 650.0
+offset = 2.75
+surface = ExtResource("cobbles")
+length = 30.0
+width = 4.0
+
+[sub_resource type="Resource" id="Resource_stars9"]
+script = ExtResource("stars")
+distance = 700.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_ramp0"]
+script = ExtResource("g4_ramp")
+distance = 592.0
+offset = -2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_stars1"]
+script = ExtResource("stars")
+distance = 601.0
+offset = -2.5
+count = 3
+height = 1.6
+arc = 0.6
+
+[node name="Rome" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 55, 55, 55, 110, 55, 150, 40, 168, 5, 160, -35, 130, -60, 90, -62, 50, -50, 20, -60, -5, -90, -40, -110, -80, -100, -100, -60, -95, -15, -65, 30)
+road_width = 11.0
+verge_width = 4.0
+features = Array[ExtResource("feature")]([SubResource("Resource_stars0"), SubResource("Resource_zone1"), SubResource("Resource_stars2"), SubResource("Resource_boost3"), SubResource("Resource_stars4"), SubResource("Resource_stars5"), SubResource("Resource_boost6"), SubResource("Resource_stars7"), SubResource("Resource_zone8"), SubResource("Resource_stars9"), SubResource("Resource_g4_ramp0"), SubResource("Resource_g4_stars1")])
+
+[node name="Arena" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 222, 0, 40)
+kind = &"arena"
+focus_distances = PackedFloat32Array(15)
+clear_view = true
+
+[node name="Aqueduct" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"aqueduct"
+at_distance = 610.0
+
+[node name="Piazza" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"fountain_piazza"
+at_distance = 700.0
+side_offset = 32.0

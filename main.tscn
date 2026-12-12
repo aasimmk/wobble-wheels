@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://cars/car.tscn" id="2_car"]
+[ext_resource type="Script" path="res://cars/chase_camera.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://ui/debug/input_debug.tscn" id="4_debug"]
+[ext_resource type="Script" path="res://ui/debug/tuning_panel.gd" id="5_tuning"]
+[ext_resource type="Script" path="res://ui/hud/star_counter.gd" id="6_stars"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Car" parent="." instance=ExtResource("2_car")]
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+script = ExtResource("3_camera")
+car_path = NodePath("../Car")
+
+[node name="InputDebug" parent="." instance=ExtResource("4_debug")]
+visible = false
+
+[node name="TuningPanel" type="CanvasLayer" parent="."]
+script = ExtResource("5_tuning")
+car_path = NodePath("../Car")
+
+[node name="StarCounter" type="CanvasLayer" parent="."]
+script = ExtResource("6_stars")
+car_path = NodePath("../Car")

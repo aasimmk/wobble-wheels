@@ -1,0 +1,114 @@
+# Tests every push to main and every pull request: imports the project with
+# Godot 4.7.2, checks that every script and shader compiles, then runs the
+# smoke tests. The release workflow calls this first, so nothing is built from
+# a tree that fails it.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_BASE: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+  GODOT_ZIP: Godot_v4.7.2-stable_linux.x86_64.zip
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Cache Godot
+        id: godot-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/godot-bin
+          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
+
+      - name: Download Godot, checked against SHA-512
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot-dl ~/godot-bin
+          cd ~/godot-dl
+          curl -fsSLO "$GODOT_BASE/SHA512-SUMS.txt"
+          curl -fsSLO "$GODOT_BASE/$GODOT_ZIP"
+          grep " $GODOT_ZIP\$" SHA512-SUMS.txt | sha512sum --check --strict
+          unzip -q "$GODOT_ZIP" -d ~/godot-bin
+
+      - name: Put Godot on the path
+        run: |
+          set -euo pipefail
+          bin="$(find ~/godot-bin -maxdepth 1 -type f -name 'Godot_v*_linux.x86_64' | head -n 1)"
+          test -n "$bin"
+          chmod +x "$bin"
+          echo "GODOT=$bin" >> "$GITHUB_ENV"
+          "$bin" --version
+
+      - name: Import
+        run: |
+          set -o pipefail
+          "$GODOT" --headless --path . --import 2>&1 | tee import.log
+          # The first import prints errors for classes it has not seen yet, so
+          # a second pass must be clean.
+          "$GODOT" --headless --path . --import 2>&1 | tee import2.log
+          .github/scripts/log_errors.sh import2.log
+
+      - name: Every script compiles
+        run: |
+          set -o pipefail
+          "$GODOT" --headless --path . --script res://tests/compile_scripts.gd 2>&1 | tee scripts.log
+          .github/scripts/log_errors.sh scripts.log
+
+      - name: Every shader compiles
+        run: |
+          set -o pipefail
+          "$GODOT" --headless --path . --script res://tests/compile_shaders.gd 2>&1 | tee shaders.log
+          .github/scripts/log_errors.sh shaders.log
+
+      - name: Smoke tests
+        run: |
+          set -uo pipefail
+          failed=()
+          for t in input drive track race ai settings ui_layout audio feel scenery quality theme roster life weather; do
+            echo "::group::${t}_smoke"
+            start=$SECONDS
+            "$GODOT" --headless --fixed-fps 60 --path . "res://tests/${t}_smoke.tscn" > "${t}.log" 2>&1
+            code=$?
+            cat "${t}.log"
+            echo "::endgroup::"
+            if [ "$code" -ne 0 ]; then
+              echo "::error title=${t}_smoke::exited with code $code"
+              failed+=("$t")
+            elif ! .github/scripts/log_errors.sh "${t}.log"; then
+              echo "::error title=${t}_smoke::logged an error"
+              failed+=("$t")
+            fi
+            echo "${t}_smoke: exit $code in $((SECONDS - start)) s"
+          done
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "Failed: ${failed[*]}"
+            exit 1
+          fi
+
+      - name: Keep the logs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-logs
+          path: "*.log"
+          retention-days: 7

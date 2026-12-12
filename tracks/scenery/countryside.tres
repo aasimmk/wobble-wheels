@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="Scenery" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_round"]
+script = ExtResource("2_propset")
+id = "tree_round"
+builder = "tree_round"
+density = 12.0
+band_min = 2.0
+band_max = 42.0
+scale_min = 0.8
+scale_max = 1.25
+clustering = 0.7
+cluster_max = 6
+cluster_radius = 9.0
+footprint = 2.4
+cast_shadow = true
+chunk_size = 130.0
+sway = 0.025
+tints = PackedColorArray(1, 1, 1, 1, 0.9, 1, 0.85, 1, 1.1, 1.05, 0.85, 1, 1.15, 1.0, 0.7, 1)
+seed_offset = 1
+
+[sub_resource type="Resource" id="Resource_pine"]
+script = ExtResource("2_propset")
+id = "tree_pine"
+builder = "tree_pine"
+density = 9.0
+band_min = 4.0
+band_max = 46.0
+scale_min = 0.85
+scale_max = 1.35
+clustering = 0.85
+cluster_max = 7
+cluster_radius = 8.0
+footprint = 2.1
+cast_shadow = true
+chunk_size = 130.0
+sway = 0.015
+tints = PackedColorArray(1, 1, 1, 1, 0.9, 1.05, 0.95, 1, 1.1, 1.05, 0.9, 1)
+seed_offset = 2
+
+[sub_resource type="Resource" id="Resource_small"]
+script = ExtResource("2_propset")
+id = "tree_small"
+builder = "tree_small"
+density = 8.0
+band_min = 1.5
+band_max = 20.0
+scale_min = 0.85
+scale_max = 1.2
+clustering = 0.5
+cluster_max = 4
+cluster_radius = 6.0
+footprint = 1.3
+cast_shadow = true
+visibility_range = 160.0
+chunk_size = 90.0
+sway = 0.03
+tints = PackedColorArray(1, 1, 1, 1, 1.2, 1.0, 0.55, 1, 1.25, 0.85, 0.45, 1, 0.9, 1.05, 0.9, 1)
+seed_offset = 3
+
+[sub_resource type="Resource" id="Resource_bush"]
+script = ExtResource("2_propset")
+id = "bush"
+builder = "bush"
+density = 16.0
+band_min = 1.0
+band_max = 16.0
+scale_min = 0.8
+scale_max = 1.4
+clustering = 0.6
+cluster_max = 5
+cluster_radius = 4.0
+footprint = 1.3
+cast_shadow = false
+visibility_range = 110.0
+chunk_size = 70.0
+tints = PackedColorArray(1, 1, 1, 1, 1.12, 1.05, 0.8, 1, 0.88, 0.98, 0.92, 1)
+seed_offset = 4
+
+[sub_resource type="Resource" id="Resource_flowers"]
+script = ExtResource("2_propset")
+id = "flower_patch"
+builder = "flower_patch"
+density = 10.0
+band_min = 1.0
+band_max = 9.0
+scale_min = 0.8
+scale_max = 1.3
+clustering = 0.4
+cluster_max = 3
+cluster_radius = 3.0
+footprint = 1.3
+cast_shadow = false
+visibility_range = 60.0
+chunk_size = 50.0
+seed_offset = 5
+
+[sub_resource type="Resource" id="Life_flock"]
+script = ExtResource("9_lifespec")
+kind = "bird"
+motion = "circle"
+count = 10
+colors = PackedColorArray(0.239, 0.231, 0.290, 1)
+anchor = "flock"
+seed_offset = 77
+
+[sub_resource type="Resource" id="Life_butterflies"]
+script = ExtResource("9_lifespec")
+kind = "butterfly"
+motion = "hover"
+count = 28
+anchor = "flowers"
+seed_offset = 55
+
+[sub_resource type="Resource" id="Life_balloon"]
+script = ExtResource("9_lifespec")
+kind = "balloon"
+motion = "drift"
+count = 1
+anchor = "sky"
+shadows = true
+seed_offset = 13
+
+[sub_resource type="Resource" id="Life_banner"]
+script = ExtResource("9_lifespec")
+kind = "banner_plane_star"
+motion = "flypast"
+count = 1
+height = 36.0
+speed = 0.8
+interval = 55.0
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_ducks"]
+script = ExtResource("9_lifespec")
+kind = "duck"
+motion = "wander"
+count = 4
+anchor = "lake"
+speed = 0.4
+size = 1.6
+radius = 1.5
+hop = 0.04
+seed_offset = 202
+
+[sub_resource type="Resource" id="Life_fish"]
+script = ExtResource("9_lifespec")
+kind = "leap_fish"
+motion = "leap"
+count = 3
+anchor = "lake"
+size = 1.4
+interval = 7.0
+seed_offset = 203
+in_view = true
+skip_tracks = PackedStringArray("greybox_03")
+
+[sub_resource type="Resource" id="Life_bees"]
+script = ExtResource("9_lifespec")
+kind = "bee"
+motion = "hover"
+count = 12
+anchor = "flowers"
+seed_offset = 204
+in_view = true
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_round"), SubResource("Resource_pine"), SubResource("Resource_small"), SubResource("Resource_bush"), SubResource("Resource_flowers")])
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_flock"), SubResource("Life_butterflies"), SubResource("Life_balloon"), SubResource("Life_banner"), SubResource("Life_ducks"), SubResource("Life_fish"), SubResource("Life_bees")])

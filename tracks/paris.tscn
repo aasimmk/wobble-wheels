@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://tracks/themes/paris.tres" id="theme"]
+[ext_resource type="Script" path="res://tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://tracks/features/surface_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://tracks/features/crossing.gd" id="crossing"]
+[ext_resource type="Script" path="res://tracks/landmarks/landmark.gd" id="landmark"]
+[ext_resource type="Resource" path="res://tracks/features/surfaces/cobbles.tres" id="surface"]
+[ext_resource type="Script" path="res://tracks/features/ramp.gd" id="g4_ramp"]
+
+[sub_resource type="Resource" id="Resource_crossing0"]
+script = ExtResource("crossing")
+distance = 40.0
+
+[sub_resource type="Resource" id="Resource_boost1"]
+script = ExtResource("boost")
+distance = 150.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_crossing2"]
+script = ExtResource("crossing")
+distance = 250.0
+
+[sub_resource type="Resource" id="Resource_stars3"]
+script = ExtResource("stars")
+distance = 330.0
+offset = 0.0
+count = 5
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_crossing4"]
+script = ExtResource("crossing")
+distance = 520.0
+
+[sub_resource type="Resource" id="Resource_zone5"]
+script = ExtResource("zone")
+distance = 590.0
+offset = -2.5
+surface = ExtResource("surface")
+length = 45.0
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_boost6"]
+script = ExtResource("boost")
+distance = 655.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars7"]
+script = ExtResource("stars")
+distance = 688.0
+offset = 0.0
+count = 3
+spacing = 5.0
+
+[sub_resource type="Resource" id="Resource_g4_ramp0"]
+script = ExtResource("g4_ramp")
+distance = 430.0
+offset = 2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_stars1"]
+script = ExtResource("stars")
+distance = 439.0
+offset = 2.5
+count = 3
+height = 1.6
+arc = 0.6
+
+[node name="Paris" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 60, 0, 0, 0, -50, 12, -78, 45, -88, 100, -88, 160, -88, 205, -78, 232, -50, 240, -10, 228, 30, 200, 52, 160, 60, 125, 80, 85, 92, 45, 95, 15, 85)
+road_width = 11.0
+verge_width = 4.0
+features = Array[ExtResource("feature")]([SubResource("Resource_crossing0"), SubResource("Resource_boost1"), SubResource("Resource_crossing2"), SubResource("Resource_stars3"), SubResource("Resource_crossing4"), SubResource("Resource_zone5"), SubResource("Resource_boost6"), SubResource("Resource_stars7"), SubResource("Resource_g4_ramp0"), SubResource("Resource_g4_stars1")])
+
+[node name="Tower" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"iron_tower"
+at_distance = 270.0
+focus_distances = PackedFloat32Array(180)
+
+[node name="River" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"river"
+at_distance = 60.0
+side_offset = -26.0
+
+[node name="Arch" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190, 0, -10)
+kind = &"triumph_arch"
+
+[node name="Basilica" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0, -230)
+kind = &"hill_basilica"
+size = 1.2

@@ -1,0 +1,253 @@
+[gd_resource type="Resource" script_class="Scenery" format=3]
+
+[ext_resource type="Script" path="res://tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_terrace"]
+script = ExtResource("2_propset")
+id = "terrace"
+builder = "lace_terrace"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 0
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 4
+seed_offset = 1
+tints = PackedColorArray(1, 1, 1, 1, 0.95, 0.85, 0.75, 1, 0.85, 0.95, 1.05, 1, 1.05, 1, 0.85, 1)
+
+[sub_resource type="Resource" id="Resource_slim_terrace"]
+script = ExtResource("2_propset")
+id = "slim_terrace"
+builder = "lace_terrace_narrow"
+footprint = 3.0
+frontage_spacing = 4.0
+frontage_phase = 0
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 1
+seed_offset = 2
+tints = PackedColorArray(1, 1, 1, 1, 0.95, 0.85, 0.75, 1, 0.85, 0.95, 1.05, 1, 1.05, 1, 0.85, 1)
+
+[sub_resource type="Resource" id="Resource_fig_tree"]
+script = ExtResource("2_propset")
+id = "fig_tree"
+builder = "fig_tree"
+density = 3.5
+band_min = 4.0
+band_max = 40.0
+scale_min = 0.8
+scale_max = 1.2
+footprint = 5.5
+seed_offset = 3
+clustering = 0.2
+cluster_max = 2
+cluster_radius = 12.0
+cast_shadow = true
+chunk_size = 140.0
+sway = 0.006
+tints = PackedColorArray(1, 1, 1, 1, 0.92, 1, 0.88, 1)
+
+[sub_resource type="Resource" id="Resource_jacaranda"]
+script = ExtResource("2_propset")
+id = "jacaranda"
+builder = "jacaranda"
+density = 6.0
+band_min = 0.5
+band_max = 1.5
+scale_min = 0.9
+scale_max = 1.15
+footprint = 3.0
+seed_offset = 4
+clustering = 0.0
+cluster_max = 1
+cast_shadow = true
+chunk_size = 100.0
+sway = 0.012
+tints = PackedColorArray(1, 1, 1, 1, 1.05, 0.95, 1.05, 1, 0.95, 0.95, 1.08, 1)
+
+[sub_resource type="Resource" id="Resource_surf_rack"]
+script = ExtResource("2_propset")
+id = "surf_rack"
+builder = "surf_rack"
+density = 2.0
+band_min = 0.3
+band_max = 1.2
+scale_min = 1.0
+scale_max = 1.0
+footprint = 1.6
+seed_offset = 5
+face_road = true
+clustering = 0.0
+cluster_max = 1
+cast_shadow = true
+visibility_range = 100.0
+chunk_size = 80.0
+
+[sub_resource type="Resource" id="Resource_harbour_block"]
+script = ExtResource("2_propset")
+id = "harbour_block"
+builder = "harbour_block"
+density = 20.0
+band_min = 24.0
+band_max = 80.0
+scale_min = 0.9
+scale_max = 1.5
+footprint = 8.5
+seed_offset = 6
+clustering = 0.3
+cluster_max = 3
+cluster_radius = 16.0
+cast_shadow = true
+chunk_size = 140.0
+
+[sub_resource type="Resource" id="Life_flock"]
+script = ExtResource("9_lifespec")
+kind = "cockatoo"
+motion = "circle"
+count = 12
+anchor = "flock"
+seed_offset = 77
+
+[sub_resource type="Resource" id="Life_boats"]
+script = ExtResource("9_lifespec")
+kind = "sailboat"
+motion = "sail"
+count = 4
+anchor = "shell_hall"
+shadows = true
+seed_offset = 206
+in_view = true
+
+[sub_resource type="Resource" id="Life_seaplane"]
+script = ExtResource("9_lifespec")
+kind = "seaplane"
+motion = "flypast"
+count = 1
+height = 40.0
+interval = 50.0
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_ferry"]
+script = ExtResource("9_lifespec")
+kind = "ferry"
+motion = "sail"
+count = 1
+anchor = "shell_hall"
+size = 0.8
+seed_offset = 204
+in_view = true
+
+[sub_resource type="Resource" id="Life_dolphins"]
+script = ExtResource("9_lifespec")
+kind = "dolphin"
+motion = "leap"
+count = 4
+anchor = "shell_hall"
+size = 2.0
+interval = 6.0
+seed_offset = 202
+in_view = true
+
+[sub_resource type="Resource" id="Life_pelicans"]
+script = ExtResource("9_lifespec")
+kind = "pelican"
+motion = "wander"
+count = 3
+anchor = "ground_ring"
+size = 1.6
+radius = 0.0
+hop = 0.03
+wiggle = 0.08
+seed_offset = 203
+in_view = true
+
+[sub_resource type="Resource" id="Resource_terrace_2"]
+script = ExtResource("2_propset")
+id = "veranda_terrace"
+builder = "lace_terrace"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 1
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 4
+seed_offset = 21
+tints = PackedColorArray(1, 1, 1, 1, 0.95, 0.85, 0.75, 1, 0.85, 0.95, 1.05, 1, 1.05, 1, 0.85, 1)
+
+[sub_resource type="Resource" id="Resource_office"]
+script = ExtResource("2_propset")
+id = "sydney_office"
+builder = "sydney_office"
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+footprint = 6.0
+cast_shadow = true
+chunk_size = 90.0
+seed_offset = 31
+frontage = true
+frontage_spacing = 12.5
+frontage_depth = 10.0
+frontage_every = 4
+frontage_phase = 2
+
+[sub_resource type="Resource" id="Resource_eatery"]
+script = ExtResource("2_propset")
+id = "sydney_fish"
+builder = "sydney_fish"
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+footprint = 6.0
+cast_shadow = true
+chunk_size = 90.0
+tints = PackedColorArray(0.494, 0.784, 0.890, 1, 0.965, 0.835, 0.361, 1, 0.659, 0.835, 0.729, 1, 0.961, 0.651, 0.651, 1)
+seed_offset = 32
+frontage = true
+frontage_spacing = 12.5
+frontage_depth = 10.0
+frontage_every = 4
+frontage_phase = 3
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_terrace_2"), SubResource("Resource_office"), SubResource("Resource_eatery"), SubResource("Resource_terrace"), SubResource("Resource_slim_terrace"), SubResource("Resource_fig_tree"), SubResource("Resource_jacaranda"), SubResource("Resource_surf_rack"), SubResource("Resource_harbour_block")])
+hill_trees = 60
+hill_height = 0.4
+mountains = false
+hill_colors = PackedColorArray(0.435, 0.627, 0.376, 1, 0.373, 0.565, 0.329, 1, 0.478, 0.675, 0.408, 1)
+ground_tones = PackedColorArray(0.604, 0.596, 0.565, 1, 0.659, 0.651, 0.62, 1, 0.706, 0.698, 0.667, 1)
+landmarks = PackedStringArray()
+sea = true
+sea_heading = 90.0
+sea_arc = 170.0
+skyline = true
+skyline_colors = PackedColorArray(0.722, 0.784, 0.847, 1, 0.784, 0.831, 0.878, 1)
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_flock"), SubResource("Life_seaplane"), SubResource("Life_ferry"), SubResource("Life_dolphins"), SubResource("Life_pelicans"), SubResource("Life_boats")])

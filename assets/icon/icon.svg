@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Wobble Wheels app icon: the chase-camera view of the red racer, as in a race.
+       Master artwork: tools/make_icons.sh renders icon.ico from this file.
+       Colours follow ui/kit/ui_theme.gd (INK 1d3557, ACCENT ffd23f, player red e63946). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fb4ea"/><stop offset="1" stop-color="#d6eef8"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="32" y="32" width="960" height="960" rx="210"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#sky)"/>
+    <g fill="#ffffff" opacity="0.85">
+      <ellipse cx="230" cy="230" rx="130" ry="34"/><ellipse cx="300" cy="205" rx="80" ry="34"/>
+      <ellipse cx="780" cy="170" rx="110" ry="28"/>
+    </g>
+    <!-- low-poly mountains, two-tone facets -->
+    <path d="M-20 520 L150 330 L300 520 Z" fill="#c4d3e2"/><path d="M150 330 L300 520 L190 520 Z" fill="#aabdd2"/>
+    <path d="M220 520 L420 300 L600 520 Z" fill="#cbd8e6"/><path d="M420 300 L600 520 L470 520 Z" fill="#b0c2d6"/>
+    <path d="M520 520 L760 320 L960 520 Z" fill="#c4d3e2"/><path d="M760 320 L960 520 L800 520 Z" fill="#aabdd2"/>
+    <path d="M860 520 L1000 380 L1100 520 Z" fill="#cbd8e6"/>
+    <path d="M130 350 L150 330 L172 358 L152 352 Z" fill="#ffffff"/>
+    <path d="M395 328 L420 300 L448 334 L422 326 Z" fill="#ffffff"/>
+    <path d="M735 341 L760 320 L786 345 L760 338 Z" fill="#ffffff"/>
+    <!-- green hills -->
+    <path d="M-20 600 L-20 505 L180 470 L360 515 L512 490 L700 520 L880 470 L1044 500 L1044 600 Z" fill="#86cf63"/>
+    <path d="M180 470 L360 515 L250 520 Z M700 520 L880 470 L840 525 Z" fill="#6fbb52"/>
+    <rect x="-20" y="560" width="1064" height="480" fill="#7cc65b"/>
+    <!-- road in perspective with kerbs -->
+    <path d="M480 505 L544 505 L1180 1044 L-156 1044 Z" fill="#9a9ea8"/>
+    <path d="M480 505 L-156 1044" stroke="#ffffff" stroke-width="44"/>
+    <path d="M480 505 L-156 1044" stroke="#e63946" stroke-width="44" stroke-dasharray="40 40"/>
+    <path d="M544 505 L1180 1044" stroke="#ffffff" stroke-width="44"/>
+    <path d="M544 505 L1180 1044" stroke="#e63946" stroke-width="44" stroke-dasharray="40 40"/>
+    <g fill="#ffffff">
+      <path d="M507 520 L517 520 L519 545 L505 545 Z"/>
+      <path d="M502 575 L522 575 L526 625 L498 625 Z"/>
+    </g>
+    <!-- speed lines -->
+    <g stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.8">
+      <line x1="90" y1="300" x2="200" y2="390"/><line x1="934" y1="300" x2="824" y2="390"/>
+      <line x1="60" y1="430" x2="150" y2="480"/><line x1="964" y1="430" x2="874" y2="480"/>
+    </g>
+    <!-- star, as on the HUD star counter -->
+    <path transform="translate(840 190) rotate(12)" d="M0 -92 L27 -35 L88 -28 L41 14 L55 75 L0 44 L-55 75 L-41 14 L-88 -28 L-27 -35 Z"
+          fill="#ffd23f" stroke="#1d3557" stroke-width="16" stroke-linejoin="round"/>
+    <!-- shadow -->
+    <ellipse cx="512" cy="900" rx="320" ry="44" fill="#000000" opacity="0.25"/>
+    <!-- open-wheel racer from behind -->
+    <g stroke="#1d3557" stroke-width="18" stroke-linejoin="round">
+      <rect x="236" y="660" width="150" height="240" rx="44" fill="#2b2f3a"/>
+      <rect x="638" y="660" width="150" height="240" rx="44" fill="#2b2f3a"/>
+      <path d="M330 730 L694 730 L700 840 Q700 870 670 870 L354 870 Q324 870 324 840 Z" fill="#e63946"/>
+      <path d="M420 870 L430 640 L594 640 L604 870 Z" fill="#e63946"/>
+      <circle cx="512" cy="610" r="74" fill="#ffd23f"/>
+      <path d="M404 520 L404 620 M620 520 L620 620" fill="none" stroke-width="22"/>
+      <rect x="236" y="480" width="552" height="76" rx="20" fill="#e63946"/>
+      <rect x="470" y="800" width="84" height="38" rx="10" fill="#ff8a93"/>
+    </g>
+    <g fill="#ffffff">
+      <rect x="250" y="508" width="524" height="20"/>
+      <path d="M470 870 L476 660 L494 660 L490 870 Z"/><path d="M534 870 L530 660 L548 660 L554 870 Z"/>
+      <path d="M470 560 Q512 540 554 560 L554 580 Q512 562 470 580 Z"/>
+    </g>
+    <g fill="#ffffff" opacity="0.35">
+      <rect x="262" y="690" width="22" height="170" rx="11"/><rect x="664" y="690" width="22" height="170" rx="11"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="WorldTheme" format=3]
+
+[ext_resource type="Script" path="res://tracks/themes/world_theme.gd" id="1_theme"]
+[ext_resource type="Shader" path="res://tracks/sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://tracks/materials/grass.gdshader" id="3_ground"]
+[ext_resource type="Resource" path="res://tracks/scenery/dino_valley.tres" id="4_scenery"]
+[ext_resource type="Resource" path="res://tracks/weather/shower.tres" id="w_weather"]
+
+[resource]
+script = ExtResource("1_theme")
+weather = ExtResource("w_weather")
+sky_shader = ExtResource("2_sky")
+ground_shader = ExtResource("3_ground")
+scenery = ExtResource("4_scenery")
+sky_params = Dictionary[StringName, Variant]({&"cloud_color": Color(1, 0.98, 0.941, 1), &"cloud_shade": Color(0.847, 0.847, 0.753, 1)})
+ground_params = Dictionary[StringName, Variant]({&"green_dark": Color(0.373, 0.604, 0.259, 1), &"green_mid": Color(0.435, 0.659, 0.298, 1), &"green_light": Color(0.51, 0.722, 0.353, 1), &"worn_color": Color(0.722, 0.659, 0.471, 1)})
+sky_top_color = Color(0.353, 0.604, 0.847, 1)
+sky_horizon_color = Color(0.91, 0.941, 0.831, 1)
+sky_ground_color = Color(0.435, 0.659, 0.31, 1)
+cloud_cover = 0.4
+time_of_day = 0
+sun_angle = Vector2(-46, 60)
+sun_color = Color(1, 0.949, 0.847, 1)
+sun_energy = 1.45
+ambient_color = Color(0.957, 0.973, 0.91, 1)
+ambient_energy = 0.58
+ambient_sky_contribution = 0.3
+exposure = 1.17
+saturation = 1.15
+contrast = 1.04
+fog_color = Color(0.875, 0.91, 0.816, 1)
+fog_density = 0.6
+fog_begin = 70
+fog_end = 520
+fog_curve = 1.6
+road_color = Color(0.5, 0.42, 0.34, 1)
+line_color = Color(0.984, 0.965, 0.91, 1)
+kerb_colors = PackedColorArray(0.878, 0.565, 0.227, 1, 0.984, 0.965, 0.91, 1)
+barrier_style = 1
+barrier_colors = PackedColorArray(0.541, 0.416, 0.259, 1, 0.878, 0.565, 0.227, 1)
+verge_plants = true
+music = &"dino_valley"
+ambient_loop = "res://assets/audio/ambient/ambient_dino.wav"
+ambient_volume_db = -15
+display_name = "Dino Valley"
+world_color = Color(0.486, 0.702, 0.416, 1)
+group = 0
+tile_icon = &"dinosaur"
+map_position = Vector2(0.5, 0.5)

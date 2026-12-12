@@ -1,0 +1,367 @@
+[gd_resource type="Resource" script_class="SoundBank" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_bank.gd" id="1_6ww1x"]
+[ext_resource type="Script" path="res://audio/sound_def.gd" id="2_v8qxh"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/engine_loop.wav" id="3_0whnn"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/skid_loop.wav" id="4_o7tl2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/countdown_beep.wav" id="5_wt7vu"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/go.wav" id="6_qyx42"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/lap.wav" id="7_wvp7j"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/final_lap.wav" id="8_33nk5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/finish_jingle.wav" id="9_wiyda"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/wrong_way.wav" id="10_4mxob"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/wall_bump.wav" id="11_hfjof"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/car_bump.wav" id="12_xxruc"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/reset_poof.wav" id="13_pj01a"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boost.wav" id="14_ch06f"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/star.wav" id="15_h56fe"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/bonus_star.wav" id="16_pmulp"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/splash.wav" id="17_0cua4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boing.wav" id="18_kn8bo"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/whoosh.wav" id="19_6cwj0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/land.wav" id="20_sc1ir"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_move.wav" id="21_dcgdb"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_select.wav" id="22_w7tvc"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_back.wav" id="23_j23s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_join.wav" id="24_75pk3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_toggle.wav" id="25_buks5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slider_tick.wav" id="26_f881e"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pause.wav" id="27_cqpy6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/unpause.wav" id="28_8fpic"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/crush.wav" id="38_pj01a"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/life_plane.wav" id="38_pmulp"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/life_splash.wav" id="39_0cua4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/air_horn.wav" id="39_ch06f"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cheer.wav" id="40_h56fe"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/life_gull.wav" id="40_kn8bo"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/wind_loop.wav" id="40_wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/big_engine_loop.wav" id="41_bigeng"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jet_loop.wav" id="42_jet"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boost_truck.wav" id="43_btruck"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boost_flyer.wav" id="44_bflyer"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/boost_jet.wav" id="45_bjet"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/land_truck.wav" id="46_ltruck"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/land_flyer.wav" id="47_lflyer"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/land_jet.wav" id="48_ljet"]
+
+[sub_resource type="Resource" id="Resource_pmulp"]
+script = ExtResource("2_v8qxh")
+id = &"engine_loop"
+streams = Array[AudioStream]([ExtResource("3_0whnn")])
+volume_db = -4.0
+bus = &"Engines"
+max_voices = 4
+
+[sub_resource type="Resource" id="Resource_0cua4"]
+script = ExtResource("2_v8qxh")
+id = &"skid_loop"
+streams = Array[AudioStream]([ExtResource("4_o7tl2")])
+volume_db = -6.0
+
+[sub_resource type="Resource" id="Resource_kn8bo"]
+script = ExtResource("2_v8qxh")
+id = &"countdown_beep"
+streams = Array[AudioStream]([ExtResource("5_wt7vu")])
+max_voices = 1
+
+[sub_resource type="Resource" id="Resource_6cwj0"]
+script = ExtResource("2_v8qxh")
+id = &"go"
+streams = Array[AudioStream]([ExtResource("6_qyx42")])
+max_voices = 1
+
+[sub_resource type="Resource" id="Resource_sc1ir"]
+script = ExtResource("2_v8qxh")
+id = &"lap"
+streams = Array[AudioStream]([ExtResource("7_wvp7j")])
+cooldown = 0.5
+
+[sub_resource type="Resource" id="Resource_dcgdb"]
+script = ExtResource("2_v8qxh")
+id = &"final_lap"
+streams = Array[AudioStream]([ExtResource("8_33nk5")])
+max_voices = 1
+cooldown = 1.0
+
+[sub_resource type="Resource" id="Resource_w7tvc"]
+script = ExtResource("2_v8qxh")
+id = &"finish_jingle"
+streams = Array[AudioStream]([ExtResource("9_wiyda")])
+max_voices = 1
+cooldown = 2.0
+
+[sub_resource type="Resource" id="Resource_j23s0"]
+script = ExtResource("2_v8qxh")
+id = &"wrong_way"
+streams = Array[AudioStream]([ExtResource("10_4mxob")])
+volume_db = -2.0
+max_voices = 1
+cooldown = 1.5
+
+[sub_resource type="Resource" id="Resource_75pk3"]
+script = ExtResource("2_v8qxh")
+id = &"wall_bump"
+streams = Array[AudioStream]([ExtResource("11_hfjof")])
+volume_db = -2.0
+pitch_jitter = 0.08
+max_voices = 3
+cooldown = 0.12
+
+[sub_resource type="Resource" id="Resource_buks5"]
+script = ExtResource("2_v8qxh")
+id = &"car_bump"
+streams = Array[AudioStream]([ExtResource("12_xxruc")])
+volume_db = -2.0
+pitch_jitter = 0.08
+max_voices = 3
+cooldown = 0.12
+
+[sub_resource type="Resource" id="Resource_f881e"]
+script = ExtResource("2_v8qxh")
+id = &"reset_poof"
+streams = Array[AudioStream]([ExtResource("13_pj01a")])
+pitch_jitter = 0.05
+cooldown = 0.3
+
+[sub_resource type="Resource" id="Resource_cqpy6"]
+script = ExtResource("2_v8qxh")
+id = &"boost"
+streams = Array[AudioStream]([ExtResource("14_ch06f")])
+pitch_jitter = 0.03
+cooldown = 0.2
+
+[sub_resource type="Resource" id="Resource_8fpic"]
+script = ExtResource("2_v8qxh")
+id = &"star"
+streams = Array[AudioStream]([ExtResource("15_h56fe")])
+volume_db = -1.0
+pitch_jitter = 0.06
+max_voices = 3
+cooldown = 0.06
+
+[sub_resource type="Resource" id="Resource_7ad8n"]
+script = ExtResource("2_v8qxh")
+id = &"bonus_star"
+streams = Array[AudioStream]([ExtResource("16_pmulp")])
+max_voices = 1
+cooldown = 0.5
+
+[sub_resource type="Resource" id="Resource_vf5wj"]
+script = ExtResource("2_v8qxh")
+id = &"splash"
+streams = Array[AudioStream]([ExtResource("17_0cua4")])
+pitch_jitter = 0.08
+cooldown = 0.3
+
+[sub_resource type="Resource" id="Resource_grqmr"]
+script = ExtResource("2_v8qxh")
+id = &"boing"
+streams = Array[AudioStream]([ExtResource("18_kn8bo")])
+pitch_jitter = 0.08
+cooldown = 0.15
+
+[sub_resource type="Resource" id="Resource_q18wk"]
+script = ExtResource("2_v8qxh")
+id = &"whoosh"
+streams = Array[AudioStream]([ExtResource("19_6cwj0")])
+volume_db = -2.0
+pitch_jitter = 0.06
+cooldown = 0.3
+
+[sub_resource type="Resource" id="Resource_gnpnh"]
+script = ExtResource("2_v8qxh")
+id = &"land"
+streams = Array[AudioStream]([ExtResource("20_sc1ir")])
+volume_db = -1.0
+pitch_jitter = 0.06
+cooldown = 0.2
+
+[sub_resource type="Resource" id="Resource_vfy8c"]
+script = ExtResource("2_v8qxh")
+id = &"ui_move"
+streams = Array[AudioStream]([ExtResource("21_dcgdb")])
+volume_db = -4.0
+pitch_jitter = 0.03
+bus = &"UI"
+cooldown = 0.04
+
+[sub_resource type="Resource" id="Resource_hh1hr"]
+script = ExtResource("2_v8qxh")
+id = &"ui_select"
+streams = Array[AudioStream]([ExtResource("22_w7tvc")])
+volume_db = -2.0
+bus = &"UI"
+cooldown = 0.05
+
+[sub_resource type="Resource" id="Resource_ai53i"]
+script = ExtResource("2_v8qxh")
+id = &"ui_back"
+streams = Array[AudioStream]([ExtResource("23_j23s0")])
+volume_db = -2.0
+bus = &"UI"
+cooldown = 0.05
+
+[sub_resource type="Resource" id="Resource_klrau"]
+script = ExtResource("2_v8qxh")
+id = &"ui_join"
+streams = Array[AudioStream]([ExtResource("24_75pk3")])
+bus = &"UI"
+cooldown = 0.05
+
+[sub_resource type="Resource" id="Resource_3ishy"]
+script = ExtResource("2_v8qxh")
+id = &"ui_toggle"
+streams = Array[AudioStream]([ExtResource("25_buks5")])
+volume_db = -2.0
+bus = &"UI"
+cooldown = 0.05
+
+[sub_resource type="Resource" id="Resource_joh7v"]
+script = ExtResource("2_v8qxh")
+id = &"slider_tick"
+streams = Array[AudioStream]([ExtResource("26_f881e")])
+volume_db = -4.0
+bus = &"UI"
+max_voices = 1
+cooldown = 0.05
+
+[sub_resource type="Resource" id="Resource_0musn"]
+script = ExtResource("2_v8qxh")
+id = &"pause"
+streams = Array[AudioStream]([ExtResource("27_cqpy6")])
+volume_db = -2.0
+bus = &"UI"
+max_voices = 1
+cooldown = 0.1
+
+[sub_resource type="Resource" id="Resource_t3138"]
+script = ExtResource("2_v8qxh")
+id = &"unpause"
+streams = Array[AudioStream]([ExtResource("28_8fpic")])
+volume_db = -2.0
+bus = &"UI"
+max_voices = 1
+cooldown = 0.1
+
+[sub_resource type="Resource" id="Resource_jjff0"]
+script = ExtResource("2_v8qxh")
+id = &"wind_loop"
+streams = Array[AudioStream]([ExtResource("40_wind")])
+volume_db = -6.0
+
+[sub_resource type="Resource" id="Resource_ohbhn"]
+script = ExtResource("2_v8qxh")
+id = &"big_engine_loop"
+streams = Array[AudioStream]([ExtResource("41_bigeng")])
+volume_db = -4.0
+bus = &"Engines"
+max_voices = 1
+
+[sub_resource type="Resource" id="Resource_sdr4e"]
+script = ExtResource("2_v8qxh")
+id = &"jet_loop"
+streams = Array[AudioStream]([ExtResource("42_jet")])
+volume_db = -6.0
+bus = &"Engines"
+max_voices = 1
+
+[sub_resource type="Resource" id="Resource_ngef1"]
+script = ExtResource("2_v8qxh")
+id = &"boost_truck"
+streams = Array[AudioStream]([ExtResource("43_btruck")])
+pitch_jitter = 0.03
+cooldown = 0.2
+
+[sub_resource type="Resource" id="Resource_om1ut"]
+script = ExtResource("2_v8qxh")
+id = &"boost_flyer"
+streams = Array[AudioStream]([ExtResource("44_bflyer")])
+pitch_jitter = 0.03
+cooldown = 0.2
+
+[sub_resource type="Resource" id="Resource_bq8nf"]
+script = ExtResource("2_v8qxh")
+id = &"boost_jet"
+streams = Array[AudioStream]([ExtResource("45_bjet")])
+pitch_jitter = 0.03
+cooldown = 0.2
+
+[sub_resource type="Resource" id="Resource_hughy"]
+script = ExtResource("2_v8qxh")
+id = &"land_truck"
+streams = Array[AudioStream]([ExtResource("46_ltruck")])
+volume_db = -1.0
+pitch_jitter = 0.06
+cooldown = 0.2
+
+[sub_resource type="Resource" id="Resource_33v12"]
+script = ExtResource("2_v8qxh")
+id = &"land_flyer"
+streams = Array[AudioStream]([ExtResource("47_lflyer")])
+volume_db = -2.0
+pitch_jitter = 0.06
+cooldown = 0.2
+
+[sub_resource type="Resource" id="Resource_050eq"]
+script = ExtResource("2_v8qxh")
+id = &"land_jet"
+streams = Array[AudioStream]([ExtResource("48_ljet")])
+volume_db = -1.0
+pitch_jitter = 0.06
+cooldown = 0.2
+
+[sub_resource type="Resource" id="Resource_foa5c"]
+script = ExtResource("2_v8qxh")
+id = &"life_plane"
+streams = Array[AudioStream]([ExtResource("38_pmulp")])
+volume_db = -10.0
+pitch_jitter = 0.05
+max_voices = 1
+cooldown = 4.0
+
+[sub_resource type="Resource" id="Resource_61kfm"]
+script = ExtResource("2_v8qxh")
+id = &"life_splash"
+streams = Array[AudioStream]([ExtResource("39_0cua4")])
+volume_db = -10.0
+pitch_jitter = 0.08
+max_voices = 1
+cooldown = 2.0
+
+[sub_resource type="Resource" id="Resource_21ekq"]
+script = ExtResource("2_v8qxh")
+id = &"life_gull"
+streams = Array[AudioStream]([ExtResource("40_kn8bo")])
+volume_db = -10.0
+pitch_jitter = 0.08
+max_voices = 1
+cooldown = 6.0
+
+[sub_resource type="Resource" id="Resource_uvydp"]
+script = ExtResource("2_v8qxh")
+id = &"crush"
+streams = Array[AudioStream]([ExtResource("38_pj01a")])
+volume_db = -1.0
+pitch_jitter = 0.08
+max_voices = 3
+cooldown = 0.08
+
+[sub_resource type="Resource" id="Resource_arfs1"]
+script = ExtResource("2_v8qxh")
+id = &"air_horn"
+streams = Array[AudioStream]([ExtResource("39_ch06f")])
+volume_db = -2.0
+max_voices = 1
+cooldown = 1.0
+
+[sub_resource type="Resource" id="Resource_3wj7k"]
+script = ExtResource("2_v8qxh")
+id = &"cheer"
+streams = Array[AudioStream]([ExtResource("40_h56fe")])
+volume_db = -3.0
+max_voices = 1
+cooldown = 1.5
+
+[resource]
+script = ExtResource("1_6ww1x")
+sounds = Array[ExtResource("2_v8qxh")]([SubResource("Resource_pmulp"), SubResource("Resource_0cua4"), SubResource("Resource_kn8bo"), SubResource("Resource_6cwj0"), SubResource("Resource_sc1ir"), SubResource("Resource_dcgdb"), SubResource("Resource_w7tvc"), SubResource("Resource_j23s0"), SubResource("Resource_75pk3"), SubResource("Resource_buks5"), SubResource("Resource_f881e"), SubResource("Resource_cqpy6"), SubResource("Resource_8fpic"), SubResource("Resource_7ad8n"), SubResource("Resource_vf5wj"), SubResource("Resource_grqmr"), SubResource("Resource_q18wk"), SubResource("Resource_gnpnh"), SubResource("Resource_vfy8c"), SubResource("Resource_hh1hr"), SubResource("Resource_ai53i"), SubResource("Resource_klrau"), SubResource("Resource_3ishy"), SubResource("Resource_joh7v"), SubResource("Resource_0musn"), SubResource("Resource_t3138"), SubResource("Resource_jjff0"), SubResource("Resource_ohbhn"), SubResource("Resource_sdr4e"), SubResource("Resource_ngef1"), SubResource("Resource_om1ut"), SubResource("Resource_bq8nf"), SubResource("Resource_hughy"), SubResource("Resource_33v12"), SubResource("Resource_050eq"), SubResource("Resource_foa5c"), SubResource("Resource_61kfm"), SubResource("Resource_21ekq"), SubResource("Resource_uvydp"), SubResource("Resource_arfs1"), SubResource("Resource_3wj7k")])
