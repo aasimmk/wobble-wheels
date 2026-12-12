@@ -1,0 +1,62 @@
+# Builds and launches every release package without releasing anything, so a
+# broken export, AppImage, macOS app or Windows installer shows up when the
+# change lands instead of on release day. It runs on every push to main that
+# changes more than Markdown, on pull requests that touch the packaging, and
+# by hand from the Actions tab. The files are kept for 3 days.
+name: Packages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - LICENSE
+  pull_request:
+    paths:
+      - packaging/**
+      - export_presets.cfg
+      - project.godot
+      - build.sh
+      - assets/icon/**
+      - .github/workflows/build.yml
+      - .github/workflows/packages.yml
+      - .github/workflows/windows-installer.yml
+      - .github/scripts/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  version:
+    name: Read the version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read config/version from project.godot
+        id: v
+        run: |
+          set -euo pipefail
+          v="$(sed -n 's/^config\/version="\(.*\)"$/\1/p' project.godot | head -n 1)"
+          if ! [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::project.godot config/version must look like 1.2.3, got '$v'"
+            exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: version
+    uses: ./.github/workflows/build.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      retention-days: 3

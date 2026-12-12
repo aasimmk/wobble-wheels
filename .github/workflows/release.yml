@@ -1,6 +1,6 @@
-# Builds every release file from a version tag and puts them in a DRAFT
-# GitHub release. Nothing reaches players until the draft is checked and
-# published by hand.
+# Builds every release file from a version tag (CI first, then build.yml,
+# which also launches each build) and puts them in a DRAFT GitHub release.
+# Nothing reaches players until the draft is checked and published by hand.
 #
 #   git tag v0.1.0 && git push origin v0.1.0
 #
@@ -18,18 +18,6 @@ permissions:
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
-
-env:
-  GODOT_VERSION: "4.7.2"
-  GODOT_BASE: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
-  GODOT_ZIP: Godot_v4.7.2-stable_linux.x86_64.zip
-  TEMPLATES: Godot_v4.7.2-stable_export_templates.tpz
-  GODOT_COPYRIGHT: https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/COPYRIGHT.txt
-  # AppImage tooling, pinned to a release and checked by SHA-256.
-  APPIMAGETOOL_URL: https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
-  APPIMAGETOOL_SHA256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
-  RUNTIME_URL: https://github.com/AppImage/type2-runtime/releases/download/20251108/runtime-x86_64
-  RUNTIME_SHA256: 2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
 
 jobs:
   version:
@@ -56,152 +44,14 @@ jobs:
   test:
     uses: ./.github/workflows/ci.yml
 
-  export-linux-macos:
+  build:
     needs: [version, test]
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      VERSION: ${{ needs.version.outputs.version }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Cache Godot and the Linux and macOS export templates
-        id: godot-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/godot-bin
-            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
-          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64-templates-linux-macos
-
-      - name: Download Godot and export templates, checked against SHA-512
-        if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: |
-          set -euo pipefail
-          mkdir -p ~/godot-dl ~/godot-bin
-          cd ~/godot-dl
-          curl -fsSLO "$GODOT_BASE/SHA512-SUMS.txt"
-          curl -fsSLO "$GODOT_BASE/$GODOT_ZIP"
-          curl -fsSLO "$GODOT_BASE/$TEMPLATES"
-          grep -E " ($GODOT_ZIP|$TEMPLATES)\$" SHA512-SUMS.txt | sha512sum --check --strict
-          unzip -q "$GODOT_ZIP" -d ~/godot-bin
-          # Only the templates these two exports use, to keep the cache small.
-          tpl=~/.local/share/godot/export_templates/$GODOT_VERSION.stable
-          mkdir -p "$tpl"
-          unzip -j -q "$TEMPLATES" templates/version.txt templates/linux_release.x86_64 templates/macos.zip -d "$tpl"
-          rm -rf ~/godot-dl
-
-      - name: Put Godot on the path
-        run: |
-          set -euo pipefail
-          bin="$(find ~/godot-bin -maxdepth 1 -type f -name 'Godot_v*_linux.x86_64' | head -n 1)"
-          test -n "$bin"
-          chmod +x "$bin"
-          echo "GODOT=$bin" >> "$GITHUB_ENV"
-
-      - name: Stamp the version into the project and the macOS preset
-        run: |
-          set -euo pipefail
-          sed -i -E "s/^config\/version=\"[^\"]*\"/config\/version=\"$VERSION\"/" project.godot
-          grep -q "^config/version=\"$VERSION\"$" project.godot
-          sed -i -E "s/^application\/short_version=\"[^\"]*\"/application\/short_version=\"$VERSION\"/; s/^application\/version=\"[^\"]*\"/application\/version=\"$VERSION\"/" export_presets.cfg
-          grep -q "^application/short_version=\"$VERSION\"$" export_presets.cfg
-
-      - name: Import and export Linux and macOS
-        run: |
-          set -o pipefail
-          "$GODOT" --headless --path . --import > import.log 2>&1
-          "$GODOT" --headless --path . --import > import2.log 2>&1
-          mkdir -p export/linux export/macos
-          "$GODOT" --headless --path . --export-release "Linux" export/linux/WobbleWheels.x86_64 2>&1 | tee export-linux.log
-          "$GODOT" --headless --path . --export-release "macOS" export/macos/WobbleWheels.zip 2>&1 | tee export-macos.log
-          .github/scripts/log_errors.sh import2.log export-linux.log export-macos.log
-          test -x export/linux/WobbleWheels.x86_64
-          test -s export/macos/WobbleWheels.zip
-
-      - name: Run the Linux build headless
-        run: |
-          set -o pipefail
-          export/linux/WobbleWheels.x86_64 --headless --quit-after 120 > run.log 2>&1
-          .github/scripts/log_errors.sh run.log
-
-      - name: Gather the licence files shipped with every build
-        run: |
-          set -euo pipefail
-          mkdir -p notices
-          cp LICENSE notices/LICENSE.txt
-          cp THIRD_PARTY_NOTICES.md notices/
-          curl -fsSL "$GODOT_COPYRIGHT" -o notices/GODOT_COPYRIGHT.txt
-          test -s notices/GODOT_COPYRIGHT.txt
-
-      - name: Pack the Linux tar.gz
-        run: |
-          set -euo pipefail
-          name="WobbleWheels-$VERSION-linux-x86_64"
-          mkdir -p dist "stage/$name"
-          cp export/linux/WobbleWheels.x86_64 packaging/linux/wobble-wheels.desktop packaging/linux/wobble-wheels.png notices/* "stage/$name/"
-          tar -C stage -czf "dist/$name.tar.gz" "$name"
-
-      - name: Build the AppImage
-        run: |
-          set -euo pipefail
-          mkdir -p ~/appimage-tools
-          curl -fsSL "$APPIMAGETOOL_URL" -o ~/appimage-tools/appimagetool
-          curl -fsSL "$RUNTIME_URL" -o ~/appimage-tools/runtime-x86_64
-          echo "$APPIMAGETOOL_SHA256  $HOME/appimage-tools/appimagetool" | sha256sum --check --strict
-          echo "$RUNTIME_SHA256  $HOME/appimage-tools/runtime-x86_64" | sha256sum --check --strict
-          chmod +x ~/appimage-tools/appimagetool
-          app=AppDir
-          mkdir -p "$app/usr/bin" "$app/usr/share/applications" "$app/usr/share/icons/hicolor/256x256/apps" "$app/usr/share/doc/wobble-wheels"
-          cp export/linux/WobbleWheels.x86_64 "$app/usr/bin/"
-          cp packaging/linux/AppRun "$app/AppRun"
-          chmod +x "$app/AppRun"
-          cp packaging/linux/wobble-wheels.desktop "$app/"
-          cp packaging/linux/wobble-wheels.desktop "$app/usr/share/applications/"
-          cp packaging/linux/wobble-wheels.png "$app/"
-          cp packaging/linux/wobble-wheels.png "$app/usr/share/icons/hicolor/256x256/apps/"
-          ln -s wobble-wheels.png "$app/.DirIcon"
-          cp notices/* "$app/usr/share/doc/wobble-wheels/"
-          out="dist/WobbleWheels-$VERSION-linux-x86_64.AppImage"
-          # No FUSE on the runner, so the tool runs from its extracted copy.
-          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 ~/appimage-tools/appimagetool \
-            --no-appstream --runtime-file ~/appimage-tools/runtime-x86_64 "$app" "$out"
-          chmod +x "$out"
-          APPIMAGE_EXTRACT_AND_RUN=1 "$out" --headless --quit-after 60 > appimage-run.log 2>&1
-          .github/scripts/log_errors.sh appimage-run.log
-
-      - name: Pack the macOS zip
-        run: |
-          set -euo pipefail
-          out="dist/WobbleWheels-$VERSION-macos-universal.zip"
-          cp export/macos/WobbleWheels.zip "$out"
-          unzip -l "$out" | grep -q "Wobble Wheels.app/Contents/MacOS/"
-          (cd notices && zip -q -X "../$out" LICENSE.txt THIRD_PARTY_NOTICES.md GODOT_COPYRIGHT.txt)
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release-linux-macos
-          path: dist/*
-          if-no-files-found: error
-
-      - name: Keep the logs
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release-linux-macos-logs
-          path: "*.log"
-          retention-days: 7
-
-  export-windows:
-    needs: [version, test]
-    uses: ./.github/workflows/windows-installer.yml
+    uses: ./.github/workflows/build.yml
     with:
       version: ${{ needs.version.outputs.version }}
 
   publish:
-    needs: [version, export-linux-macos, export-windows]
+    needs: [version, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
