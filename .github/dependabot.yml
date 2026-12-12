@@ -1,0 +1,17 @@
+# Keeps the GitHub Actions used by the workflows up to date. Every action is
+# pinned to a commit SHA, so without this they would never move. Updates come
+# as one weekly pull request titled "ci: bump ...".
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]

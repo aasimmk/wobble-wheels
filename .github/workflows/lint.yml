@@ -1,0 +1,46 @@
+# Checks the workflows with actionlint (which also runs shellcheck on every
+# "run:" block) and the shell scripts with shellcheck, on pull requests that
+# change them.
+name: Lint
+
+on:
+  pull_request:
+    paths:
+      - .github/**
+      - "**.sh"
+      - packaging/linux/AppRun
+
+permissions:
+  contents: read
+
+env:
+  ACTIONLINT_VERSION: "1.7.12"
+  ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+
+jobs:
+  lint:
+    name: Workflows and scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download actionlint, checked by SHA-256
+        run: |
+          set -euo pipefail
+          tgz="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSLO "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/$tgz"
+          echo "$ACTIONLINT_SHA256  $tgz" | sha256sum --check --strict
+          tar -xzf "$tgz" actionlint
+          rm "$tgz"
+
+      - name: actionlint
+        run: ./actionlint -color
+
+      - name: shellcheck
+        run: |
+          set -euo pipefail
+          shellcheck --version | head -n 2
+          git ls-files '*.sh' packaging/linux/AppRun | xargs shellcheck
