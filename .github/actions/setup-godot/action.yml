@@ -1,0 +1,76 @@
+# Puts the official Godot build for this runner's system on the path as
+# $GODOT: Linux x86_64, macOS universal or Windows x86_64 (the console exe, so
+# output reaches the log). The download is checked against Godot's SHA-512
+# list and cached per system.
+name: Set up Godot
+description: Download, verify and cache Godot, and export GODOT
+
+inputs:
+  version:
+    description: Godot version, e.g. 4.7.2
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Pick the download for this system
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        case "$RUNNER_OS" in
+          Linux)   zip="Godot_v${VERSION}-stable_linux.x86_64.zip" ;;
+          macOS)   zip="Godot_v${VERSION}-stable_macos.universal.zip" ;;
+          Windows) zip="Godot_v${VERSION}-stable_win64.exe.zip" ;;
+          *) echo "::error::No Godot build for $RUNNER_OS"; exit 1 ;;
+        esac
+        {
+          echo "GODOT_DIR=$HOME/godot-bin"
+          echo "GODOT_ZIP=$zip"
+          echo "GODOT_BASE=https://github.com/godotengine/godot-builds/releases/download/${VERSION}-stable"
+        } >> "$GITHUB_ENV"
+
+    - name: Cache Godot
+      id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/godot-bin
+        key: godot-${{ inputs.version }}-${{ runner.os }}-${{ runner.arch }}
+
+    - name: Download Godot, checked against SHA-512
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        set -euo pipefail
+        dl="$RUNNER_TEMP/godot-dl"
+        mkdir -p "$dl" "$GODOT_DIR"
+        cd "$dl"
+        curl -fsSLO "$GODOT_BASE/SHA512-SUMS.txt"
+        curl -fsSLO "$GODOT_BASE/$GODOT_ZIP"
+        grep " $GODOT_ZIP\$" SHA512-SUMS.txt > want.txt
+        if command -v sha512sum > /dev/null; then
+          sha512sum --check --strict want.txt
+        else
+          shasum -a 512 --check want.txt
+        fi
+        case "$RUNNER_OS" in
+          Windows) 7z x -y -bd "-o$(cygpath -w "$GODOT_DIR")" "$GODOT_ZIP" > /dev/null ;;
+          macOS)   ditto -x -k "$GODOT_ZIP" "$GODOT_DIR" ;;
+          *)       unzip -q "$GODOT_ZIP" -d "$GODOT_DIR" ;;
+        esac
+        rm -rf "$dl"
+
+    - name: Put Godot on the path
+      shell: bash
+      run: |
+        set -euo pipefail
+        case "$RUNNER_OS" in
+          Linux)   bin="$(find "$GODOT_DIR" -maxdepth 1 -type f -name 'Godot_v*_linux.x86_64' | head -n 1)" ;;
+          macOS)   bin="$GODOT_DIR/Godot.app/Contents/MacOS/Godot" ;;
+          Windows) bin="$(find "$GODOT_DIR" -maxdepth 1 -type f -name 'Godot_v*_console.exe' | head -n 1)" ;;
+        esac
+        test -n "$bin" && test -f "$bin"
+        chmod +x "$bin"
+        echo "GODOT=$bin" >> "$GITHUB_ENV"
+        "$bin" --version
