@@ -1,0 +1,37 @@
+# Refuses a feat, fix, track or racer pull request that changes the game but
+# adds no line under "## [Unreleased]" in CHANGELOG.md, so the release notes
+# are written when the change is made (.github/scripts/check_changelog.sh).
+# The type comes from the title, so the check runs again when it is edited.
+name: Changelog
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Changelog line
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Check for a line under [Unreleased]
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+          type="${TITLE%%:*}"
+          # A pull request is checked out as a merge commit, so its first
+          # parent is the tip of the base branch.
+          if ! .github/scripts/check_changelog.sh "$type" HEAD^1 HEAD; then
+            echo "::error title=Changelog::a '$type' change to the game needs a line under '## [Unreleased]' in CHANGELOG.md"
+            exit 1
+          fi

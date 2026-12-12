@@ -28,6 +28,19 @@ Run every smoke test your change touches (the README's Tests table says what eac
 
 Look at the game as well as the tests: play a race, and for anything visual try two-player split-screen and the Low quality preset (`./run.sh --low`).
 
+### The changelog
+
+A `feat`, `fix`, `track` or `racer` pull request that changes the game itself adds a line under `## [Unreleased]` in `CHANGELOG.md`. Write it for players and parents, the way the existing entries read: say what they will notice, not which file changed.
+
+```markdown
+## [Unreleased]
+
+- A night version of Paris, with lit-up bridges.
+- Cars no longer get stuck on the ramp in the Jungle.
+```
+
+The CI check named "Changelog" refuses the pull request without that line. Changes that only touch tests, tools, workflows or Markdown don't need one, and neither do the other pull request types. When a version is released, these lines become its release notes.
+
 ## Code
 
 - GDScript only, with types on members, parameters and return values. Prefer `maxf`, `clampf` and `absf` to `max`, `clamp` and `abs`.
