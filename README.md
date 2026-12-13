@@ -11,6 +11,8 @@ A low-poly arcade racing game for children aged 6 to 9. Race cars, monster truck
 
 It is free and open source, with no ads, no accounts and no in-game purchases, and it does not connect to the internet.
 
+https://github.com/user-attachments/assets/1b617684-4564-4c1d-be5c-d194194fb99c
+
 ## Contents
 
 - [Download and install](#download-and-install)
