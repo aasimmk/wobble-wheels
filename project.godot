@@ -8,21 +8,25 @@ config_version=5
 config/name="Wobble Wheels"
 config/version="0.1.0"
 config/project_settings_override="user://render_override.cfg"
-run/main_scene="res://ui/menu/menu.tscn"
+run/main_scene="res://game/ui/menu/menu.tscn"
 config/icon="res://assets/icon/icon.svg"
 config/windows_native_icon="res://packaging/windows/icon.ico"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="res://game/audio/bus_layout.tres"
+
 [autoload]
 
-Settings="*res://autoload/settings.gd"
-Game="*res://autoload/game.gd"
-StarBank="*res://autoload/star_bank.gd"
-Trophies="*res://autoload/trophies.gd"
-InputRouter="*res://autoload/input_router.gd"
-DevTools="*res://autoload/dev_tools.gd"
-Sfx="*res://autoload/sfx.gd"
-Music="*res://autoload/music.gd"
+Settings="*res://game/autoload/settings.gd"
+Game="*res://game/autoload/game.gd"
+StarBank="*res://game/autoload/star_bank.gd"
+Trophies="*res://game/autoload/trophies.gd"
+InputRouter="*res://game/autoload/input_router.gd"
+DevTools="*res://game/autoload/dev_tools.gd"
+Sfx="*res://game/autoload/sfx.gd"
+Music="*res://game/autoload/music.gd"
 
 [display]
 

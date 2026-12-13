@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CarDef" format=3]
+
+[ext_resource type="Script" path="res://game/cars/car_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/cars/models/kessler_k7_model.gd" id="2_model"]
+[ext_resource type="Resource" path="res://game/cars/stats/kessler.tres" id="3_stats"]
+
+[resource]
+script = ExtResource("1_def")
+id = "kessler_k7"
+display_name = "Steinhau K7"
+maker = "Steinhau"
+car_class = "big executive saloon"
+model_script = ExtResource("2_model")
+stats = ExtResource("3_stats")
+default_color = Color(0.1725, 0.2902, 0.4314, 1)
+color_options = PackedColorArray(0.1725, 0.2902, 0.4314, 1, 0.8510, 0.8667, 0.8902, 1, 0.2275, 0.4902, 0.3608, 1, 0.5490, 0.1843, 0.2235, 1)
+tile_icon = &"saloon"

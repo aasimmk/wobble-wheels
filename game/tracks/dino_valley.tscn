@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://game/tracks/themes/dino_valley.tres" id="theme"]
+[ext_resource type="Script" path="res://game/tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://game/tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://game/tracks/features/ramp.gd" id="ramp"]
+[ext_resource type="Script" path="res://game/tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://game/tracks/landmarks/landmark.gd" id="landmark"]
+
+[sub_resource type="Resource" id="Resource_stars0"]
+script = ExtResource("stars")
+distance = 30.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_ramp1"]
+script = ExtResource("ramp")
+distance = 85.0
+offset = 2.5
+width = 6.0
+geyser = true
+
+[sub_resource type="Resource" id="Resource_stars2"]
+script = ExtResource("stars")
+distance = 94.0
+offset = 2.5
+count = 3
+spacing = 3.0
+height = 1.6
+arc = 0.6
+
+[sub_resource type="Resource" id="Resource_stars3"]
+script = ExtResource("stars")
+distance = 170.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost4"]
+script = ExtResource("boost")
+distance = 250.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars5"]
+script = ExtResource("stars")
+distance = 320.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_ramp6"]
+script = ExtResource("ramp")
+distance = 392.0
+offset = -2.5
+width = 6.0
+geyser = true
+
+[sub_resource type="Resource" id="Resource_stars7"]
+script = ExtResource("stars")
+distance = 401.0
+offset = -2.5
+count = 3
+spacing = 3.0
+height = 1.6
+arc = 0.6
+
+[sub_resource type="Resource" id="Resource_stars8"]
+script = ExtResource("stars")
+distance = 470.0
+offset = 2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost9"]
+script = ExtResource("boost")
+distance = 560.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars10"]
+script = ExtResource("stars")
+distance = 640.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars11"]
+script = ExtResource("stars")
+distance = 700.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[node name="DinoValley" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 60, 60, 64, 120, 62, 165, 40, 180, 0, 165, -40, 125, -58, 80, -50, 40, -62, 0, -85, -45, -92, -90, -70, -110, -25, -90, 25, -50, 52)
+heights = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 0)
+road_width = 13.0
+verge_width = 6.0
+bank_degrees = 5.0
+full_bank_radius = 45.0
+features = Array[ExtResource("feature")]([SubResource("Resource_stars0"), SubResource("Resource_ramp1"), SubResource("Resource_stars2"), SubResource("Resource_stars3"), SubResource("Resource_boost4"), SubResource("Resource_stars5"), SubResource("Resource_ramp6"), SubResource("Resource_stars7"), SubResource("Resource_stars8"), SubResource("Resource_boost9"), SubResource("Resource_stars10"), SubResource("Resource_stars11")])
+
+[node name="NeckBridge" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"neck_bridge"
+at_distance = 60.0
+focus_distances = PackedFloat32Array(15)
+
+[node name="Lake" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 40, 0, -2)
+kind = &"dino_lake"
+
+[node name="FarVolcano" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 300, 0, -260)
+kind = &"far_volcano"

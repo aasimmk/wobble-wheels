@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SurfaceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tracks/features/surface_def.gd" id="1_surface"]
+
+[resource]
+script = ExtResource("1_surface")
+id = &"splash_mud"
+grip = 1.0
+top_speed = 1.0
+bounce = 0.0
+rough = false
+slippery = false
+enter_fx = &"splash"
+rumble = 0.0
+dust = false
+splash = true
+color = Color(0.38, 0.22, 0.1, 1)
+roughness = 0.9

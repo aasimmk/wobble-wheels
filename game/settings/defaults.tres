@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="SettingsDefaults" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/settings/settings_defaults.gd" id="1_defaults"]
+
+[resource]
+script = ExtResource("1_defaults")

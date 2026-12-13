@@ -5,7 +5,7 @@ extends Node
 ## Exits 0 on success, 1 on failure.
 ##
 ## Themes: every track in Game.TRACKS has a theme (or falls back to
-## greybox.tres); every theme in tracks/themes/ loads with its Scenery and
+## greybox.tres); every theme in game/tracks/themes/ loads with its Scenery and
 ## PropSets; greybox.tres holds exactly the values that were hard-coded
 ## before themes existed, and the environment built from it uses them.
 ##
@@ -48,7 +48,7 @@ const GRAVITY_RANGE := Vector2(0.5, 1.0)
 ## and never so fast that the race speed setting's Fast leaves the tested range.
 const SPEED_RANGE := Vector2(1.0, 1.2)
 
-## The values tracks/track_environment.gd and tracks/track.gd hard-coded
+## The values game/tracks/track_environment.gd and game/tracks/track.gd hard-coded
 ## before WorldTheme (step 14), which greybox.tres must reproduce.
 const OLD := {
 	"sun_color": Color("fff1dc"), "ambient_color": Color("fff3e3"), "fog_color": Color("cfe6fb"),
@@ -104,7 +104,7 @@ func _on_timeout() -> void:
 
 func _check_track_themes() -> void:
 	for track_id in Game.TRACKS:
-		var packed := load("res://tracks/%s.tscn" % track_id) as PackedScene
+		var packed := load("res://game/tracks/%s.tscn" % track_id) as PackedScene
 		var track := packed.instantiate() as Track
 		var theme := track.theme if track.theme else WorldTheme.default_theme()
 		_expect(theme != null, "%s: has a theme (%s)" % [track_id, theme.resource_path if theme else "none"])
@@ -117,16 +117,16 @@ func _check_track_themes() -> void:
 
 
 func _check_theme_files() -> void:
-	var files := DirAccess.get_files_at("res://tracks/themes/")
+	var files := DirAccess.get_files_at("res://game/tracks/themes/")
 	var count := 0
 	for file in files:
 		if file.ends_with(".tres"):
-			var theme := load("res://tracks/themes/" + file) as WorldTheme
-			_expect(theme != null, "tracks/themes/%s loads as a WorldTheme" % file)
+			var theme := load("res://game/tracks/themes/" + file) as WorldTheme
+			_expect(theme != null, "game/tracks/themes/%s loads as a WorldTheme" % file)
 			if theme:
 				_check_theme(theme, file)
 				count += 1
-	_expect(count >= 1, "%d theme file(s) in tracks/themes/" % count)
+	_expect(count >= 1, "%d theme file(s) in game/tracks/themes/" % count)
 
 
 ## The theme's scenery, prop sets, music, icon and look fields all resolve.
@@ -148,7 +148,7 @@ func _check_theme(theme: WorldTheme, label: String) -> void:
 
 
 func _check_greybox_values() -> void:
-	var grey := load("res://tracks/themes/greybox.tres") as WorldTheme
+	var grey := load("res://game/tracks/themes/greybox.tres") as WorldTheme
 	var wrong: Array[String] = []
 	for key: String in OLD:
 		var want: Variant = OLD[key]
@@ -166,10 +166,10 @@ func _check_greybox_values() -> void:
 	_expect(grey.barrier_style == Track.BarrierStyle.STRIPED_BLOCKS
 		and grey.barrier_colors[0].is_equal_approx(Color("f2efe6")) and grey.barrier_colors[1].is_equal_approx(Color("e9874a")),
 		"greybox.tres keeps the striped f2efe6/e9874a barriers")
-	_expect(grey.scenery == load("res://tracks/scenery/countryside.tres"), "greybox.tres uses the countryside scenery")
+	_expect(grey.scenery == load("res://game/tracks/scenery/countryside.tres"), "greybox.tres uses the countryside scenery")
 	_expect(grey.verge_speed < 0.0 and grey.verge_drag < 0.0, "greybox.tres leaves verge handling to each car")
 	# greybox_02 keeps its own tyre stacks over the theme's blocks.
-	var two := (load("res://tracks/greybox_02.tscn") as PackedScene).instantiate() as Track
+	var two := (load("res://game/tracks/greybox_02.tscn") as PackedScene).instantiate() as Track
 	_expect(two.barrier_style == Track.BarrierStyle.TYRE_STACKS, "greybox_02 keeps its tyre-stack override")
 	two.free()
 
@@ -192,7 +192,7 @@ func _check_environment() -> void:
 	_expect(sun.light_color.is_equal_approx(OLD["sun_color"]) and is_equal_approx(sun.light_energy, 1.4)
 		and sun.rotation_degrees.is_equal_approx(Vector3(-40, 35, 0)), "sun: colour, energy and angle as before")
 	var sky := env.sky.sky_material as ShaderMaterial
-	_expect(sky.shader == preload("res://tracks/sky.gdshader")
+	_expect(sky.shader == preload("res://game/tracks/sky.gdshader")
 		and (sky.get_shader_parameter("top_color") as Color).is_equal_approx(Color(0.24, 0.55, 0.96)),
 		"sky: the sky shader with the old top colour")
 	_expect(holder.get_node("WorldEnvironment").is_in_group(Quality.ENVIRONMENT_GROUP) and sun.is_in_group(Quality.SUN_GROUP),
@@ -207,7 +207,7 @@ func _check_environment() -> void:
 # --- Landmarks and hazards on the real tracks -------------------------------
 
 func _check_built_track(track_id: String) -> void:
-	var track := (load("res://tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
+	var track := (load("res://game/tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
 	add_child(track)
 	await get_tree().process_frame
 	var theme := track.theme
@@ -294,7 +294,7 @@ func _build_test_track() -> void:
 	_expect(_track.scenery == _track.theme.scenery and _track.barrier_style == Track.BarrierStyle.STRIPED_BLOCKS,
 		"a track with no overrides takes scenery and barriers from its theme")
 
-	_car = (load("res://cars/car.tscn") as PackedScene).instantiate() as Car
+	_car = (load("res://game/cars/car.tscn") as PackedScene).instantiate() as Car
 	_car.player_slot = -1
 	add_child(_car)
 	_car.apply_def(Game.car_def())
@@ -307,7 +307,7 @@ func _build_test_track() -> void:
 
 func _zone(surface: String, at: float, length: float, offset: float, width: float, key := "") -> SurfaceZone:
 	var zone := SurfaceZone.new()
-	zone.surface = load("res://tracks/features/surfaces/%s.tres" % surface)
+	zone.surface = load("res://game/tracks/features/surfaces/%s.tres" % surface)
 	zone.distance = at
 	zone.length = length
 	zone.offset = offset

@@ -94,7 +94,7 @@ func _check_themes() -> void:
 	print("  [themes]")
 	var stray: Array[String] = []
 	for track_id in Game.TRACKS:
-		var track := (load("res://tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
+		var track := (load("res://game/tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
 		var world := track.theme.resource_path.get_file().get_basename() if track.theme else ""
 		if track.theme and track.theme.weather and not world in WEATHER_WORLDS:
 			stray.append(track_id)
@@ -102,11 +102,11 @@ func _check_themes() -> void:
 	_expect(stray.is_empty(), "only the listed worlds have weather (others: %s)" % ", ".join(stray))
 	var wet: Array[String] = []
 	for world in CLEAR_WORLDS:
-		if (load("res://tracks/themes/%s.tres" % world) as WorldTheme).weather:
+		if (load("res://game/tracks/themes/%s.tres" % world) as WorldTheme).weather:
 			wet.append(world)
 	_expect(wet.is_empty(), "no weather indoors, in space, under water, on sweets or in the deserts (%s)" % ", ".join(wet))
 	for world in WEATHER_WORLDS:
-		var theme := load("res://tracks/themes/%s.tres" % world) as WorldTheme
+		var theme := load("res://game/tracks/themes/%s.tres" % world) as WorldTheme
 		var kind := WEATHER_WORLDS[world]
 		_expect(theme.weather != null and theme.weather.kind == kind,
 			"%s: %s" % [world, "rain" if kind == WeatherDef.Kind.RAIN else "snow"])
@@ -124,8 +124,8 @@ func _check_themes() -> void:
 ## weather_chance of the time.
 func _check_modes() -> void:
 	print("  [modes]")
-	var jungle := load("res://tracks/themes/jungle.tres") as WorldTheme
-	var space := load("res://tracks/themes/space.tres") as WorldTheme
+	var jungle := load("res://game/tracks/themes/jungle.tres") as WorldTheme
+	var space := load("res://game/tracks/themes/space.tres") as WorldTheme
 	Settings.set_value(&"game/weather", WeatherDef.Mode.OFF)
 	_expect(WeatherDef.for_theme(jungle) == null, "Off: no weather on Jungle")
 	Settings.set_value(&"game/weather", WeatherDef.Mode.ALWAYS)
@@ -154,10 +154,10 @@ func _check_fog() -> void:
 	for path in [WeatherDef.RAIN_PATH, WeatherDef.SNOW_PATH]:
 		var weather := load(path) as WeatherDef
 		var near: Array[String] = []
-		for file in DirAccess.get_files_at("res://tracks/themes/"):
+		for file in DirAccess.get_files_at("res://game/tracks/themes/"):
 			if file.get_extension() != "tres":
 				continue
-			var theme := load("res://tracks/themes/" + file) as WorldTheme
+			var theme := load("res://game/tracks/themes/" + file) as WorldTheme
 			var begin := weather.fog_begin(theme.fog_begin)
 			if begin < minf(theme.fog_begin, WeatherDef.MIN_FOG_BEGIN) - 0.001:
 				near.append(file)
@@ -442,7 +442,7 @@ func _load(track_id: String, mode: Game.Mode, players := 1) -> Node:
 	Game.player_count = players
 	if mode == Game.Mode.RACE:
 		Game.ai_count = 0
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	for i in 5:
 		await get_tree().physics_frame

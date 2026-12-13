@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="WorldTheme" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/themes/world_theme.gd" id="1_theme"]
+[ext_resource type="Shader" path="res://game/tracks/sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://game/tracks/materials/arena_dirt.gdshader" id="3_dirt"]
+[ext_resource type="Resource" path="res://game/tracks/scenery/arena_night.tres" id="4_scenery"]
+[ext_resource type="Script" path="res://game/tracks/scenery/arena_kit.gd" id="5_kit"]
+[ext_resource type="Resource" path="res://game/tracks/weather/shower.tres" id="w_weather"]
+
+[sub_resource type="Resource" id="Resource_kit"]
+script = ExtResource("5_kit")
+stand_colors = PackedColorArray(0.36, 0.38, 0.5, 1, 0.3, 0.32, 0.44, 1)
+trim_color = Color(0.48, 0.27, 0.86, 1)
+roof_color = Color(0.2, 0.21, 0.3, 1)
+back_color = Color(0.22, 0.23, 0.32, 1)
+flag_colors = PackedColorArray(0.48, 0.27, 0.86, 1, 0.13, 0.8, 0.78, 1, 1, 0.82, 0.25, 1, 0.98, 0.45, 0.65, 1)
+lamp_colors = PackedColorArray(1, 0.55, 0.85, 1, 0.45, 0.95, 1, 1, 1, 0.9, 0.45, 1, 0.6, 1, 0.55, 1)
+lamp_energy = 2.2
+screen_sky = Color(0.25, 0.2, 0.45, 1)
+screen_ground = Color(0.4, 0.28, 0.24, 1)
+screen_truck = Color(0.45, 0.95, 1, 1)
+
+[resource]
+script = ExtResource("1_theme")
+weather = ExtResource("w_weather")
+sky_shader = ExtResource("2_sky")
+sky_params = Dictionary[StringName, Variant]({&"star_amount": 0.2, &"star_brightness": 1.0, &"cloud_color": Color(0.55, 0.38, 0.6, 1), &"cloud_shade": Color(0.2, 0.17, 0.3, 1)})
+sky_top_color = Color(0.09, 0.09, 0.26, 1)
+sky_horizon_color = Color(0.72, 0.36, 0.42, 1)
+sky_ground_color = Color(0.2, 0.17, 0.24, 1)
+cloud_cover = 0.1
+time_of_day = 1
+sun_angle = Vector2(-28, 60)
+sun_color = Color(1, 0.8, 0.72, 1)
+sun_energy = 0.9
+ambient_color = Color(0.86, 0.8, 1, 1)
+ambient_energy = 0.85
+ambient_sky_contribution = 0.25
+exposure = 1.2
+fog_color = Color(0.3, 0.22, 0.38, 1)
+fog_density = 0.35
+fog_begin = 80.0
+fog_end = 480.0
+road_color = Color(0.34, 0.24, 0.21, 1)
+road_shader = ExtResource("3_dirt")
+road_params = Dictionary[StringName, Variant]({
+&"lip_color": Color(0.6, 0.54, 0.7, 1),
+&"dirt_dark": Color(0.33, 0.23, 0.2, 1),
+&"dirt_light": Color(0.45, 0.32, 0.27, 1),
+&"rut_color": Color(0.24, 0.16, 0.14, 1),
+&"clod_color": Color(0.28, 0.19, 0.16, 1)
+})
+ground_shader = ExtResource("3_dirt")
+ground_params = Dictionary[StringName, Variant]({
+&"dirt_dark": Color(0.33, 0.23, 0.2, 1),
+&"dirt_light": Color(0.45, 0.32, 0.27, 1),
+&"rut_color": Color(0.24, 0.16, 0.14, 1),
+&"clod_color": Color(0.28, 0.19, 0.16, 1)
+})
+barrier_style = 2
+barrier_colors = PackedColorArray(0.48, 0.27, 0.86, 1, 0.45, 0.95, 1, 1)
+boost_colors = PackedColorArray(1, 0.55, 0.1, 1, 1, 0.88, 0.4, 1)
+verge_plants = false
+arena_kit = SubResource("Resource_kit")
+scenery = ExtResource("4_scenery")
+speed_scale = 1.2
+verge_speed = 0.85
+music = &"arena"
+ambient_loop = "res://assets/audio/ambient/ambient_crowd.wav"
+ambient_volume_db = -12.0
+extra_laps = 0
+display_name = "Big Bounce Bash"
+world_color = Color(0.55, 0.38, 0.88, 1)
+group = 2
+tile_icon = &"moon"
+poster_color = Color(0.4, 0.92, 0.95, 1)

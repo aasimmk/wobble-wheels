@@ -1,0 +1,221 @@
+[gd_resource type="Resource" script_class="Scenery" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://game/tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://game/tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_deco_a"]
+script = ExtResource("2_propset")
+id = "deco_a"
+builder = "deco_block"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 0
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 3
+seed_offset = 1
+tints = PackedColorArray(1, 1, 1, 1, 1.05, 0.95, 0.92, 1, 0.92, 0.98, 1.05, 1, 1.06, 1.02, 0.9, 1)
+
+[sub_resource type="Resource" id="Resource_deco_b"]
+script = ExtResource("2_propset")
+id = "deco_b"
+builder = "balcony_block"
+footprint = 6.0
+frontage_spacing = 12.5
+frontage_phase = 1
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 3
+seed_offset = 2
+tints = PackedColorArray(1, 1, 1, 1, 1.05, 0.95, 0.92, 1, 0.92, 0.98, 1.05, 1, 1.06, 1.02, 0.9, 1)
+
+[sub_resource type="Resource" id="Resource_deco_thin"]
+script = ExtResource("2_propset")
+id = "deco_thin"
+builder = "deco_narrow"
+footprint = 3.0
+frontage_spacing = 4.0
+frontage_phase = 0
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+cast_shadow = true
+chunk_size = 90.0
+frontage = true
+frontage_depth = 10.0
+frontage_every = 1
+seed_offset = 3
+tints = PackedColorArray(1, 1, 1, 1, 1.05, 0.95, 0.92, 1, 0.92, 0.98, 1.05, 1, 1.06, 1.02, 0.9, 1)
+
+[sub_resource type="Resource" id="Resource_sea_lamp"]
+script = ExtResource("2_propset")
+id = "sea_lamp"
+builder = "sea_lamp"
+density = 12.0
+band_min = 0.6
+band_max = 1.6
+scale_min = 1.0
+scale_max = 1.0
+footprint = 0.5
+seed_offset = 4
+clustering = 0.0
+cluster_max = 1
+cast_shadow = false
+visibility_range = 140.0
+chunk_size = 80.0
+
+[sub_resource type="Resource" id="Resource_date_palm"]
+script = ExtResource("2_propset")
+id = "date_palm"
+builder = "date_palm"
+density = 5.0
+band_min = 0.5
+band_max = 25.0
+scale_min = 0.85
+scale_max = 1.2
+footprint = 3.0
+seed_offset = 5
+clustering = 0.4
+cluster_max = 3
+cluster_radius = 8.0
+cast_shadow = true
+chunk_size = 120.0
+sway = 0.01
+tints = PackedColorArray(1, 1, 1, 1, 0.85, 0.95, 0.85, 1)
+
+[sub_resource type="Resource" id="Resource_double_decker"]
+script = ExtResource("2_propset")
+id = "double_decker"
+builder = "red_double_decker"
+density = 2.0
+band_min = 0.3
+band_max = 1.4
+scale_min = 1.0
+scale_max = 1.0
+footprint = 2.6
+seed_offset = 6
+face_road = true
+clustering = 0.0
+cluster_max = 1
+cast_shadow = true
+visibility_range = 120.0
+chunk_size = 90.0
+
+[sub_resource type="Resource" id="Resource_night_block"]
+script = ExtResource("2_propset")
+id = "night_block"
+builder = "night_block"
+density = 24.0
+band_min = 24.0
+band_max = 80.0
+scale_min = 0.9
+scale_max = 1.5
+footprint = 8.5
+seed_offset = 7
+clustering = 0.3
+cluster_max = 3
+cluster_radius = 16.0
+cast_shadow = false
+chunk_size = 140.0
+
+[sub_resource type="Resource" id="Life_boats"]
+script = ExtResource("9_lifespec")
+kind = "lantern_boat"
+motion = "sail"
+count = 3
+anchor = "sea"
+seed_offset = 31
+skip_tracks = PackedStringArray("mumbai")
+
+[sub_resource type="Resource" id="Life_jet"]
+script = ExtResource("9_lifespec")
+kind = "jet_lit"
+motion = "flypast"
+count = 1
+height = 58.0
+speed = 0.8
+interval = 45.0
+climb = -24.0
+night_only = true
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_bats"]
+script = ExtResource("9_lifespec")
+kind = "fruit_bat"
+motion = "circle"
+count = 8
+height = 24.0
+night_only = true
+seed_offset = 202
+
+[sub_resource type="Resource" id="Resource_office"]
+script = ExtResource("2_propset")
+id = "mumbai_office"
+builder = "mumbai_office"
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+footprint = 6.0
+cast_shadow = true
+chunk_size = 90.0
+seed_offset = 31
+frontage = true
+frontage_spacing = 12.5
+frontage_depth = 10.0
+frontage_every = 6
+frontage_phase = 2
+
+[sub_resource type="Resource" id="Resource_eatery"]
+script = ExtResource("2_propset")
+id = "mumbai_chai"
+builder = "mumbai_chai"
+band_min = 7.0
+band_max = 7.0
+scale_min = 1.0
+scale_max = 1.0
+random_yaw = false
+footprint = 6.0
+cast_shadow = true
+chunk_size = 90.0
+tints = PackedColorArray(0.961, 0.718, 0.784, 1, 0.659, 0.847, 0.784, 1, 0.965, 0.835, 0.549, 1, 0.776, 0.722, 0.910, 1)
+seed_offset = 32
+frontage = true
+frontage_spacing = 12.5
+frontage_depth = 10.0
+frontage_every = 6
+frontage_phase = 5
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_office"), SubResource("Resource_eatery"), SubResource("Resource_deco_a"), SubResource("Resource_deco_b"), SubResource("Resource_deco_thin"), SubResource("Resource_sea_lamp"), SubResource("Resource_date_palm"), SubResource("Resource_double_decker"), SubResource("Resource_night_block")])
+hill_trees = 0
+hill_height = 0.0
+mountains = false
+hill_colors = PackedColorArray(0.227, 0.239, 0.29, 1, 0.204, 0.216, 0.29, 1, 0.251, 0.263, 0.353, 1)
+ground_tones = PackedColorArray(0.29, 0.29, 0.329, 1, 0.322, 0.322, 0.361, 1, 0.353, 0.353, 0.392, 1)
+landmarks = PackedStringArray()
+sea = true
+sea_heading = 0.0
+sea_arc = 110.0
+skyline = true
+skyline_colors = PackedColorArray(0.169, 0.184, 0.282, 1, 0.212, 0.227, 0.345, 1)
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_boats"), SubResource("Life_jet"), SubResource("Life_bats")])

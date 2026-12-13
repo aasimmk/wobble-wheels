@@ -157,7 +157,7 @@ func _check_effects() -> void:
 	Settings.set_value(&"player2/rumble", 2)
 	_expect(InputRouter.rumble_scale(0) == 0.0 and InputRouter.rumble_scale(1) == 1.0, "rumble off and strong per player")
 	Settings.set_value(&"player1/steering_help", 2)
-	var car: Car = preload("res://cars/car.tscn").instantiate()
+	var car: Car = preload("res://game/cars/car.tscn").instantiate()
 	car.player_slot = 0
 	_expect(car.get_assist() == Car.ASSIST_LEVELS.levels[2], "high steering help picks the high assist set")
 	car.player_slot = -1

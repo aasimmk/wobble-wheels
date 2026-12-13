@@ -48,9 +48,9 @@ const APPROACH_NEAR := 40.0
 const FLYPAST_HIDE_DISTANCE := 300.0
 const DRAW_CALL_BUDGET := 8
 const TRIANGLE_BUDGET := 8000
-const LIFE_SHADERS: Array[String] = ["res://tracks/scenery/birds.gdshader", "res://tracks/scenery/butterflies.gdshader",
-	"res://tracks/scenery/life/leap.gdshader", "res://tracks/scenery/life/wander.gdshader",
-	"res://tracks/scenery/life/contrail.gdshader", "res://tracks/scenery/prop.gdshader"]
+const LIFE_SHADERS: Array[String] = ["res://game/tracks/scenery/birds.gdshader", "res://game/tracks/scenery/butterflies.gdshader",
+	"res://game/tracks/scenery/life/leap.gdshader", "res://game/tracks/scenery/life/wander.gdshader",
+	"res://game/tracks/scenery/life/contrail.gdshader", "res://game/tracks/scenery/prop.gdshader"]
 ## Grid cell for the road and landmark lookups, metres.
 const CELL := 16.0
 const MESH_CELL := 5.0
@@ -124,7 +124,7 @@ func _check_shaders() -> void:
 
 func _check_track(track_id: String) -> void:
 	print("  [%s]" % track_id)
-	var track := (load("res://tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
+	var track := (load("res://game/tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
 	add_child(track)
 	_track = track
 	await get_tree().process_frame

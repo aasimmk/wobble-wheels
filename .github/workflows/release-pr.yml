@@ -17,8 +17,8 @@
 #
 # Pull requests opened with the workflow's own token do not start CI. To get
 # CI on release pull requests, install a GitHub App on the repository with
-# Contents and Pull requests set to read and write, and store its id in the
-# variable RELEASE_APP_ID and its private key in the secret
+# Contents and Pull requests set to read and write, and store its client ID
+# in the variable RELEASE_APP_CLIENT_ID and its private key in the secret
 # RELEASE_APP_PRIVATE_KEY. Without them the pull request is still opened, and
 # closing and reopening it starts CI.
 name: Release pull request
@@ -45,14 +45,14 @@ jobs:
       pull-requests: write
       actions: write
     env:
-      HAS_APP: ${{ vars.RELEASE_APP_ID != '' }}
+      HAS_APP: ${{ vars.RELEASE_APP_CLIENT_ID != '' }}
     steps:
       - name: Get a token from the release app
         id: app
         if: env.HAS_APP == 'true'
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ vars.RELEASE_APP_ID }}
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

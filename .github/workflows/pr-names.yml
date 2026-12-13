@@ -1,4 +1,4 @@
-# Refuses a pull request that breaks the naming rules in CONTRIBUTING.md
+# Refuses a pull request that breaks the naming rules in .github/CONTRIBUTING.md
 # ("Branches and commits"): it must target main, come from a branch named
 # <type>/<what-it-does> or release/vX.Y.Z, and carry a title
 # "<type>: <summary>" whose type matches the branch. The title becomes the

@@ -88,7 +88,7 @@ func _race(i: int, track_id: String, kind: StringName, pick: String) -> float:
 	Game.laps = LAPS
 	Game.race_kind = kind
 	Game.car_ids[0] = pick
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	await get_tree().physics_frame
 	var race: RaceManager = main.race
@@ -165,7 +165,7 @@ func _check_wall_recovery() -> void:
 	Game.mode = Game.Mode.RACE
 	Game.ai_count = 1
 	Game.laps = 3
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	await get_tree().physics_frame
 	var race: RaceManager = main.race
@@ -196,7 +196,7 @@ func _check_passing() -> void:
 	Game.track_id = Game.TRACKS[0]
 	Game.race_kind = &""
 	Game.mode = Game.Mode.FREE_DRIVE
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	await get_tree().physics_frame
 	var track: Track = main.track
@@ -206,7 +206,7 @@ func _check_passing() -> void:
 	var cars: Array[Car] = []
 	var drivers: Array[AiDriver] = []
 	for k in 2:
-		var c: Car = load("res://cars/car.tscn").instantiate()
+		var c: Car = load("res://game/cars/car.tscn").instantiate()
 		c.name = "PassCar%d" % k
 		main.add_child(c)
 		var driver := AiDriver.new()

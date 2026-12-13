@@ -1,5 +1,5 @@
 extends SceneTree
-## Writes res://default_bus_layout.tres (audio and settings plan, A1):
+## Writes res://game/audio/bus_layout.tres (audio and settings plan, A1):
 ## Master (limiter) <- Music, Effects (compressor) <- Engines, Tunnel (reverb);
 ## UI -> Master. Run: godot --headless --path . --script res://tools/make_bus_layout.gd
 
@@ -27,7 +27,7 @@ func _initialize() -> void:
 	reverb.wet = 0.35
 	reverb.dry = 0.8
 	AudioServer.add_bus_effect(tunnel, reverb)
-	var err := ResourceSaver.save(AudioServer.generate_bus_layout(), "res://default_bus_layout.tres")
+	var err := ResourceSaver.save(AudioServer.generate_bus_layout(), "res://game/audio/bus_layout.tres")
 	print("bus layout: ", error_string(err))
 	quit(0 if err == OK else 1)
 

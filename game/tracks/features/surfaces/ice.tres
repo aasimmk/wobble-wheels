@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SurfaceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/tracks/features/surface_def.gd" id="1_surface"]
+
+[resource]
+script = ExtResource("1_surface")
+id = &"ice"
+grip = 0.6
+top_speed = 1.0
+bounce = 0.0
+slippery = true
+enter_fx = &""
+rumble = 0.0
+dust = false
+splash = false
+color = Color(0.78, 0.92, 1, 1)
+roughness = 0.15

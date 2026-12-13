@@ -4,9 +4,15 @@
 # The release workflow calls this first, so nothing is built from a tree that
 # fails it.
 #
+# The "What changed" job looks at the files a pull request or a push to main
+# changed. Changes that cannot affect the game (Markdown, the licence,
+# repository settings, release and packaging files) skip the tests. On main,
+# once the tests pass, the packages workflow builds and launches every release
+# package, unless only tests, tools or text changed. Anything else, including
+# a release, runs everything.
+#
 # "CI passed" is the one check to require on main. It passes when every
-# system passed, or when a pull request only changed Markdown or the licence
-# and the tests were skipped.
+# system passed, or when the tests were skipped.
 name: CI
 
 on:
@@ -33,32 +39,64 @@ jobs:
     timeout-minutes: 5
     outputs:
       code: ${{ steps.diff.outputs.code }}
+      package: ${{ steps.diff.outputs.package }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         with:
           persist-credentials: false
           fetch-depth: 2
 
-      - name: Decide whether the tests need to run
+      - name: Decide what needs to run
         id: diff
         env:
           EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          if [[ "$EVENT" != "pull_request" ]]; then
+          everything() {
+            echo "$1; running everything."
             echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "package=true" >> "$GITHUB_OUTPUT"
             exit 0
+          }
+          if [[ "$EVENT" == "pull_request" ]]; then
+            # A pull request is checked out as a merge commit, so its first
+            # parent is the tip of the base branch.
+            files="$(git diff --name-only HEAD^1 HEAD)"
+          elif [[ "$EVENT" == "push" && "$REF" == "refs/heads/main" ]]; then
+            # A squash merge pushes one commit on top of the previous tip.
+            [[ "$(git rev-parse HEAD^1 2> /dev/null || true)" == "$BEFORE" ]] \
+              || everything "The push to main is not a single commit"
+            files="$(git diff --name-only "$BEFORE" HEAD)"
+          else
+            everything "Called by '$EVENT' on $REF"
           fi
-          # A pull request is checked out as a merge commit, so its first
-          # parent is the tip of the base branch.
-          files="$(git diff --name-only HEAD^1 HEAD)"
           echo "$files"
-          if grep -qvE '(\.md|^LICENSE)$' <<<"$files"; then
+
+          # Files that cannot change what the tests check.
+          no_tests='\.md$|^LICENSE$|^\.gitignore$|^packaging/|^scripts/|^export_presets\.cfg$'
+          no_tests+='|^\.github/(rulesets/|dependabot\.yml$)'
+          no_tests+='|^\.github/workflows/(build|changelog|lint|packages|pr-names|release|release-pr|windows-installer)\.yml$'
+          no_tests+='|^\.github/scripts/(check_changelog|prepare_release|release_notes|release_plan|repo_settings)\.sh$'
+          if grep -qvE "$no_tests" <<< "$files"; then
             echo "code=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Only Markdown or the licence changed; skipping the tests."
+            echo "Nothing the tests check changed; skipping the tests."
             echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          # Files that cannot change a release package.
+          no_package='\.md$|^LICENSE$|^\.gitignore$|^tests/|^tools/|^scripts/run\.sh$'
+          no_package+='|^\.github/(actions/|rulesets/|dependabot\.yml$)'
+          no_package+='|^\.github/workflows/(changelog|lint|pr-names|release|release-pr)\.yml$'
+          no_package+='|^\.github/scripts/(check_changelog|prepare_release|release_notes|release_plan|repo_settings|run_tests)\.sh$'
+          if grep -qvE "$no_package" <<< "$files"; then
+            echo "package=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing shipped in a package changed."
+            echo "package=false" >> "$GITHUB_OUTPUT"
           fi
 
   test:
@@ -111,3 +149,9 @@ jobs:
           echo "changes: $CHANGES, test: $TEST"
           [[ "$CHANGES" == "success" ]] || exit 1
           [[ "$TEST" == "success" || "$TEST" == "skipped" ]] || exit 1
+
+  packages:
+    name: Packages
+    needs: [changes, passed]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.changes.outputs.package == 'true'
+    uses: ./.github/workflows/packages.yml

@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://game/tracks/themes/sydney.tres" id="theme"]
+[ext_resource type="Script" path="res://game/tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://game/tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://game/tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://game/tracks/features/surface_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://game/tracks/landmarks/landmark.gd" id="landmark"]
+[ext_resource type="Resource" path="res://game/tracks/features/surfaces/sand.tres" id="sand"]
+[ext_resource type="Script" path="res://game/tracks/features/ramp.gd" id="g4_ramp"]
+
+[sub_resource type="Resource" id="Resource_stars0"]
+script = ExtResource("stars")
+distance = 30.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars1"]
+script = ExtResource("stars")
+distance = 80.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost2"]
+script = ExtResource("boost")
+distance = 160.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars3"]
+script = ExtResource("stars")
+distance = 250.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_zone4"]
+script = ExtResource("zone")
+distance = 380.0
+offset = 2.75
+surface = ExtResource("sand")
+length = 40.0
+width = 4.0
+
+[sub_resource type="Resource" id="Resource_stars5"]
+script = ExtResource("stars")
+distance = 430.0
+offset = -2.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost6"]
+script = ExtResource("boost")
+distance = 520.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars7"]
+script = ExtResource("stars")
+distance = 600.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars8"]
+script = ExtResource("stars")
+distance = 680.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_ramp0"]
+script = ExtResource("g4_ramp")
+distance = 345.0
+offset = -2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_stars1"]
+script = ExtResource("stars")
+distance = 354.0
+offset = -2.5
+count = 3
+height = 1.6
+arc = 0.6
+
+[node name="Sydney" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 60, 60, 62, 120, 60, 170, 45, 195, 10, 190, -30, 160, -60, 110, -65, 60, -62, 10, -62, -40, -65, -80, -45, -92, -5, -70, 35, -35, 55)
+heights = PackedFloat32Array(0, 5, 5, 1.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+road_width = 11.0
+verge_width = 4.0
+features = Array[ExtResource("feature")]([SubResource("Resource_stars0"), SubResource("Resource_stars1"), SubResource("Resource_boost2"), SubResource("Resource_stars3"), SubResource("Resource_zone4"), SubResource("Resource_stars5"), SubResource("Resource_boost6"), SubResource("Resource_stars7"), SubResource("Resource_stars8"), SubResource("Resource_g4_ramp0"), SubResource("Resource_g4_stars1")])
+
+[node name="Harbour" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 290, 0, 62)
+script = ExtResource("landmark")
+kind = &"shell_hall"
+focus_distances = PackedFloat32Array(15)
+clear_view = true
+
+[node name="ArchBridge" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"arch_bridge"
+at_distance = 90.0
+
+[node name="Beach" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"surf_beach"
+at_distance = 395.0
+turn_degrees = 180.0

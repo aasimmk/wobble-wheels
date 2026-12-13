@@ -1,0 +1,190 @@
+[gd_resource type="Resource" script_class="Scenery" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://game/tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://game/tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_palm"]
+script = ExtResource("2_propset")
+id = "palm"
+builder = "palm"
+density = 11.0
+band_min = 1.5
+band_max = 34.0
+scale_min = 0.85
+scale_max = 1.3
+clustering = 0.6
+cluster_max = 4
+cluster_radius = 7.0
+footprint = 3.0
+cast_shadow = true
+chunk_size = 120.0
+sway = 0.02
+tints = PackedColorArray(1.000, 1.000, 1.000, 1, 0.902, 0.961, 0.784, 1, 0.949, 1.000, 0.851, 1, 0.851, 0.933, 0.812, 1)
+seed_offset = 1
+
+[sub_resource type="Resource" id="Resource_hut"]
+script = ExtResource("2_propset")
+id = "beach_hut"
+builder = "beach_hut"
+density = 3.0
+band_min = 4.0
+band_max = 20.0
+scale_min = 1.0
+scale_max = 1.15
+clustering = 0.8
+cluster_max = 4
+cluster_radius = 6.0
+footprint = 1.7
+cast_shadow = true
+visibility_range = 220.0
+chunk_size = 110.0
+tints = PackedColorArray(0.494, 0.784, 0.890, 1, 0.965, 0.835, 0.361, 1, 0.561, 0.827, 0.714, 1, 0.961, 0.651, 0.784, 1, 0.957, 0.635, 0.380, 1)
+seed_offset = 2
+
+[sub_resource type="Resource" id="Resource_umbrella"]
+script = ExtResource("2_propset")
+id = "umbrella"
+builder = "umbrella"
+density = 9.0
+band_min = 2.0
+band_max = 28.0
+scale_min = 0.9
+scale_max = 1.1
+clustering = 0.5
+cluster_max = 3
+cluster_radius = 5.0
+footprint = 1.5
+cast_shadow = true
+visibility_range = 150.0
+chunk_size = 80.0
+tints = PackedColorArray(0.965, 0.835, 0.361, 1, 0.494, 0.784, 0.890, 1, 0.561, 0.827, 0.714, 1, 0.961, 0.651, 0.784, 1, 0.957, 0.635, 0.380, 1, 0.765, 0.651, 0.902, 1)
+seed_offset = 3
+
+[sub_resource type="Resource" id="Resource_castle"]
+script = ExtResource("2_propset")
+id = "sandcastle"
+builder = "sandcastle"
+density = 3.0
+band_min = 1.5
+band_max = 16.0
+scale_min = 0.9
+scale_max = 1.4
+clustering = 0.2
+cluster_max = 2
+cluster_radius = 3.0
+footprint = 1.4
+cast_shadow = false
+visibility_range = 90.0
+chunk_size = 60.0
+tints = PackedColorArray(0.965, 0.835, 0.361, 1, 0.494, 0.784, 0.890, 1, 0.961, 0.651, 0.784, 1)
+seed_offset = 4
+
+[sub_resource type="Resource" id="Resource_rock"]
+script = ExtResource("2_propset")
+id = "rock"
+builder = "rock"
+density = 4.0
+band_min = 4.0
+band_max = 40.0
+scale_min = 0.7
+scale_max = 1.5
+clustering = 0.6
+cluster_max = 4
+cluster_radius = 4.0
+footprint = 1.6
+cast_shadow = true
+visibility_range = 160.0
+chunk_size = 100.0
+tints = PackedColorArray(1.000, 1.000, 1.000, 1, 0.910, 0.886, 0.855, 1, 0.839, 0.812, 0.776, 1)
+seed_offset = 5
+
+[sub_resource type="Resource" id="Resource_grass"]
+script = ExtResource("2_propset")
+id = "dune_grass"
+builder = "bush"
+density = 12.0
+band_min = 1.0
+band_max = 22.0
+scale_min = 0.5
+scale_max = 0.9
+clustering = 0.6
+cluster_max = 5
+cluster_radius = 4.0
+footprint = 0.9
+cast_shadow = false
+visibility_range = 90.0
+chunk_size = 60.0
+tints = PackedColorArray(0.788, 0.824, 0.478, 1, 0.718, 0.776, 0.478, 1, 0.847, 0.839, 0.561, 1)
+seed_offset = 6
+
+[sub_resource type="Resource" id="Life_flock"]
+script = ExtResource("9_lifespec")
+kind = "gull"
+motion = "circle"
+count = 8
+anchor = "flock"
+seed_offset = 77
+
+[sub_resource type="Resource" id="Life_balloon"]
+script = ExtResource("9_lifespec")
+kind = "balloon"
+motion = "drift"
+count = 1
+anchor = "sky"
+shadows = true
+seed_offset = 13
+
+[sub_resource type="Resource" id="Life_boats"]
+script = ExtResource("9_lifespec")
+kind = "sailboat"
+motion = "sail"
+count = 3
+anchor = "sea"
+shadows = true
+seed_offset = 31
+
+[sub_resource type="Resource" id="Life_seaplane"]
+script = ExtResource("9_lifespec")
+kind = "seaplane"
+motion = "flypast"
+count = 1
+height = 38.0
+interval = 50.0
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_dolphins"]
+script = ExtResource("9_lifespec")
+kind = "dolphin"
+motion = "leap"
+count = 4
+anchor = "sea"
+size = 2.0
+interval = 6.0
+seed_offset = 202
+
+[sub_resource type="Resource" id="Life_crabs"]
+script = ExtResource("9_lifespec")
+kind = "crab"
+motion = "wander"
+count = 6
+anchor = "ground_ring"
+size = 2.2
+radius = 2.0
+wiggle = 0.05
+seed_offset = 203
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_palm"), SubResource("Resource_hut"), SubResource("Resource_umbrella"), SubResource("Resource_castle"), SubResource("Resource_rock"), SubResource("Resource_grass")])
+hill_trees = 0
+hill_colors = PackedColorArray(0.910, 0.812, 0.596, 1, 0.875, 0.769, 0.537, 1, 0.831, 0.714, 0.478, 1, 0.788, 0.761, 0.478, 1, 0.890, 0.800, 0.576, 1, 0.722, 0.761, 0.478, 1)
+mountains = true
+mountain_colors = PackedColorArray(0.561, 0.682, 0.494, 1, 0.655, 0.749, 0.627, 1)
+snow_color = Color(0.56, 0.68, 0.49, 1)
+ground_tones = PackedColorArray(0.867, 0.753, 0.541, 1, 0.910, 0.812, 0.596, 1, 0.957, 0.863, 0.667, 1)
+landmarks = PackedStringArray()
+sea = true
+sea_heading = 90.0
+sea_arc = 170.0
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_flock"), SubResource("Life_balloon"), SubResource("Life_boats"), SubResource("Life_seaplane"), SubResource("Life_dolphins"), SubResource("Life_crabs")])

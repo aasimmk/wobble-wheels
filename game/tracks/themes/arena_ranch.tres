@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="WorldTheme" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/themes/world_theme.gd" id="1_theme"]
+[ext_resource type="Shader" path="res://game/tracks/sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://game/tracks/materials/arena_dirt.gdshader" id="3_dirt"]
+[ext_resource type="Resource" path="res://game/tracks/scenery/arena_ranch.tres" id="4_scenery"]
+[ext_resource type="Script" path="res://game/tracks/scenery/arena_kit.gd" id="5_kit"]
+[ext_resource type="Resource" path="res://game/tracks/weather/shower.tres" id="w_weather"]
+
+[sub_resource type="Resource" id="Resource_kit"]
+script = ExtResource("5_kit")
+stand_colors = PackedColorArray(0.72, 0.52, 0.34, 1, 0.64, 0.45, 0.29, 1)
+trim_color = Color(0.75, 0.22, 0.17, 1)
+roof_color = Color(0.95, 0.91, 0.82, 1)
+back_color = Color(0.55, 0.38, 0.25, 1)
+flag_colors = PackedColorArray(0.98, 0.72, 0.01, 1, 0.75, 0.22, 0.17, 1, 0.16, 0.62, 0.56, 1, 0.98, 0.95, 0.85, 1)
+lamp_colors = PackedColorArray(1, 0.96, 0.84, 1)
+lamp_energy = 0.8
+blimp = true
+blimp_colors = PackedColorArray(0.98, 0.95, 0.85, 1, 0.75, 0.22, 0.17, 1)
+screen_sky = Color(0.56, 0.79, 0.9, 1)
+screen_ground = Color(0.72, 0.38, 0.22, 1)
+screen_truck = Color(0.98, 0.72, 0.01, 1)
+windmill = true
+
+[resource]
+script = ExtResource("1_theme")
+weather = ExtResource("w_weather")
+sky_shader = ExtResource("2_sky")
+sky_top_color = Color(0.2, 0.52, 0.9, 1)
+sky_horizon_color = Color(0.85, 0.9, 0.95, 1)
+sky_ground_color = Color(0.7, 0.5, 0.36, 1)
+cloud_cover = 0.3
+sun_angle = Vector2(-50, 40)
+sun_color = Color(1, 0.95, 0.86, 1)
+sun_energy = 1.45
+ambient_color = Color(1, 0.95, 0.9, 1)
+ambient_energy = 0.6
+exposure = 1.15
+fog_color = Color(0.86, 0.9, 0.95, 1)
+fog_density = 0.4
+fog_begin = 90.0
+fog_end = 520.0
+road_color = Color(0.6, 0.32, 0.2, 1)
+road_shader = ExtResource("3_dirt")
+road_params = Dictionary[StringName, Variant]({
+&"lip_color": Color(0.88, 0.64, 0.46, 1),
+&"dirt_dark": Color(0.6, 0.32, 0.2, 1),
+&"dirt_light": Color(0.74, 0.42, 0.27, 1),
+&"rut_color": Color(0.45, 0.24, 0.15, 1)
+})
+ground_shader = ExtResource("3_dirt")
+ground_params = Dictionary[StringName, Variant]({
+&"dirt_dark": Color(0.62, 0.34, 0.21, 1),
+&"dirt_light": Color(0.76, 0.45, 0.29, 1),
+&"rut_color": Color(0.47, 0.26, 0.16, 1)
+})
+barrier_style = 2
+barrier_colors = PackedColorArray(0.75, 0.22, 0.17, 1, 0.98, 0.95, 0.85, 1)
+verge_plants = false
+arena_kit = SubResource("Resource_kit")
+scenery = ExtResource("4_scenery")
+speed_scale = 1.2
+verge_speed = 0.85
+music = &"arena"
+ambient_loop = "res://assets/audio/ambient/ambient_crowd.wav"
+ambient_volume_db = -12.0
+extra_laps = 0
+display_name = "Stomp Ranch"
+world_color = Color(0.95, 0.55, 0.3, 1)
+group = 2
+tile_icon = &"sun"
+poster_color = Color(0.98, 0.84, 0.36, 1)

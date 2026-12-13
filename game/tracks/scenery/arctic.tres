@@ -1,0 +1,180 @@
+[gd_resource type="Resource" script_class="Scenery" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://game/tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://game/tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_snow_pine"]
+script = ExtResource("2_propset")
+id = "snow_pine"
+builder = "snow_pine"
+density = 16.0
+band_min = 3.0
+band_max = 60.0
+scale_min = 0.8
+scale_max = 1.35
+clustering = 0.7
+cluster_max = 6
+cluster_radius = 7.0
+footprint = 2.4
+cast_shadow = true
+chunk_size = 120.0
+sway = 0.008
+tints = PackedColorArray(1, 1, 1, 1, 0.85, 0.95, 0.9, 1, 0.9, 0.95, 1, 1)
+seed_offset = 1
+
+[sub_resource type="Resource" id="Resource_igloo"]
+script = ExtResource("2_propset")
+id = "igloo"
+builder = "igloo"
+density = 1.5
+band_min = 6.0
+band_max = 32.0
+scale_min = 0.9
+scale_max = 1.2
+clustering = 0.8
+cluster_max = 3
+cluster_radius = 8.0
+footprint = 2.6
+cast_shadow = true
+chunk_size = 150.0
+seed_offset = 2
+
+[sub_resource type="Resource" id="Resource_penguins"]
+script = ExtResource("2_propset")
+id = "penguins"
+builder = "penguins"
+density = 3.5
+band_min = 2.0
+band_max = 22.0
+scale_min = 0.9
+scale_max = 1.2
+clustering = 0.7
+cluster_max = 4
+cluster_radius = 5.0
+footprint = 1.0
+cast_shadow = true
+visibility_range = 110.0
+chunk_size = 80.0
+face_road = true
+seed_offset = 3
+
+[sub_resource type="Resource" id="Resource_polar_bear"]
+script = ExtResource("2_propset")
+id = "polar_bear"
+builder = "polar_bear"
+density = 1.5
+band_min = 5.0
+band_max = 30.0
+scale_min = 1.0
+scale_max = 1.2
+clustering = 0.0
+cluster_max = 1
+footprint = 1.5
+cast_shadow = true
+visibility_range = 150.0
+chunk_size = 150.0
+seed_offset = 4
+
+[sub_resource type="Resource" id="Resource_ice_block"]
+script = ExtResource("2_propset")
+id = "ice_block"
+builder = "ice_block"
+density = 3.0
+band_min = 1.5
+band_max = 26.0
+scale_min = 0.8
+scale_max = 1.5
+clustering = 0.6
+cluster_max = 3
+cluster_radius = 3.0
+footprint = 0.9
+cast_shadow = true
+visibility_range = 100.0
+chunk_size = 80.0
+seed_offset = 5
+
+[sub_resource type="Resource" id="Resource_snowman"]
+script = ExtResource("2_propset")
+id = "snowman"
+builder = "snowman"
+density = 1.5
+band_min = 2.0
+band_max = 15.0
+scale_min = 0.9
+scale_max = 1.1
+face_road = true
+clustering = 0.0
+cluster_max = 1
+footprint = 0.8
+cast_shadow = true
+visibility_range = 110.0
+chunk_size = 120.0
+tints = PackedColorArray(0.85, 0.25, 0.3, 1, 0.25, 0.5, 0.85, 1, 0.3, 0.65, 0.4, 1, 0.95, 0.7, 0.2, 1)
+seed_offset = 6
+
+[sub_resource type="Resource" id="Life_flock"]
+script = ExtResource("9_lifespec")
+kind = "tern"
+motion = "circle"
+count = 8
+anchor = "flock"
+seed_offset = 77
+
+[sub_resource type="Resource" id="Life_plane"]
+script = ExtResource("9_lifespec")
+kind = "ski_plane"
+motion = "flypast"
+count = 1
+height = 38.0
+interval = 50.0
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_seal"]
+script = ExtResource("9_lifespec")
+kind = "seal"
+motion = "wander"
+count = 1
+anchor = "frozen_lake#0"
+size = 1.6
+radius = 0.0
+hop = 0.15
+seed_offset = 202
+
+[sub_resource type="Resource" id="Life_penguins"]
+script = ExtResource("9_lifespec")
+kind = "penguin"
+motion = "wander"
+count = 6
+anchor = "ground_ring"
+speed = 0.6
+size = 2.0
+radius = 2.0
+hop = 0.04
+wiggle = 0.1
+seed_offset = 203
+
+[sub_resource type="Resource" id="Life_hares"]
+script = ExtResource("9_lifespec")
+kind = "snow_hare"
+motion = "wander"
+count = 4
+colors = PackedColorArray(0.910, 0.871, 0.824, 1)
+anchor = "ground_ring"
+speed = 1.4
+size = 2.4
+radius = 3.0
+hop = 0.35
+seed_offset = 204
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_snow_pine"), SubResource("Resource_igloo"), SubResource("Resource_penguins"), SubResource("Resource_polar_bear"), SubResource("Resource_ice_block"), SubResource("Resource_snowman")])
+hill_trees = 160
+mountains = true
+hill_colors = PackedColorArray(0.93, 0.95, 0.98, 1, 0.86, 0.9, 0.95, 1, 0.96, 0.97, 0.99, 1, 0.82, 0.87, 0.93, 1, 0.9, 0.93, 0.97, 1, 0.95, 0.96, 0.98, 1)
+mountain_colors = PackedColorArray(0.55, 0.62, 0.78, 1, 0.68, 0.74, 0.88, 1)
+snow_color = Color(0.97, 0.98, 1, 1)
+ground_tones = PackedColorArray(0.84, 0.89, 0.94, 1, 0.9, 0.93, 0.97, 1, 0.96, 0.97, 0.99, 1)
+landmarks = PackedStringArray()
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_flock"), SubResource("Life_plane"), SubResource("Life_seal"), SubResource("Life_penguins"), SubResource("Life_hares")])

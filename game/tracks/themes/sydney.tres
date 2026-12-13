@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="WorldTheme" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/themes/world_theme.gd" id="1_theme"]
+[ext_resource type="Shader" path="res://game/tracks/sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://game/tracks/materials/paving.gdshader" id="3_ground"]
+[ext_resource type="Resource" path="res://game/tracks/scenery/sydney.tres" id="4_scenery"]
+[ext_resource type="Resource" path="res://game/tracks/weather/shower.tres" id="w_weather"]
+
+[resource]
+script = ExtResource("1_theme")
+weather = ExtResource("w_weather")
+sky_shader = ExtResource("2_sky")
+ground_shader = ExtResource("3_ground")
+scenery = ExtResource("4_scenery")
+sky_params = Dictionary[StringName, Variant]({&"cloud_color": Color(1, 1, 1, 1), &"cloud_shade": Color(0.784, 0.847, 0.925, 1)})
+ground_params = Dictionary[StringName, Variant]({&"slab_light": Color(0.847, 0.824, 0.776, 1), &"slab_dark": Color(0.776, 0.753, 0.706, 1), &"joint_color": Color(0.604, 0.584, 0.549, 1), &"kerb_color": Color(0.69, 0.675, 0.651, 1)})
+sky_top_color = Color(0.165, 0.541, 0.878, 1)
+sky_horizon_color = Color(0.784, 0.925, 1, 1)
+sky_ground_color = Color(0.659, 0.722, 0.627, 1)
+cloud_cover = 0.25
+time_of_day = 0
+sun_angle = Vector2(-34, 80)
+sun_color = Color(1, 0.965, 0.894, 1)
+sun_energy = 1.5
+ambient_color = Color(0.949, 0.973, 1, 1)
+ambient_energy = 0.58
+ambient_sky_contribution = 0.35
+exposure = 1.2
+saturation = 1.15
+contrast = 1.05
+fog_color = Color(0.812, 0.91, 0.973, 1)
+fog_density = 0.5
+fog_begin = 80
+fog_end = 520
+fog_curve = 1.6
+road_color = Color(0.33, 0.33, 0.35, 1)
+line_color = Color(0.965, 0.957, 0.933, 1)
+kerb_colors = PackedColorArray(0.184, 0.541, 0.878, 1, 0.965, 0.957, 0.933, 1)
+barrier_style = 0
+barrier_colors = PackedColorArray(0.965, 0.957, 0.933, 1, 0.255, 0.702, 0.639, 1)
+verge_plants = false
+music = &"sydney"
+ambient_loop = "res://assets/audio/ambient/ambient_sydney.wav"
+ambient_volume_db = -15
+display_name = "Sydney"
+world_color = Color(0.255, 0.702, 0.878, 1)
+group = 1
+tile_icon = &"shell_hall"
+map_position = Vector2(0.885, 0.76)

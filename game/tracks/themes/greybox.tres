@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="WorldTheme" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/tracks/themes/world_theme.gd" id="1_theme"]
+[ext_resource type="Shader" path="res://game/tracks/sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://game/tracks/materials/grass.gdshader" id="3_grass"]
+[ext_resource type="Resource" path="res://game/tracks/scenery/countryside.tres" id="4_scenery"]
+[ext_resource type="Resource" path="res://game/tracks/weather/shower.tres" id="w_weather"]
+
+[resource]
+script = ExtResource("1_theme")
+weather = ExtResource("w_weather")
+sky_shader = ExtResource("2_sky")
+sky_top_color = Color(0.24, 0.55, 0.96, 1)
+sky_horizon_color = Color(0.78, 0.9, 1, 1)
+sky_ground_color = Color(0.55, 0.68, 0.5, 1)
+cloud_cover = 0.45
+time_of_day = 0
+sun_angle = Vector2(-40, 35)
+sun_color = Color(1, 0.945098, 0.862745, 1)
+sun_energy = 1.4
+ambient_color = Color(1, 0.952941, 0.890196, 1)
+ambient_energy = 0.55
+ambient_sky_contribution = 0.3
+exposure = 1.25
+saturation = 1.15
+contrast = 1.05
+fog_color = Color(0.811765, 0.901961, 0.984314, 1)
+fog_density = 0.6
+fog_begin = 60.0
+fog_end = 420.0
+fog_curve = 1.6
+road_color = Color(0.466667, 0.45098, 0.431373, 1)
+line_color = Color(0.945098, 0.980392, 0.933333, 1)
+kerb_colors = PackedColorArray(0.75, 0.25, 0.2, 1, 0.95, 0.94, 0.9, 1)
+ground_shader = ExtResource("3_grass")
+barrier_style = 0
+barrier_colors = PackedColorArray(0.94902, 0.937255, 0.901961, 1, 0.913725, 0.529412, 0.290196, 1)
+scenery = ExtResource("4_scenery")
+gravity_scale = 1.0
+verge_speed = -1.0
+verge_drag = -1.0
+music = &"race"
+ambient_loop = ""
+display_name = "Grey Box"
+world_color = Color(0.556863, 0.792157, 0.901961, 1)
+group = 0
+tile_icon = &"flag"

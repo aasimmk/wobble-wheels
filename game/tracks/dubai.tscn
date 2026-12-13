@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://game/tracks/themes/dubai.tres" id="theme"]
+[ext_resource type="Script" path="res://game/tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://game/tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://game/tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://game/tracks/features/surface_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://game/tracks/landmarks/landmark.gd" id="landmark"]
+[ext_resource type="Resource" path="res://game/tracks/features/surfaces/sand.tres" id="sand"]
+[ext_resource type="Script" path="res://game/tracks/features/ramp.gd" id="g4_ramp"]
+
+[sub_resource type="Resource" id="Resource_stars0"]
+script = ExtResource("stars")
+distance = 30.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars1"]
+script = ExtResource("stars")
+distance = 100.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost2"]
+script = ExtResource("boost")
+distance = 200.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars3"]
+script = ExtResource("stars")
+distance = 280.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars4"]
+script = ExtResource("stars")
+distance = 360.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost5"]
+script = ExtResource("boost")
+distance = 420.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_zone6"]
+script = ExtResource("zone")
+distance = 455.0
+offset = 2.75
+surface = ExtResource("sand")
+length = 40.0
+width = 4.0
+
+[sub_resource type="Resource" id="Resource_stars7"]
+script = ExtResource("stars")
+distance = 560.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost8"]
+script = ExtResource("boost")
+distance = 620.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars9"]
+script = ExtResource("stars")
+distance = 700.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_ramp0"]
+script = ExtResource("g4_ramp")
+distance = 392.0
+offset = 2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_stars1"]
+script = ExtResource("stars")
+distance = 401.0
+offset = 2.5
+count = 3
+height = 1.6
+arc = 0.6
+
+[node name="Dubai" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 60, 70, 60, 140, 60, 182, 40, 195, 0, 178, -38, 140, -55, 95, -48, 55, -60, 15, -80, -30, -82, -72, -62, -92, -20, -75, 25, -40, 52)
+road_width = 11.0
+verge_width = 4.0
+features = Array[ExtResource("feature")]([SubResource("Resource_stars0"), SubResource("Resource_stars1"), SubResource("Resource_boost2"), SubResource("Resource_stars3"), SubResource("Resource_stars4"), SubResource("Resource_boost5"), SubResource("Resource_zone6"), SubResource("Resource_stars7"), SubResource("Resource_boost8"), SubResource("Resource_stars9"), SubResource("Resource_g4_ramp0"), SubResource("Resource_g4_stars1")])
+
+[node name="NeedleTower" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 420, 0, 60)
+kind = &"needle_tower"
+focus_distances = PackedFloat32Array(15)
+
+[node name="PalmIsland" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 40, 0, 160)
+kind = &"palm_causeway"
+
+[node name="PebbleHotel" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 230, 0, 175)
+kind = &"pebble_hotel"
+
+[node name="Dunes" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"dunes"
+at_distance = 475.0
+side_offset = 40.0

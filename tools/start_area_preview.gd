@@ -4,7 +4,7 @@ extends Node3D
 ## Add --screenshot=/abs/path.png --wait=2 for a still (DevTools handles it).
 ## Without --lights the countdown lamps cycle 3, 2, 1, GO, off once a second.
 
-const CAR_SCRIPT := preload("res://cars/placeholder_model.gd")
+const CAR_SCRIPT := preload("res://game/cars/placeholder_model.gd")
 const CAR_COLORS := [Color("e63946"), Color("2f6fde"), Color("8338ec"), Color("ff4fa3"),
 	Color("06d6a0"), Color("ffd23f"), Color("3a86ff"), Color("fb8500")]
 
@@ -18,7 +18,7 @@ func _ready() -> void:
 		var parts := arg.trim_prefix("--").split("=", true, 1)
 		args[parts[0]] = parts[1] if parts.size() > 1 else "1"
 	var track_id: String = args.get("track", "greybox_01")
-	var track := (load("res://tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
+	var track := (load("res://game/tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
 	add_child(track)  # the track adds its own sky and sun
 	_area = track.get_node("StartArea") as StartArea  # built by the track
 

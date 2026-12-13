@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CarStats" format=3]
+
+[ext_resource type="Script" path="res://game/cars/car_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+max_speed = 14.72
+acceleration = 15.12
+grip = 11.2
+steer_rate_slow = 141.0
+steer_rate_fast = 70.5
+gravity_scale = 2.16
+rough_ground = 0.6
+body_roll = 6.5
+body_pitch = 3.8

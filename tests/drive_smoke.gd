@@ -10,7 +10,7 @@ var _area: Node3D
 
 func _ready() -> void:
 	Game.track_id = "test_area"
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	_car = main.car
 	_area = main.track
@@ -137,7 +137,7 @@ func _check_hover(camera: ChaseCamera) -> void:
 	flyer.id = "test_flyer"
 	flyer.kind = "flyer"
 	flyer.stats = _car.stats
-	flyer.model_script = load("res://cars/placeholder_model.gd")
+	flyer.model_script = load("res://game/cars/placeholder_model.gd")
 	_car.apply_def(flyer)
 	_car.respawn(spawn)
 	_expect(_car.kind == RacerKind.FLYER and is_equal_approx(_car.hover_height, 0.5), "a flyer floats 0.5 m (%.2f)" % _car.hover_height)
@@ -216,13 +216,13 @@ func _check_hover(camera: ChaseCamera) -> void:
 ## nothing else is near.
 func _check_bumpers(main: Node) -> void:
 	print("  [bumpers]")
-	var other: Car = load("res://cars/car.tscn").instantiate()
+	var other: Car = load("res://game/cars/car.tscn").instantiate()
 	other.name = "BumperCar"
 	other.player_slot = -1
 	main.add_child(other)
 	_car.player_slot = -1
 	for id in ["pip", "boulder", "zip_zola"]:
-		var def: CarDef = load("res://cars/roster/%s.tres" % id)
+		var def: CarDef = load("res://game/cars/roster/%s.tres" % id)
 		_car.apply_def(def)
 		other.apply_def(def)
 		await get_tree().physics_frame

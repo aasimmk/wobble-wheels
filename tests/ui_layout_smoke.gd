@@ -43,7 +43,7 @@ extends Node
 ## per race), and player 2's Go opens the track pick.
 ## A watchdog and a minimum check count catch a run that stops early.
 
-const CAR_SCENE := preload("res://cars/car.tscn")
+const CAR_SCENE := preload("res://game/cars/car.tscn")
 const TROPHY_TEST_PATH := "user://ui_layout_smoke_trophies.cfg"
 ## The settings screen saves when it closes; this keeps those saves (Weather
 ## on Always, Unlock all cars off) out of the player's real settings file.

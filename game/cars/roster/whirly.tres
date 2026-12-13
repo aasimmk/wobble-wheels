@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CarDef" format=3]
+
+[ext_resource type="Script" path="res://game/cars/car_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/cars/characters/whirly_model.gd" id="2_model"]
+[ext_resource type="Resource" path="res://game/cars/stats/whirly.tres" id="3_stats"]
+
+[resource]
+script = ExtResource("1_def")
+id = "whirly"
+display_name = "Whirly"
+maker = "Treetop Fliers"
+car_class = "propeller pack"
+kind = "flyer"
+model_script = ExtResource("2_model")
+stats = ExtResource("3_stats")
+default_color = Color(0.957, 0.447, 0.714, 1)
+color_options = PackedColorArray(0.957, 0.447, 0.714, 1, 1, 0.8, 0.122, 1, 0.494, 0.851, 0.341, 1, 0.122, 0.71, 0.659, 1)
+tile_icon = &"wings"

@@ -34,7 +34,7 @@ func _ready() -> void:
 	var picks: PackedStringArray = String(args.get("cars", "")).split(",", false)
 	for i in mini(picks.size(), Game.car_ids.size()):
 		Game.car_ids[i] = picks[i]
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	await get_tree().process_frame
 	for car: Car in main.player_cars:

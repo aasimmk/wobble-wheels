@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://game/tracks/themes/underwater.tres" id="theme"]
+[ext_resource type="Script" path="res://game/tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://game/tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://game/tracks/features/ramp.gd" id="ramp"]
+[ext_resource type="Script" path="res://game/tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://game/tracks/landmarks/landmark.gd" id="landmark"]
+
+[sub_resource type="Resource" id="Resource_stars0"]
+script = ExtResource("stars")
+distance = 30.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost1"]
+script = ExtResource("boost")
+distance = 80.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars2"]
+script = ExtResource("stars")
+distance = 150.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost3"]
+script = ExtResource("boost")
+distance = 230.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_ramp4"]
+script = ExtResource("ramp")
+distance = 300.0
+offset = 2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_stars5"]
+script = ExtResource("stars")
+distance = 309.0
+offset = 2.5
+count = 3
+spacing = 3.0
+height = 1.6
+arc = 0.6
+
+[sub_resource type="Resource" id="Resource_stars6"]
+script = ExtResource("stars")
+distance = 380.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars7"]
+script = ExtResource("stars")
+distance = 470.0
+offset = 2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost8"]
+script = ExtResource("boost")
+distance = 560.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars9"]
+script = ExtResource("stars")
+distance = 620.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost10"]
+script = ExtResource("boost")
+distance = 670.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars11"]
+script = ExtResource("stars")
+distance = 710.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[node name="Underwater" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 55, 65, 55, 130, 55, 172, 32, 182, -8, 160, -48, 115, -62, 70, -62, 25, -62, -20, -70, -62, -88, -100, -70, -110, -25, -82, 22, -42, 48)
+road_width = 13.0
+verge_width = 6.0
+bank_degrees = 6.0
+full_bank_radius = 45.0
+features = Array[ExtResource("feature")]([SubResource("Resource_stars0"), SubResource("Resource_boost1"), SubResource("Resource_stars2"), SubResource("Resource_boost3"), SubResource("Resource_ramp4"), SubResource("Resource_stars5"), SubResource("Resource_stars6"), SubResource("Resource_stars7"), SubResource("Resource_boost8"), SubResource("Resource_stars9"), SubResource("Resource_boost10"), SubResource("Resource_stars11")])
+
+[node name="Ship" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"sunken_ship"
+at_distance = 425.0
+focus_distances = PackedFloat32Array(345)
+
+[node name="GlassTunnel" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"glass_tunnel"
+at_distance = 368.0
+
+[node name="Whales" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 60, 0, -5)
+kind = &"whales"
+
+[node name="LightRays" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 60, 0, -5)
+kind = &"light_rays"
