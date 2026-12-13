@@ -4,6 +4,12 @@ What's new in each version, in words for players and parents. Versions follow `M
 
 ## [Unreleased]
 
+## [1.0.0]
+
+The first full release: the complete game, out of preview.
+
+- Everything from the 0.1.0 preview: 26 race tracks, 4 monster truck arenas and 21 racers, raced alone or with a friend in split-screen.
+
 ## [0.1.0]
 
 The first public preview.
