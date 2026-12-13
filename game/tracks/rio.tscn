@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/tracks/track.gd" id="track"]
+[ext_resource type="Resource" path="res://game/tracks/themes/rio.tres" id="theme"]
+[ext_resource type="Script" path="res://game/tracks/features/track_feature.gd" id="feature"]
+[ext_resource type="Script" path="res://game/tracks/features/boost_pad.gd" id="boost"]
+[ext_resource type="Script" path="res://game/tracks/features/stars.gd" id="stars"]
+[ext_resource type="Script" path="res://game/tracks/features/surface_zone.gd" id="zone"]
+[ext_resource type="Script" path="res://game/tracks/landmarks/landmark.gd" id="landmark"]
+[ext_resource type="Resource" path="res://game/tracks/features/surfaces/sand.tres" id="sand"]
+[ext_resource type="Script" path="res://game/tracks/features/ramp.gd" id="g4_ramp"]
+
+[sub_resource type="Resource" id="Resource_stars0"]
+script = ExtResource("stars")
+distance = 30.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_zone1"]
+script = ExtResource("zone")
+distance = 80.0
+offset = 2.75
+surface = ExtResource("sand")
+length = 40.0
+width = 4.0
+
+[sub_resource type="Resource" id="Resource_stars2"]
+script = ExtResource("stars")
+distance = 140.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost3"]
+script = ExtResource("boost")
+distance = 230.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars4"]
+script = ExtResource("stars")
+distance = 300.0
+offset = -2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_stars5"]
+script = ExtResource("stars")
+distance = 380.0
+offset = 0.0
+count = 4
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost6"]
+script = ExtResource("boost")
+distance = 460.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars7"]
+script = ExtResource("stars")
+distance = 540.0
+offset = 2.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_boost8"]
+script = ExtResource("boost")
+distance = 620.0
+offset = 0.0
+
+[sub_resource type="Resource" id="Resource_stars9"]
+script = ExtResource("stars")
+distance = 690.0
+offset = 0.0
+count = 3
+spacing = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_ramp0"]
+script = ExtResource("g4_ramp")
+distance = 352.0
+offset = 2.5
+width = 6.0
+
+[sub_resource type="Resource" id="Resource_g4_stars1"]
+script = ExtResource("stars")
+distance = 361.0
+offset = 2.5
+count = 3
+height = 1.6
+arc = 0.6
+
+[node name="Rio" type="Node3D"]
+script = ExtResource("track")
+theme = ExtResource("theme")
+control_points = PackedVector2Array(0, 60, 65, 62, 130, 60, 175, 42, 190, 5, 175, -32, 140, -52, 100, -50, 60, -58, 20, -75, -25, -85, -68, -72, -95, -35, -88, 10, -55, 45)
+heights = PackedFloat32Array(0, 0, 0, 1.5, 3, 3, 1.5, 0, 0, 0, 0, 0, 0, 0, 0)
+road_width = 11.0
+verge_width = 4.0
+features = Array[ExtResource("feature")]([SubResource("Resource_stars0"), SubResource("Resource_zone1"), SubResource("Resource_stars2"), SubResource("Resource_boost3"), SubResource("Resource_stars4"), SubResource("Resource_stars5"), SubResource("Resource_boost6"), SubResource("Resource_stars7"), SubResource("Resource_boost8"), SubResource("Resource_stars9"), SubResource("Resource_g4_ramp0"), SubResource("Resource_g4_stars1")])
+
+[node name="GranitePeak" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 380, 0, 60)
+kind = &"granite_peak"
+focus_distances = PackedFloat32Array(15)
+clear_view = true
+
+[node name="BayDome" type="Node3D" parent="."]
+script = ExtResource("landmark")
+transform = Transform3D(1, 0, -0, 0, 1, 0, 0, 0, 1, 160, 0, 200)
+kind = &"bay_dome"
+
+[node name="Promenade" type="Node3D" parent="."]
+script = ExtResource("landmark")
+kind = &"wave_promenade"
+at_distance = 60.0
+side_offset = 10.0
+keep_on_land = true

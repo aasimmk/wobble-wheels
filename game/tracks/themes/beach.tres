@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="WorldTheme" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/themes/world_theme.gd" id="1_theme"]
+[ext_resource type="Shader" path="res://game/tracks/sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://game/tracks/materials/sand.gdshader" id="3_ground"]
+[ext_resource type="Resource" path="res://game/tracks/scenery/beach.tres" id="4_scenery"]
+[ext_resource type="Resource" path="res://game/tracks/weather/shower.tres" id="w_weather"]
+
+[resource]
+script = ExtResource("1_theme")
+weather = ExtResource("w_weather")
+sky_shader = ExtResource("2_sky")
+ground_shader = ExtResource("3_ground")
+scenery = ExtResource("4_scenery")
+sky_top_color = Color(0.122, 0.561, 0.878, 1)
+sky_horizon_color = Color(0.788, 0.941, 1.000, 1)
+sky_ground_color = Color(0.910, 0.839, 0.659, 1)
+cloud_cover = 0.25
+time_of_day = 0
+sun_angle = Vector2(-55, 30)
+sun_color = Color(1.000, 0.965, 0.878, 1)
+sun_energy = 1.5
+ambient_color = Color(1.000, 0.973, 0.918, 1)
+ambient_energy = 0.6
+ambient_sky_contribution = 0.35
+exposure = 1.2
+saturation = 1.15
+contrast = 1.05
+fog_color = Color(0.839, 0.945, 0.984, 1)
+fog_density = 0.5
+fog_begin = 80.0
+fog_end = 520.0
+fog_curve = 1.6
+road_color = Color(0.490, 0.471, 0.451, 1)
+line_color = Color(0.969, 0.953, 0.918, 1)
+kerb_colors = PackedColorArray(0.165, 0.616, 0.561, 1, 0.969, 0.953, 0.918, 1)
+barrier_style = 0
+barrier_colors = PackedColorArray(0.969, 0.953, 0.918, 1, 0.247, 0.722, 0.788, 1)
+verge_plants = false
+verge_speed = 0.72
+verge_drag = 9.0
+music = &"beach"
+ambient_loop = "res://assets/audio/ambient/ambient_waves.wav"
+ambient_volume_db = -12.0
+display_name = "Beach"
+world_color = Color(0.965, 0.835, 0.361, 1)
+group = 0
+tile_icon = &"palm"
+map_position = Vector2(0.3, 0.7)

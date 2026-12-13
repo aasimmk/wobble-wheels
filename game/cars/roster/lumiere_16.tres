@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CarDef" format=3]
+
+[ext_resource type="Script" path="res://game/cars/car_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/cars/models/lumiere_16_model.gd" id="2_model"]
+[ext_resource type="Resource" path="res://game/cars/stats/lumiere.tres" id="3_stats"]
+
+[resource]
+script = ExtResource("1_def")
+id = "lumiere_16"
+display_name = "Lumière 12"
+maker = "Lumière"
+car_class = "ultra-fast hypercar"
+model_script = ExtResource("2_model")
+stats = ExtResource("3_stats")
+default_color = Color(0.2627, 0.3804, 0.9333, 1)
+color_options = PackedColorArray(0.2627, 0.3804, 0.9333, 1, 0.9686, 0.1451, 0.5216, 1, 0.9451, 0.9804, 0.9333, 1, 0.1647, 0.6157, 0.5608, 1)
+tile_icon = &"hypercar"
+stars_needed = 170

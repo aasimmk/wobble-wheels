@@ -11,7 +11,7 @@ extends Node3D
 func _ready() -> void:
 	var track_id: String = DevTools.args.get("track", "beach")
 	var kind: String = DevTools.args.get("kind", "")
-	var track := (load("res://tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
+	var track := (load("res://game/tracks/%s.tscn" % track_id) as PackedScene).instantiate() as Track
 	add_child(track)
 	await get_tree().process_frame
 	var life := track.get_node("Scenery/Life") as Life

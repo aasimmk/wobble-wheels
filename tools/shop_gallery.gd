@@ -14,16 +14,16 @@ const CELL_X := 15.0
 func _ready() -> void:
 	var theme: WorldTheme = null
 	if DevTools.args.has("night"):
-		theme = load("res://tracks/themes/tokyo.tres") as WorldTheme
+		theme = load("res://game/tracks/themes/tokyo.tres") as WorldTheme
 	TrackEnvironment.add_sky_and_sun(self, theme)
 	var cities: PackedStringArray = PackedStringArray(CITIES)
 	if DevTools.args.has("cities"):
 		cities = String(DevTools.args["cities"]).split(",", false)
 	var material := ShaderMaterial.new()
-	material.shader = load("res://tracks/scenery/prop.gdshader")
+	material.shader = load("res://game/tracks/scenery/prop.gdshader")
 	var count := 0
 	for row in cities.size():
-		var scenery := load("res://tracks/scenery/%s.tres" % cities[row]) as Scenery
+		var scenery := load("res://game/tracks/scenery/%s.tres" % cities[row]) as Scenery
 		var sets: Array[PropSet] = []
 		for set: PropSet in scenery.props:
 			if set.frontage and CityShops.get_mesh(set.builder) != null:

@@ -9,7 +9,7 @@ func _ready() -> void:
 	Game.track_id = args.get("track", "greybox_01")
 	var from := float(args.get("from", "0"))
 	var to := float(args.get("to", "100"))
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	var car: Car = main.car
 	var track: Track = main.track

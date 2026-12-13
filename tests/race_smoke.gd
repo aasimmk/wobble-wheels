@@ -341,7 +341,7 @@ func _check_pause_banks_stars() -> void:
 	# Restart reloads the current scene, so the race must be that scene (a
 	# child of root), not a child of this test.
 	var tree := get_tree()
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	tree.root.add_child(main)
 	tree.current_scene = main
 	await _ticks(5)
@@ -416,7 +416,7 @@ func _check_finish_bonus_and_trophy() -> void:
 	var places: Array[int] = [1, 3]
 	var banks: Array[int] = [2 + 3 + 1, 6 + 2 + 3 + 1]
 	for run in places.size():
-		var main: Node = load("res://main.tscn").instantiate()
+		var main: Node = load("res://game/race/main.tscn").instantiate()
 		tree.root.add_child(main)
 		tree.current_scene = main
 		await _ticks(5)
@@ -467,7 +467,7 @@ func _load(track_id: String, mode: Game.Mode, ai := 0, players := 1) -> Node:
 	Game.player_count = players
 	if mode == Game.Mode.RACE:
 		Game.ai_count = ai
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	await _ticks(5)
 	return main

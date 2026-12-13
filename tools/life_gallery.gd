@@ -12,12 +12,12 @@ const CELL := 4.0
 func _ready() -> void:
 	var theme: WorldTheme = null
 	if DevTools.args.has("night"):
-		theme = load("res://tracks/themes/tokyo.tres") as WorldTheme
+		theme = load("res://game/tracks/themes/tokyo.tres") as WorldTheme
 	TrackEnvironment.add_sky_and_sun(self, theme)
 	var kinds: PackedStringArray = String(DevTools.args.get("kinds", "bird,butterfly")).split(",", false)
 	var cols := mini(kinds.size(), 6)
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://tracks/scenery/prop.gdshader")
+	mat.shader = load("res://game/tracks/scenery/prop.gdshader")
 	for i in kinds.size():
 		var kind := kinds[i]
 		var mesh := LifeMeshes.get_mesh(kind)

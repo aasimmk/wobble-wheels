@@ -50,7 +50,7 @@ func _on_timeout() -> void:
 
 func _check_track(track_id: String) -> void:
 	print("  [%s]" % track_id)
-	var packed := load("res://tracks/%s.tscn" % track_id) as PackedScene
+	var packed := load("res://game/tracks/%s.tscn" % track_id) as PackedScene
 	var started := Time.get_ticks_usec()
 	var track := packed.instantiate() as Track
 	add_child(track)

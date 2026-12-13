@@ -43,7 +43,7 @@ func _ready() -> void:
 func _shot_free(shot: String, distance: float, offset: float, at: int, drive: Callable) -> void:
 	Game.track_id = "greybox_01"
 	Game.mode = Game.Mode.FREE_DRIVE
-	_main = load("res://main.tscn").instantiate()
+	_main = load("res://game/race/main.tscn").instantiate()
 	add_child(_main)
 	await get_tree().process_frame
 	var car: Car = _main.car
@@ -79,7 +79,7 @@ func _shot_finish(players: int) -> void:
 	Game.mode = Game.Mode.RACE
 	Game.player_count = players
 	Game.ai_count = 3
-	_main = load("res://main.tscn").instantiate()
+	_main = load("res://game/race/main.tscn").instantiate()
 	add_child(_main)
 	await get_tree().process_frame
 	var race: RaceManager = _main.race

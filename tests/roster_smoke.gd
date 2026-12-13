@@ -5,7 +5,7 @@ extends Node
 ## Exits 0 on success, 1 on failure.
 ##
 ## Every CarDef in Game.CARS loads with a name, an invented maker, stats and
-## a model. The model keeps the cars/placeholder_model.gd contract (two
+## a model. The model keeps the game/cars/placeholder_model.gd contract (two
 ## front_wheels, wheel_spinners, nose toward -Z, standing on the ground).
 ## Stats sit inside the A9 band against the starter car and their sum stays
 ## near the starter's. No name uses a real car brand. The race spawns the
@@ -34,8 +34,8 @@ extends Node
 
 const TIMEOUT_SECONDS := 120.0
 const MIN_CHECKS := 12
-const STARTER_STATS := "res://cars/stats/starter.tres"
-const CAR_SCENE := preload("res://cars/car.tscn")
+const STARTER_STATS := "res://game/cars/stats/starter.tres"
+const CAR_SCENE := preload("res://game/cars/car.tscn")
 ## Cars open from the start (content plan Part D, "start").
 ## The racers of the new kinds (racers plan, Part B) are open from the start
 ## too, and so are the arena trucks (arena plan, A6).
@@ -69,7 +69,7 @@ const REAL_BRANDS := [
 
 ## Racers plan F1: a hovering model's lowest point, floated, at most this high.
 const MAX_HOVER_LOWEST := 0.9
-const THEMES_DIR := "res://tracks/themes/"
+const THEMES_DIR := "res://game/tracks/themes/"
 
 var _failures := 0
 var _checks := 0
@@ -113,7 +113,7 @@ func _on_timeout() -> void:
 func _check_car(id: String, starter: CarStats) -> void:
 	print("  [%s]" % id)
 	var def := Game.car_def(id)
-	_expect(def != null, "%s: cars/roster/%s.tres loads as a CarDef" % [id, id])
+	_expect(def != null, "%s: game/cars/roster/%s.tres loads as a CarDef" % [id, id])
 	if def == null:
 		return
 	_expect(def.id == id and def.display_name != "" and def.maker != "" and def.car_class != "",
@@ -277,7 +277,7 @@ func _check_test_kinds(starter: CarStats) -> void:
 		def.kind = row[1]
 		def.stats = starter.duplicate() as CarStats
 		def.stats.gravity_scale = starter.gravity_scale * float(row[2])
-		def.model_script = load("res://cars/placeholder_model.gd")
+		def.model_script = load("res://game/cars/placeholder_model.gd")
 		_check_kind(def, starter)
 		await _check_model(def)
 
@@ -525,16 +525,16 @@ func _check_bank() -> void:
 ## Mudlark (content plan Part D) loses half the mud and sand slowdown; every
 ## other car feels it in full, and no car shrugs off ice or other surfaces.
 func _check_rough_ground(starter: CarStats) -> void:
-	var mudlark := (load("res://cars/roster/mudlark.tres") as CarDef).stats
+	var mudlark := (load("res://game/cars/roster/mudlark.tres") as CarDef).stats
 	for id: String in ["mud", "sand"]:
-		var surface := load("res://tracks/features/surfaces/%s.tres" % id) as SurfaceDef
+		var surface := load("res://game/tracks/features/surfaces/%s.tres" % id) as SurfaceDef
 		var loss := 1.0 - surface.top_speed
 		var felt := 1.0 - Car.felt_factor(surface.top_speed, surface, mudlark)
 		_expect(surface.rough and absf(felt - loss * 0.5) < 0.001,
 			"Mudlark on %s: loses %.0f%% of top speed instead of %.0f%%" % [id, felt * 100.0, loss * 100.0])
 		_expect(is_equal_approx(Car.felt_factor(surface.top_speed, surface, starter), surface.top_speed),
 			"the starter car feels all of the %s slowdown" % id)
-	var ice := load("res://tracks/features/surfaces/ice.tres") as SurfaceDef
+	var ice := load("res://game/tracks/features/surfaces/ice.tres") as SurfaceDef
 	_expect(not ice.rough and is_equal_approx(Car.felt_factor(ice.grip, ice, mudlark), ice.grip),
 		"Mudlark gets no help on ice")
 

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CarDef" format=3]
+
+[ext_resource type="Script" path="res://game/cars/car_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/cars/models/redrock_69_model.gd" id="2_model"]
+[ext_resource type="Resource" path="res://game/cars/stats/redrock.tres" id="3_stats"]
+
+[resource]
+script = ExtResource("1_def")
+id = "redrock_69"
+display_name = "Canyonback 68"
+maker = "Canyonback"
+car_class = "muscle car"
+model_script = ExtResource("2_model")
+stats = ExtResource("3_stats")
+default_color = Color(0.5490, 0.2706, 0.7490, 1)
+color_options = PackedColorArray(0.5490, 0.2706, 0.7490, 1, 0.9451, 0.9804, 0.9333, 1, 0.1294, 0.1490, 0.2000, 1, 0.4941, 0.7843, 0.8902, 1)
+tile_icon = &"muscle"
+stars_needed = 60

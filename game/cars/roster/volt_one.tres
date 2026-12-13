@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CarDef" format=3]
+
+[ext_resource type="Script" path="res://game/cars/car_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://game/cars/models/volt_one_model.gd" id="2_model"]
+[ext_resource type="Resource" path="res://game/cars/stats/volt.tres" id="3_stats"]
+
+[resource]
+script = ExtResource("1_def")
+id = "volt_one"
+display_name = "Sparkwell One"
+maker = "Sparkwell"
+car_class = "smooth electric saloon"
+model_script = ExtResource("2_model")
+stats = ExtResource("3_stats")
+default_color = Color(0.93, 0.95, 0.97, 1)
+color_options = PackedColorArray(0.93, 0.95, 0.97, 1, 0.33, 0.78, 0.86, 1, 0.55, 0.6, 0.68, 1, 0.98, 0.6, 0.72, 1)
+tile_icon = &"electric"
+stars_needed = 110

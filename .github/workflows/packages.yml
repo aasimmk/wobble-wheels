@@ -1,27 +1,24 @@
 # Builds and launches every release package without releasing anything, so a
 # broken export, AppImage, macOS app or Windows installer shows up when the
-# change lands instead of on release day. It runs on every push to main that
-# changes more than Markdown, on pull requests that touch the packaging, and
-# by hand from the Actions tab. The files are kept for 3 days.
+# change lands instead of on release day. CI calls it on main after the tests
+# pass, when a push changed something that ends up in a package. It also runs
+# on pull requests that touch the packaging, and by hand from the Actions tab.
+# The files are kept for 3 days.
 name: Packages
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - "**.md"
-      - LICENSE
+  workflow_call:
   pull_request:
     paths:
       - packaging/**
       - export_presets.cfg
       - project.godot
-      - build.sh
+      - scripts/build.sh
       - assets/icon/**
       - .github/workflows/build.yml
       - .github/workflows/packages.yml
       - .github/workflows/windows-installer.yml
-      - .github/scripts/**
+      - .github/scripts/log_errors.sh
   workflow_dispatch:
 
 permissions:

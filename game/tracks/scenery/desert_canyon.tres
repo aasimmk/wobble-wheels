@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="Scenery" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/scenery/scenery.gd" id="1_scenery"]
+[ext_resource type="Script" path="res://game/tracks/scenery/prop_set.gd" id="2_propset"]
+[ext_resource type="Script" path="res://game/tracks/scenery/life/life_spec.gd" id="9_lifespec"]
+
+[sub_resource type="Resource" id="Resource_saguaro"]
+script = ExtResource("2_propset")
+id = "saguaro"
+builder = "saguaro"
+density = 7.0
+band_min = 3.0
+band_max = 45.0
+scale_min = 0.8
+scale_max = 1.3
+footprint = 1.6
+seed_offset = 1
+clustering = 0.4
+cluster_max = 3
+cluster_radius = 8.0
+cast_shadow = true
+chunk_size = 120.0
+tints = PackedColorArray(1, 1, 1, 1, 0.9, 1, 0.88, 1, 0.85, 0.95, 0.8, 1)
+
+[sub_resource type="Resource" id="Resource_barrel_cactus"]
+script = ExtResource("2_propset")
+id = "barrel_cactus"
+builder = "barrel_cactus"
+density = 6.0
+band_min = 1.0
+band_max = 20.0
+scale_min = 0.8
+scale_max = 1.3
+footprint = 1.0
+seed_offset = 2
+clustering = 0.6
+cluster_max = 4
+cluster_radius = 4.0
+cast_shadow = true
+visibility_range = 110.0
+chunk_size = 80.0
+tints = PackedColorArray(1, 1, 1, 1, 0.9, 1, 0.85, 1)
+
+[sub_resource type="Resource" id="Resource_red_rocks"]
+script = ExtResource("2_propset")
+id = "red_rocks"
+builder = "red_rocks"
+density = 5.0
+band_min = 2.0
+band_max = 50.0
+scale_min = 0.8
+scale_max = 1.8
+footprint = 2.4
+seed_offset = 3
+clustering = 0.5
+cluster_max = 3
+cluster_radius = 8.0
+cast_shadow = true
+chunk_size = 120.0
+tints = PackedColorArray(1, 1, 1, 1, 1, 0.9, 0.85, 1, 0.95, 0.85, 0.8, 1)
+
+[sub_resource type="Resource" id="Resource_tumbleweed"]
+script = ExtResource("2_propset")
+id = "tumbleweed"
+builder = "tumbleweed"
+density = 5.0
+band_min = 0.5
+band_max = 14.0
+scale_min = 0.8
+scale_max = 1.2
+footprint = 0.8
+seed_offset = 4
+clustering = 0.3
+cluster_max = 2
+cluster_radius = 4.0
+cast_shadow = false
+visibility_range = 90.0
+chunk_size = 80.0
+
+[sub_resource type="Resource" id="Life_flock"]
+script = ExtResource("9_lifespec")
+kind = "hawk"
+motion = "circle"
+count = 4
+anchor = "flock"
+seed_offset = 77
+
+[sub_resource type="Resource" id="Life_balloons"]
+script = ExtResource("9_lifespec")
+kind = "balloon"
+motion = "drift"
+count = 3
+reach = 0.7
+seed_offset = 201
+
+[sub_resource type="Resource" id="Life_biplane"]
+script = ExtResource("9_lifespec")
+kind = "biplane"
+motion = "flypast"
+count = 1
+height = 36.0
+interval = 50.0
+seed_offset = 202
+
+[sub_resource type="Resource" id="Life_lizards"]
+script = ExtResource("9_lifespec")
+kind = "lizard"
+motion = "wander"
+count = 4
+anchor = "ground_ring"
+speed = 2.5
+size = 2.0
+radius = 2.0
+wiggle = 0.1
+seed_offset = 203
+
+[sub_resource type="Resource" id="Life_tumbleweeds"]
+script = ExtResource("9_lifespec")
+kind = "tumbleweed"
+motion = "wander"
+count = 3
+anchor = "ground_ring"
+speed = 0.35
+radius = 6.0
+roll = true
+seed_offset = 204
+
+[resource]
+script = ExtResource("1_scenery")
+props = Array[ExtResource("2_propset")]([SubResource("Resource_saguaro"), SubResource("Resource_barrel_cactus"), SubResource("Resource_red_rocks"), SubResource("Resource_tumbleweed")])
+hill_trees = 0
+mountains = true
+hill_colors = PackedColorArray(0.788, 0.478, 0.29, 1, 0.722, 0.408, 0.243, 1, 0.835, 0.541, 0.345, 1, 0.659, 0.365, 0.22, 1)
+mountain_colors = PackedColorArray(0.69, 0.376, 0.235, 1, 0.788, 0.541, 0.416, 1)
+snow_color = Color(0.85, 0.55, 0.38, 1)
+ground_tones = PackedColorArray(0.851, 0.643, 0.424, 1, 0.89, 0.706, 0.486, 1, 0.788, 0.584, 0.376, 1)
+landmarks = PackedStringArray()
+life = Array[ExtResource("9_lifespec")]([SubResource("Life_flock"), SubResource("Life_balloons"), SubResource("Life_biplane"), SubResource("Life_lizards"), SubResource("Life_tumbleweeds")])

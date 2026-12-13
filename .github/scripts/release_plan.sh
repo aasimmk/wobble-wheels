@@ -29,7 +29,7 @@ if [[ "$(git log -1 --format=%s HEAD)" =~ ^release:\  ]]; then
 fi
 
 # Keep in step with not_shipped in check_changelog.sh.
-not_shipped='^(\.github/|tests/|tools/|build\.sh$|run\.sh$|LICENSE$|\.git(ignore|attributes)$)|\.md$'
+not_shipped='^(\.github/|tests/|tools/|scripts/|LICENSE$|\.git(ignore|attributes)$)|\.md$'
 
 [[ -n "$(git rev-list "$last..HEAD")" ]] || emit none "" "nothing has changed since $last"
 types=""

@@ -192,7 +192,7 @@ func _check_camera_turn(def: CarDef = null) -> void:
 	Game.track_id = "test_area"
 	Game.mode = Game.Mode.FREE_DRIVE
 	Game.player_count = 1
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	var camera: ChaseCamera = main.camera
 	var car: Car = main.car
@@ -239,7 +239,7 @@ func _check_arena_corner() -> void:
 	for id in Game.TRACKS:
 		if not Game.is_arena(id):
 			continue
-		var track := (load("res://tracks/%s.tscn" % id) as PackedScene).instantiate() as Track
+		var track := (load("res://game/tracks/%s.tscn" % id) as PackedScene).instantiate() as Track
 		add_child(track)
 		for i in track.sample_count():
 			var c := absf(track.curvature_at(i, 3))
@@ -252,7 +252,7 @@ func _check_arena_corner() -> void:
 	Game.track_id = best
 	Game.mode = Game.Mode.FREE_DRIVE
 	Game.player_count = 1
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	var camera: ChaseCamera = main.camera
 	var car: Car = main.car
@@ -295,7 +295,7 @@ func _check_arena_tabletop() -> void:
 	for id in Game.TRACKS:
 		if not Game.is_arena(id):
 			continue
-		var packed := load("res://tracks/%s.tscn" % id) as PackedScene
+		var packed := load("res://game/tracks/%s.tscn" % id) as PackedScene
 		var track := packed.instantiate() as Track
 		for f in track.features:
 			if f is TrackDirtJump and (jump == null or (f as TrackDirtJump).height > jump.height):
@@ -306,7 +306,7 @@ func _check_arena_tabletop() -> void:
 	Game.mode = Game.Mode.RACE
 	Game.player_count = 2
 	Game.ai_count = 0
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	await _frames(5)
 	(main.race as RaceManager).start_now()
@@ -353,8 +353,8 @@ func _test_def(kind: String) -> CarDef:
 	var def := CarDef.new()
 	def.id = "test_" + kind
 	def.kind = kind
-	def.stats = load("res://cars/stats/starter.tres")
-	def.model_script = load("res://cars/placeholder_model.gd")
+	def.stats = load("res://game/cars/stats/starter.tres")
+	def.model_script = load("res://game/cars/placeholder_model.gd")
 	return def
 
 
@@ -463,7 +463,7 @@ func _load() -> Node:
 	Game.track_id = "greybox_01"
 	Game.mode = Game.Mode.FREE_DRIVE
 	Game.player_count = 1
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	await _frames(5)
 	return main

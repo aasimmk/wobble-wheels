@@ -1,5 +1,5 @@
 extends SceneTree
-## Writes res://audio/sound_bank.tres from the sound effects in
+## Writes res://game/audio/sound_bank.tres from the sound effects in
 ## assets/audio/manifest.json, with each sound's bus, voices and rate limit.
 ## Run: godot --headless --path . --script res://tools/make_sound_bank.gd
 
@@ -70,6 +70,6 @@ func _initialize() -> void:
 		def.max_voices = rule[3]
 		def.cooldown = rule[4]
 		bank.sounds.append(def)
-	var err := ResourceSaver.save(bank, "res://audio/sound_bank.tres")
+	var err := ResourceSaver.save(bank, "res://game/audio/sound_bank.tres")
 	print("sound bank: %d sounds, %s" % [bank.sounds.size(), error_string(err)])
 	quit(0 if err == OK else 1)

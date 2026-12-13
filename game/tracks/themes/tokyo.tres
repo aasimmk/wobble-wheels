@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="WorldTheme" format=3]
+
+[ext_resource type="Script" path="res://game/tracks/themes/world_theme.gd" id="1_theme"]
+[ext_resource type="Shader" path="res://game/tracks/sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://game/tracks/materials/paving.gdshader" id="3_ground"]
+[ext_resource type="Resource" path="res://game/tracks/scenery/tokyo.tres" id="4_scenery"]
+[ext_resource type="Resource" path="res://game/tracks/weather/rain.tres" id="w_weather"]
+
+[resource]
+script = ExtResource("1_theme")
+weather = ExtResource("w_weather")
+sky_shader = ExtResource("2_sky")
+ground_shader = ExtResource("3_ground")
+scenery = ExtResource("4_scenery")
+sky_params = Dictionary[StringName, Variant]({&"star_amount": 0.25, &"star_brightness": 1.2, &"cloud_color": Color(0.416, 0.353, 0.541, 1), &"cloud_shade": Color(0.165, 0.165, 0.282, 1)})
+ground_params = Dictionary[StringName, Variant]({&"slab_light": Color(0.353, 0.361, 0.392, 1), &"slab_dark": Color(0.298, 0.306, 0.337, 1), &"joint_color": Color(0.204, 0.212, 0.235, 1), &"kerb_color": Color(0.416, 0.424, 0.455, 1)})
+sky_top_color = Color(0.0431, 0.0627, 0.188, 1)
+sky_horizon_color = Color(0.227, 0.18, 0.416, 1)
+sky_ground_color = Color(0.165, 0.165, 0.227, 1)
+cloud_cover = 0.25
+time_of_day = 2
+sun_angle = Vector2(-35, 140)
+sun_color = Color(0.659, 0.722, 1, 1)
+sun_energy = 0.5
+ambient_color = Color(0.753, 0.722, 1, 1)
+ambient_energy = 0.9
+ambient_sky_contribution = 0.25
+exposure = 1.2
+saturation = 1.15
+contrast = 1.05
+fog_color = Color(0.227, 0.188, 0.376, 1)
+fog_density = 0.55
+fog_begin = 70
+fog_end = 460
+fog_curve = 1.6
+road_color = Color(0.24, 0.24, 0.28, 1)
+line_color = Color(0.949, 0.949, 0.933, 1)
+kerb_colors = PackedColorArray(0.886, 0.325, 0.227, 1, 0.949, 0.937, 0.914, 1)
+barrier_style = 0
+barrier_colors = PackedColorArray(0.949, 0.937, 0.914, 1, 0.886, 0.325, 0.227, 1)
+verge_plants = false
+music = &"tokyo"
+ambient_loop = "res://assets/audio/ambient/ambient_tokyo.wav"
+ambient_volume_db = -15
+display_name = "Tokyo"
+world_color = Color(1, 0.435, 0.682, 1)
+group = 1
+tile_icon = &"torii"
+map_position = Vector2(0.86, 0.33)

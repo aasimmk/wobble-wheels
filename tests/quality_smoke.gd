@@ -55,7 +55,7 @@ func _check_arena_crowd() -> void:
 	var counts := {}
 	for level in ["high", "medium", "low"]:
 		Quality.forced_level = level
-		var track := (load("res://tracks/arena_ranch.tscn") as PackedScene).instantiate() as Track
+		var track := (load("res://game/tracks/arena_ranch.tscn") as PackedScene).instantiate() as Track
 		add_child(track)
 		await get_tree().process_frame
 		var crowd := track.get_node_or_null("Arena/Crowd") as MultiMeshInstance3D
@@ -84,7 +84,7 @@ func _check_level(level: String) -> Dictionary:
 	Quality.forced_level = level
 	Quality.apply(get_tree())
 	var p := Quality.preset()
-	var track := (load("res://tracks/%s.tscn" % TRACK) as PackedScene).instantiate() as Track
+	var track := (load("res://game/tracks/%s.tscn" % TRACK) as PackedScene).instantiate() as Track
 	add_child(track)
 	await get_tree().process_frame
 	var env := (track.find_child("WorldEnvironment", true, false) as WorldEnvironment).environment
@@ -146,7 +146,7 @@ func _check_life_shares() -> void:
 	var trails := {}
 	for level: String in ["high", "medium", "low"]:
 		Quality.forced_level = level
-		var track := (load("res://tracks/paris.tscn") as PackedScene).instantiate() as Track
+		var track := (load("res://game/tracks/paris.tscn") as PackedScene).instantiate() as Track
 		add_child(track)
 		await get_tree().process_frame
 		var life := track.get_node("Scenery/Life") as Life
@@ -175,7 +175,7 @@ func _check_life_shares() -> void:
 func _check_live_change() -> void:
 	Quality.forced_level = "high"
 	Quality.apply(get_tree())
-	var track := (load("res://tracks/%s.tscn" % TRACK) as PackedScene).instantiate() as Track
+	var track := (load("res://game/tracks/%s.tscn" % TRACK) as PackedScene).instantiate() as Track
 	add_child(track)
 	await get_tree().process_frame
 	Quality.forced_level = "low"

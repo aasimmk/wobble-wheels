@@ -27,7 +27,7 @@ func _ready() -> void:
 		_finish()
 		return
 	Game.track_id = ""
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	_expect(Game.track_id == Game.TRACKS[0], "no track chosen loads the first track")
 	_expect(main.next_track_id() == Game.TRACKS[1], "F9 goes to the second track")
@@ -66,7 +66,7 @@ func _finish() -> void:
 
 func _check_lap_on(track_id: String) -> void:
 	Game.track_id = track_id
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://game/race/main.tscn").instantiate()
 	add_child(main)
 	_car = main.car
 	_track = main.track

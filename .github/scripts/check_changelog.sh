@@ -21,7 +21,7 @@ esac
 
 # Everything is shipped except these; a new folder counts as shipped until it
 # is added here.
-not_shipped='^(\.github/|tests/|tools/|build\.sh$|run\.sh$|LICENSE$|\.git(ignore|attributes)$)|\.md$'
+not_shipped='^(\.github/|tests/|tools/|scripts/|LICENSE$|\.git(ignore|attributes)$)|\.md$'
 shipped="$(git diff --name-only "$base" "$head" | grep -vE "$not_shipped" || true)"
 if [[ -z "$shipped" ]]; then
 	echo "Nothing shipped in the game changed, so no changelog line is needed."

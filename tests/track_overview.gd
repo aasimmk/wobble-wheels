@@ -16,7 +16,7 @@ func _ready() -> void:
 		if arg.begins_with("--") and "=" in arg:
 			var parts := arg.trim_prefix("--").split("=", true, 1)
 			args[parts[0]] = parts[1]
-	var track: Track = load("res://tracks/%s.tscn" % args.get("track", "greybox_01")).instantiate()
+	var track: Track = load("res://game/tracks/%s.tscn" % args.get("track", "greybox_01")).instantiate()
 	add_child(track)
 
 	var n := track.sample_count()
